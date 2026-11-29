@@ -11,7 +11,7 @@ html:has(#root .dashboard) {
 
 html:has(#root .dashboard:not(.dashboard-ai-active) .hs-home)::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0 0 auto;
   z-index: 0;
   width: 100%;
@@ -28,7 +28,7 @@ html:has(#root .dashboard:not(.dashboard-ai-active) .hs-home)::before {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
   animation: evolv-viewport-aurora 24s ease-in-out infinite alternate;
-  will-change: transform, opacity;
+  will-change: auto;
 }
 
 @keyframes evolv-viewport-aurora {
