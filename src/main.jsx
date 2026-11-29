@@ -17,6 +17,7 @@ import './styles/ios-health-summary.css'
 import './styles/light-dashboard-visual-fixes.css'
 import './styles/apple-health-final.css'
 import './styles/apple-health-home-polish.css'
+import './styles/ios-full-bleed-safe-area.css'
 import { applyThemePreference, getThemePreference } from './lib/theme'
 
 applyThemePreference(getThemePreference())
