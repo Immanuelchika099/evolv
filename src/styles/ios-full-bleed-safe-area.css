@@ -1,6 +1,5 @@
-/* EVOLV — shared iOS standalone full-bleed viewport.
-   The aurora belongs to the document viewport, not the animated dashboard.
-   Safe-area insets are reserved by page content and fixed controls only. */
+/* EVOLV — shared iOS standalone full-bleed canvas.
+   The Home aurora lives inside Home content and scrolls with the document. */
 
 html:has(#root .dashboard) {
   min-height: 100vh;
@@ -127,7 +126,7 @@ body:has(#root .dashboard.dashboard-ai-active) .dashboard .ai-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(#root .dashboard:not(.dashboard-ai-active) .hs-home)::before {
+  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before {
     animation: none;
     will-change: auto;
   }
