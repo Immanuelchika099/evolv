@@ -232,10 +232,6 @@
   .dashboard:not(.dashboard-ai-active) .hs-pin-card { min-height:148px !important; }
   .dashboard:not(.dashboard-ai-active) .hs-card-label { font-size:15px !important; }
 }
-@media (prefers-reduced-motion:reduce) {
-  .dashboard:not(.dashboard-ai-active):has(.hs-home)::before { animation:none !important; }
-}
-
 /* Full-bleed Home aurora: paint the iOS safe-area/status-bar region too.
    The fixed layer prevents the page canvas showing as a separate strip above it. */
 html[data-theme="light"],
