@@ -5,11 +5,11 @@
 html:has(#root .dashboard) {
   min-height: 100vh;
   min-height: 100dvh;
-  background: #eaf1ee !important;
+  background: #f2f2f7 !important;
   overflow-x: clip;
 }
 
-html:has(#root .dashboard)::before {
+html:has(#root .dashboard:not(.dashboard-ai-active) .hs-home)::before {
   content: "";
   position: fixed;
   inset: 0 0 auto;
@@ -23,7 +23,7 @@ html:has(#root .dashboard)::before {
     radial-gradient(ellipse at 91% 8%, rgba(255,174,150,.43), transparent 49%),
     radial-gradient(ellipse at 49% 0%, rgba(245,208,157,.43), transparent 53%),
     radial-gradient(ellipse at 43% 44%, rgba(196,177,235,.30), transparent 53%),
-    #eaf1ee;
+    #f2f2f7;
   filter: blur(25px) saturate(108%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
@@ -119,7 +119,7 @@ body:has(#root .dashboard.dashboard-ai-active) .dashboard .ai-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(#root .dashboard)::before {
+  html:has(#root .dashboard:not(.dashboard-ai-active) .hs-home)::before {
     animation: none;
     will-change: auto;
   }
