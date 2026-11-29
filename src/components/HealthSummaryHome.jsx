@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Activity, BookOpen, ChevronRight, Flame, Focus, Heart, NotebookPen, Target, TrendingUp
+  Activity, Bell, BookOpen, ChevronRight, Flame, Focus, Heart, NotebookPen, Target, TrendingUp
 } from 'lucide-react'
 
 function dateKey(date) {
@@ -69,7 +69,7 @@ export default function HealthSummaryHome({ pageProps }) {
     name, todayLogs = [], todayMeals = [], defs = [], icons = {}, metricArea = {},
     valueText = () => '', openLog = () => {}, openMoodCheckIn, goTo = () => {},
     logs = [], meals = [], goals = [], openReflection = () => {}, loading = false,
-    returningAfterBreak = false, dismissReturnWelcome = () => {}
+    returningAfterBreak = false, dismissReturnWelcome = () => {}, StreakWidget: StreakControl
   } = pageProps
 
   const firstName = String(name || '').trim().split(/\s+/)[0] || 'there'
@@ -144,6 +144,10 @@ export default function HealthSummaryHome({ pageProps }) {
   }
 
   return <main className="hs-home">
+    <div className="hs-home-top-actions" aria-label="Home shortcuts">
+      <div className="hs-home-streak">{StreakControl ? <StreakControl /> : null}</div>
+      <button type="button" className="hs-home-notification" onClick={() => goTo('notifications')} aria-label="Open notifications" title="Notifications"><Bell size={19} strokeWidth={2}/></button>
+    </div>
     <header className="hs-home-heading">
       <div className="hs-home-heading-copy"><h1><span>{greeting},</span><span className="hs-home-first-name">{firstName}</span></h1></div>
       <button type="button" className="hs-home-avatar" onClick={() => goTo('profile')} aria-label="Open profile">{firstName.slice(0,1).toUpperCase()}</button>
