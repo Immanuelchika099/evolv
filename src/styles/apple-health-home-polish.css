@@ -311,10 +311,10 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   stroke: #17171b !important;
 }
 
-/* The streak count stays white; only the flame icon is dark. */
+/* Keep the streak count black for the light Home interface. */
 .dashboard:not(.dashboard-ai-active) .hs-home-streak .streak-chip span {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #17171b !important;
+  -webkit-text-fill-color: #17171b !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
