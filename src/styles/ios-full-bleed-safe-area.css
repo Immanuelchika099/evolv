@@ -1,0 +1,131 @@
+/* EVOLV — shared iOS standalone full-bleed viewport.
+   The aurora belongs to the document viewport, not the animated dashboard.
+   Safe-area insets are reserved by page content and fixed controls only. */
+
+html:has(#root .dashboard) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #eaf1ee !important;
+  overflow-x: clip;
+}
+
+html:has(#root .dashboard)::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  width: 100%;
+  height: 470px;
+  pointer-events: none;
+  opacity: calc(1 - (var(--hs-scroll-progress, 0) * .72));
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(127,218,198,.44), transparent 49%),
+    radial-gradient(ellipse at 91% 8%, rgba(255,174,150,.43), transparent 49%),
+    radial-gradient(ellipse at 49% 0%, rgba(245,208,157,.43), transparent 53%),
+    radial-gradient(ellipse at 43% 44%, rgba(196,177,235,.30), transparent 53%),
+    #eaf1ee;
+  filter: blur(25px) saturate(108%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+  animation: evolv-viewport-aurora 24s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes evolv-viewport-aurora {
+  0% { transform: translate3d(-.5%, 0, 0) scale(1); }
+  50% { transform: translate3d(.5%, 7px, 0) scale(1.025); }
+  100% { transform: translate3d(0, 0, 0) scale(1.01); }
+}
+
+body:has(#root .dashboard) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: clip;
+  background: transparent !important;
+}
+
+body:has(#root .dashboard) #root {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent !important;
+}
+
+body:has(#root .dashboard) .dashboard {
+  position: relative;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: auto !important;
+  overflow: visible !important;
+  isolation: auto !important;
+  background: transparent !important;
+}
+
+body:has(#root .dashboard) .dashboard::before,
+body:has(#root .dashboard) .dashboard::after,
+body:has(#root .dashboard) .dashboard .dash-main::before,
+body:has(#root .dashboard) .dashboard .dash-main::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body:has(#root .dashboard) .dashboard > .dash-main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: auto !important;
+  padding-top: 0 !important;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+}
+
+/* Home: safe-area space belongs to the controls row, not the canvas. */
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  padding-top: 0 !important;
+  background: transparent !important;
+}
+
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-top-actions {
+  min-height: calc(42px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  box-sizing: content-box !important;
+}
+
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-heading {
+  padding-top: 8px !important;
+}
+
+/* Other authenticated pages clear the notch on their own first content row. */
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active)
+  .dash-main > .dashboard-pages > :is(.panel-page, .daily-routine-page, .goals-page, .progress-page, .settings-page, .profile-page, .profile-v2) {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+body:has(#root .dashboard.dashboard-ai-active) .dashboard.ai-page,
+body:has(#root .dashboard.dashboard-ai-active) .dashboard .ai-page {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Fixed navigation keeps its existing dock geometry while respecting the home indicator. */
+body:has(#root .dashboard) nav.evolv-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(#root .dashboard)::before {
+    animation: none;
+    will-change: auto;
+  }
+}
