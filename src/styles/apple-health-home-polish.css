@@ -260,3 +260,42 @@
 @media (prefers-reduced-motion:reduce) {
   .dashboard:not(.dashboard-ai-active)::before { animation:none !important; }
 }
+
+/* Full-bleed Home aurora: paint the iOS safe-area/status-bar region too.
+   The fixed layer prevents the page canvas showing as a separate strip above it. */
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] #root {
+  background-color: #f2f2f7 !important;
+}
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) {
+  overflow-x: clip !important;
+}
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  height: 430px !important;
+  min-height: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(127,218,198,.44), transparent 48%),
+    radial-gradient(ellipse at 91% 7%, rgba(255,174,150,.43), transparent 48%),
+    radial-gradient(ellipse at 49% 0%, rgba(245,208,157,.43), transparent 52%),
+    radial-gradient(ellipse at 43% 43%, rgba(196,177,235,.30), transparent 52%),
+    #f2f2f7 !important;
+  filter: blur(25px) saturate(108%) !important;
+  -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%) !important;
+  mask-image: linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%) !important;
+}
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .dash-main,
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .bottom-nav {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
+    animation: none !important;
+  }
+}
