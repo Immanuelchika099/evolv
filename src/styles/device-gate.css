@@ -1,0 +1,114 @@
+/* EVOLV desktop device gate — editorial, quiet and responsive. */
+.evolv-device-gate {
+  --gate-ink: #171816;
+  --gate-muted: #777b74;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 54px) clamp(24px, 7vw, 108px) 24px;
+  color: var(--gate-ink);
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(211, 222, 207, .68), transparent 37%),
+    radial-gradient(ellipse at 5% 5%, rgba(237, 231, 216, .8), transparent 34%),
+    #f5f5f0;
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.evolv-device-gate-grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+.evolv-device-gate-nav, .evolv-device-gate-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.evolv-device-gate-brand { display: inline-flex; align-items: center; width: 116px; height: 54px; }
+.evolv-device-gate-brand img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.evolv-device-gate-nav-note, .evolv-device-gate-footer { color: #858980; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.evolv-device-gate-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 110px);
+  width: min(100%, 1320px);
+  flex: 1;
+  margin: 0 auto;
+  padding: 42px 0 54px;
+}
+.evolv-device-gate-copy { max-width: 690px; padding: 22px 0; }
+.evolv-device-gate-eyebrow { display: inline-flex; align-items: center; gap: 11px; color: #777e70; font-size: 10px; font-weight: 650; letter-spacing: .18em; }
+.evolv-device-gate-eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #899b7d; box-shadow: 0 0 0 5px rgba(137,155,125,.13); }
+.evolv-device-gate-copy h1 { margin: 27px 0 24px; font-size: clamp(48px, 6.1vw, 86px); font-weight: 520; line-height: .99; letter-spacing: -.075em; }
+.evolv-device-gate-copy h1 em { color: #899780; font-style: normal; }
+.evolv-device-gate-copy > p { max-width: 510px; margin: 0; color: #70766d; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.75; }
+.evolv-device-gate-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 36px; }
+.evolv-device-gate-primary { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 56px; padding: 0 24px; border-radius: 999px; color: #fff; background: #171916; text-decoration: none; font-size: 13px; font-weight: 600; transition: transform .2s ease, background .2s ease; }
+.evolv-device-gate-primary:hover { transform: translateY(-2px); background: #343b31; }
+.evolv-device-gate-footnote { color: #898e85; font-size: 11px; }
+.evolv-device-gate-visual { position: relative; display: grid; place-items: center; min-height: 590px; }
+.evolv-device-gate-orbit { position: absolute; border: 1px solid rgba(132,148,124,.2); border-radius: 50%; }
+.evolv-device-gate-orbit-one { width: min(42vw, 570px); aspect-ratio: 1; }
+.evolv-device-gate-orbit-two { width: min(34vw, 460px); aspect-ratio: 1; }
+.evolv-device-gate-phone { position: relative; width: min(270px, 65%); min-height: 510px; padding: 17px 16px 15px; border: 7px solid #252824; border-radius: 39px; background: #f8f9f5; box-shadow: 0 35px 85px rgba(38,47,34,.22), inset 0 0 0 1px rgba(255,255,255,.7); transform: rotate(4deg); }
+.evolv-device-gate-phone-top { display: flex; align-items: center; justify-content: space-between; height: 18px; padding: 0 8px; color: #252824; font-size: 8px; font-weight: 700; }
+.evolv-device-gate-island { width: 66px; height: 15px; border-radius: 99px; background: #171916; }
+.evolv-device-gate-phone-brand { display: flex; align-items: center; justify-content: space-between; margin: 22px 2px 28px; }
+.evolv-device-gate-phone-brand img { width: 75px; height: 30px; object-fit: contain; object-position: left center; }
+.evolv-device-gate-phone-brand span { color: #899184; font-size: 5px; letter-spacing: .12em; }
+.evolv-device-gate-phone-greeting small, .evolv-device-gate-phone-card span { display: block; color: #92998d; font-size: 7px; letter-spacing: .1em; }
+.evolv-device-gate-phone-greeting strong { display: block; margin-top: 8px; color: #252824; font-size: 25px; font-weight: 550; line-height: 1.08; letter-spacing: -.06em; }
+.evolv-device-gate-phone-card { margin-top: 21px; padding: 16px; border-radius: 18px; background: #e9eee5; }
+.evolv-device-gate-phone-card b { display: block; margin-top: 6px; color: #333b30; font-size: 13px; }
+.evolv-device-gate-progress { height: 5px; margin: 15px 0; overflow: hidden; border-radius: 99px; background: #d4ddcf; }
+.evolv-device-gate-progress i { display: block; width: 64%; height: 100%; border-radius: inherit; background: #899b7d; }
+.evolv-device-gate-phone-meta { display: flex; align-items: center; justify-content: space-between; color: #858d7f; font-size: 7px; }
+.evolv-device-gate-phone-meta b { margin: 0; font-size: 8px; }
+.evolv-device-gate-phone-row { display: flex; align-items: center; gap: 11px; padding: 15px 3px; border-bottom: 1px solid #e9ebe5; }
+.evolv-device-gate-phone-row > span { color: #9aa391; font-size: 9px; }
+.evolv-device-gate-phone-row div { display: grid; gap: 4px; flex: 1; }
+.evolv-device-gate-phone-row b { color: #343a32; font-size: 9px; font-weight: 600; }
+.evolv-device-gate-phone-row small { color: #999f94; font-size: 7px; }
+.evolv-device-gate-phone-row > i { color: #899780; font-size: 12px; font-style: normal; }
+.evolv-device-gate-phone-tabs { display: flex; justify-content: space-around; margin-top: 20px; }
+.evolv-device-gate-phone-tabs i { width: 23px; height: 4px; border-radius: 9px; background: #dce1d7; }
+.evolv-device-gate-phone-tabs i:first-child { background: #899b7d; }
+.evolv-device-gate-note { position: absolute; right: 0; bottom: 34px; display: flex; align-items: center; gap: 9px; color: #788273; font-size: 11px; }
+.evolv-device-gate-note span { font-size: 20px; color: #91a185; }
+.evolv-device-gate-footer { padding-top: 16px; border-top: 1px solid rgba(95,105,88,.14); font-size: 9px; letter-spacing: .1em; }
+@media (max-width: 900px) {
+  .evolv-device-gate { padding-inline: 28px; }
+  .evolv-device-gate-content { grid-template-columns: 1fr .8fr; gap: 20px; }
+  .evolv-device-gate-copy h1 { font-size: clamp(44px, 6vw, 64px); }
+  .evolv-device-gate-visual { min-height: 500px; }
+  .evolv-device-gate-phone { transform: scale(.88) rotate(4deg); transform-origin: center; }
+}
+@media (max-width: 680px) {
+  .evolv-device-gate { min-height: 100svh; padding: 20px 22px 18px; }
+  .evolv-device-gate-nav-note { font-size: 8px; }
+  .evolv-device-gate-brand { width: 96px; height: 44px; }
+  .evolv-device-gate-content { grid-template-columns: 1fr; gap: 8px; padding: 46px 0 28px; }
+  .evolv-device-gate-copy { padding: 0; }
+  .evolv-device-gate-copy h1 { margin: 23px 0 18px; font-size: clamp(43px, 11vw, 62px); }
+  .evolv-device-gate-copy > p { font-size: 14px; line-height: 1.65; }
+  .evolv-device-gate-actions { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 25px; }
+  .evolv-device-gate-primary { min-height: 50px; }
+  .evolv-device-gate-visual { min-height: 430px; margin-top: 6px; }
+  .evolv-device-gate-orbit-one { width: 350px; max-width: 100%; }
+  .evolv-device-gate-orbit-two { width: 285px; max-width: 85%; }
+  .evolv-device-gate-phone { width: 230px; min-height: 440px; transform: scale(.82) rotate(4deg); transform-origin: top center; }
+  .evolv-device-gate-note { right: 0; bottom: 4px; font-size: 9px; }
+  .evolv-device-gate-footer { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evolv-device-gate-primary { transition: none; }
+}

@@ -961,14 +961,46 @@ function App() {
   // Keep the public marketing site available everywhere; only gate the app flow.
   if (isPrivateAppView && isUnsupportedAppDevice) {
     return (
-      <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '28px 22px', background: '#f0eff4', color: '#111113', fontFamily: '"Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
-        <section role="dialog" aria-modal="true" aria-labelledby="evolv-device-gate-title" style={{ width: 'min(100%, 440px)', padding: '42px 30px 34px', borderRadius: 30, background: '#fbfafd', textAlign: 'center', boxShadow: '0 18px 60px rgba(30,24,40,.08)' }}>
-          <div aria-hidden="true" style={{ width: 58, height: 58, display: 'grid', placeItems: 'center', margin: '0 auto 24px', borderRadius: 19, background: '#111113', color: '#fff', fontSize: 34, fontWeight: 600, letterSpacing: '-.06em' }}>e</div>
-          <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '.14em', color: '#8d8c96' }}>A MORE PERSONAL EXPERIENCE</span>
-          <h1 id="evolv-device-gate-title" style={{ margin: '14px 0 12px', fontSize: 'clamp(30px, 5vw, 38px)', lineHeight: 1.04, letterSpacing: '-.045em', fontWeight: 600 }}>EVOLV is made for your pocket.</h1>
-          <p style={{ margin: '0 auto', maxWidth: 340, color: '#777580', fontSize: 15, lineHeight: 1.55 }}>Our app experience is designed for phones and tablets. Open EVOLV on a mobile device to continue your journey, build your plan and access your dashboard.</p>
-          <a href="/" style={{ minHeight: 52, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 28, padding: '0 22px', borderRadius: 999, background: '#111113', color: '#fff', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>Back to the website <ArrowRight size={16}/></a>
+      <main className="evolv-device-gate">
+        <div className="evolv-device-gate-grain" aria-hidden="true" />
+        <header className="evolv-device-gate-nav">
+          <a className="evolv-device-gate-brand" href="https://evolv-track.vercel.app/" aria-label="EVOLV website">
+            <img src="/evolv-logo.svg" alt="EVOLV" />
+          </a>
+          <span className="evolv-device-gate-nav-note">A more personal experience</span>
+        </header>
+
+        <section className="evolv-device-gate-content" aria-labelledby="evolv-device-gate-title">
+          <div className="evolv-device-gate-copy">
+            <span className="evolv-device-gate-eyebrow"><span /> MADE FOR THE WAY YOU MOVE</span>
+            <h1 id="evolv-device-gate-title">Your life is full.<br /><em>Your growth deserves</em><br />a space of its own.</h1>
+            <p>EVOLV is designed for your phone or tablet — a more considered space to shape your goals, build better routines and see your progress, one day at a time.</p>
+            <div className="evolv-device-gate-actions">
+              <a className="evolv-device-gate-primary" href="https://evolv-track.vercel.app/">Back to the website <ArrowRight size={17} /></a>
+              <span className="evolv-device-gate-footnote">Open this page on your phone or tablet to continue.</span>
+            </div>
+          </div>
+
+          <div className="evolv-device-gate-visual" aria-hidden="true">
+            <div className="evolv-device-gate-orbit evolv-device-gate-orbit-one" />
+            <div className="evolv-device-gate-orbit evolv-device-gate-orbit-two" />
+            <div className="evolv-device-gate-phone">
+              <div className="evolv-device-gate-phone-top"><span>9:41</span><span className="evolv-device-gate-island" /><span>•••</span></div>
+              <div className="evolv-device-gate-phone-brand"><img src="/evolv-logo.svg" alt="" /><span>ONE DAY AT A TIME</span></div>
+              <div className="evolv-device-gate-phone-greeting"><small>MONDAY, NOVEMBER 29</small><strong>A little progress<br />goes a long way.</strong></div>
+              <div className="evolv-device-gate-phone-card">
+                <div><span>YOUR DAILY MOMENTUM</span><b>Keep showing up.</b></div>
+                <div className="evolv-device-gate-progress"><i /></div>
+                <div className="evolv-device-gate-phone-meta"><span>Today’s focus</span><b>3 small steps</b></div>
+              </div>
+              <div className="evolv-device-gate-phone-row"><span>01</span><div><b>Make room to grow</b><small>Your goals, in view</small></div><i>↗</i></div>
+              <div className="evolv-device-gate-phone-row"><span>02</span><div><b>Build your rhythm</b><small>One day at a time</small></div><i>↗</i></div>
+              <div className="evolv-device-gate-phone-tabs"><i /><i /><i /><i /></div>
+            </div>
+            <div className="evolv-device-gate-note"><span>✳</span> A calmer way to move forward.</div>
+          </div>
         </section>
+        <footer className="evolv-device-gate-footer"><span>© EVOLV</span><span>Built for your everyday becoming.</span></footer>
       </main>
     )
   }
