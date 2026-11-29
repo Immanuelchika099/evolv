@@ -14,7 +14,7 @@
 .dashboard:not(.dashboard-ai-active) .hs-home {
   background: transparent !important;
 }
-.dashboard:not(.dashboard-ai-active)::before {
+.dashboard:not(.dashboard-ai-active):has(.hs-home)::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -258,7 +258,7 @@
   .dashboard:not(.dashboard-ai-active) .hs-card-label { font-size:15px !important; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .dashboard:not(.dashboard-ai-active)::before { animation:none !important; }
+  .dashboard:not(.dashboard-ai-active):has(.hs-home)::before { animation:none !important; }
 }
 
 /* Full-bleed Home aurora: paint the iOS safe-area/status-bar region too.
@@ -271,7 +271,7 @@ html[data-theme="light"] #root {
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) {
   overflow-x: clip !important;
 }
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs-home)::before {
   /* The dashboard enters below the iOS safe-area. Its animated page wrapper
      can become the fixed-position containing block, so extend the aurora
      upward through the status-bar region instead of starting at y=0 here. */
@@ -294,13 +294,13 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before
   -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%) !important;
   mask-image: linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%) !important;
 }
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .dash-main,
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .bottom-nav {
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs-home) > .dash-main,
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs-home) > .bottom-nav {
   position: relative !important;
   z-index: 1 !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
+  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs-home)::before {
     animation: none !important;
   }
 }
