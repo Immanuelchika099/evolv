@@ -272,10 +272,15 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) {
   overflow-x: clip !important;
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
+  /* The dashboard enters below the iOS safe-area. Its animated page wrapper
+     can become the fixed-position containing block, so extend the aurora
+     upward through the status-bar region instead of starting at y=0 here. */
   position: fixed !important;
-  inset: 0 0 auto 0 !important;
+  top: calc(-1 * env(safe-area-inset-top, 0px)) !important;
+  right: 0 !important;
+  left: 0 !important;
   width: 100% !important;
-  height: 430px !important;
+  height: calc(430px + env(safe-area-inset-top, 0px)) !important;
   min-height: 0 !important;
   z-index: 0 !important;
   pointer-events: none !important;
