@@ -9,13 +9,13 @@ function BottomNav({ active, onNavigate, onLog, avatarUrl = '' }) {
     <nav className="ev-tabbar" aria-label="Main navigation">
       <div className="ev-tabbar__pill">
         <button type="button" className={selected === 'home' ? 'ev-tab is-active' : 'ev-tab'} onClick={() => onNavigate('overview')} aria-current={selected === 'home' ? 'page' : undefined}>
-          <House size={26} strokeWidth={2.25} /><span>Home</span>
+          <House size={23} strokeWidth={1.75} /><span>Home</span>
         </button>
         <button type="button" className={selected === 'routine' ? 'ev-tab is-active' : 'ev-tab'} onClick={() => onNavigate('routine')} aria-current={selected === 'routine' ? 'page' : undefined}>
-          <CalendarDays size={26} strokeWidth={2.25} /><span>Routine</span>
+          <CalendarDays size={23} strokeWidth={1.75} /><span>Routine</span>
         </button>
         <button type="button" className={selected === 'goals' ? 'ev-tab is-active' : 'ev-tab'} onClick={() => onNavigate('goals')} aria-current={selected === 'goals' ? 'page' : undefined}>
-          <Target size={26} strokeWidth={2.25} /><span>Goals</span>
+          <Target size={23} strokeWidth={1.75} /><span>Goals</span>
         </button>
       </div>
       <button type="button" className="ev-tabbar__fab" onClick={onLog} aria-label="Log" title="Log">
