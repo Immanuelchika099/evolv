@@ -157,15 +157,15 @@ export default function HealthSummaryHome({ pageProps }) {
     <section className="hs-section">
       <div className="hs-section-heading"><h2>Pinned</h2><button type="button" onClick={() => goTo('goals')}>Edit</button></div>
       <div className="hs-pin-grid">
-        <PinCard title="Steps" tone="orange" icon={Flame} value={todayCount} unit=" entries" detail="Today" onClick={() => goTo('logs')} graphic={<MiniBars tone="orange" values={week.map(day => day.count)}/>} />
-        <PinCard title="Walking Steadiness" tone="amber" icon={Activity} value={focusToday ? latestFocus : '—'} unit="" detail="Today" onClick={() => focusDef ? openLog(metricArea[focusDef.slug] || 'career', focusDef) : goTo('goals')} graphic={<span className="hs-orb tone-amber"><span/></span>} />
-        <PinCard title="State of Mind" tone="teal" icon={Heart} value={moodToday ? moodValue : '—'} unit="" detail="Yesterday" onClick={openReflection} graphic={<span className="hs-reflection-mark"><Heart size={28} fill="currentColor"/></span>} />
-        <PinCard title="Vitals" tone="rose" icon={Activity} value={streakDays} unit={streakDays === 1 ? ' day' : ' days'} detail="Current" onClick={() => setStreakOpen(true)} graphic={<MiniBars tone="rose" values={week.map(day => day.count)} />} />
+        <PinCard title="Daily activity" tone="orange" icon={Activity} value={todayCount} unit=" entries" detail="Today" onClick={() => goTo('logs')} graphic={<MiniBars tone="orange" values={week.map(day => day.count)}/>} />
+        <PinCard title="Focus today" tone="amber" icon={Focus} value={focusToday ? latestFocus : '—'} unit="" detail="Today" onClick={() => focusDef ? openLog(metricArea[focusDef.slug] || 'career', focusDef) : goTo('goals')} graphic={<span className="hs-orb tone-amber"><span/></span>} />
+        <PinCard title="State of mind" tone="teal" icon={Heart} value={moodToday ? moodValue : '—'} unit="" detail="Yesterday" onClick={openReflection} graphic={<span className="hs-reflection-mark"><Heart size={28} fill="currentColor"/></span>} />
+        <PinCard title="Current streak" tone="rose" icon={Flame} value={streakDays} unit={streakDays === 1 ? ' day' : ' days'} detail="Current" onClick={() => setStreakOpen(true)} graphic={<MiniBars tone="rose" values={week.map(day => day.count)} />} />
       </div>
     </section>
 
     <section className="hs-section">
-      <div className="hs-section-heading"><h2>Highlights</h2></div>
+      <div className="hs-section-heading"><h2>Your growth</h2></div>
       <SummaryRow icon={Target} tone="violet" title="Goals" detail={`${activeGoals.length} active`} onClick={() => goTo('goals')}/>
     </section>
 
