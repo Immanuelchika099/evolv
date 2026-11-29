@@ -131,6 +131,7 @@ export default function HealthSummaryHome({ pageProps }) {
 
   const now = new Date()
   const greeting = now.getHours() < 12 ? 'Good morning' : now.getHours() < 17 ? 'Good afternoon' : 'Good evening'
+  const todayLabel = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
 
   const focusDef = defs.find(def => /focus/i.test(String(def.slug || def.name || '')))
   const focusToday = focusDef && todayLogs.find(log => String(log.metric_id) === String(focusDef.id))
@@ -149,7 +150,7 @@ export default function HealthSummaryHome({ pageProps }) {
       <button type="button" className="hs-home-notification" onClick={() => goTo('notifications')} aria-label="Open notifications" title="Notifications"><Bell size={19} strokeWidth={2}/></button>
     </div>
     <header className="hs-home-heading">
-      <div className="hs-home-heading-copy"><h1><span>{greeting},</span><span className="hs-home-first-name">{firstName}</span></h1></div>
+      <div className="hs-home-heading-copy"><p className="hs-home-date">{todayLabel}</p><h1><span className="hs-home-greeting">{greeting},</span><span className="hs-home-first-name">{firstName}</span></h1></div>
     </header>
 
     {returningAfterBreak && <section className="hs-welcome-back">
