@@ -384,38 +384,6 @@ body { overflow-x: clip; }
 }
 
 
-/* Reference-matched Summary: animated pastel wash, expressive color and visual-first cards. */
-.dashboard .hs-home {
-  position: relative;
-  isolation: isolate;
-  padding: 20px 20px 0 !important;
-}
-.dashboard .hs-home::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -110px;
-  left: -24px;
-  right: -24px;
-  height: 570px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 12% 25%, rgba(221,166,244,.72), transparent 42%),
-    radial-gradient(ellipse at 82% 16%, rgba(133,225,194,.72), transparent 43%),
-    radial-gradient(ellipse at 50% 0%, rgba(255,218,155,.68), transparent 48%),
-    radial-gradient(ellipse at 34% 70%, rgba(248,183,205,.42), transparent 45%);
-  background-size: 150% 150%;
-  filter: blur(22px);
-  opacity: .95;
-  animation: hs-pastel-drift 16s ease-in-out infinite alternate;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-}
-@keyframes hs-pastel-drift {
-  0% { background-position: 0% 0%; transform: translate3d(-1%,0,0) scale(1); }
-  50% { background-position: 55% 35%; transform: translate3d(1.5%,1%,0) scale(1.04); }
-  100% { background-position: 100% 15%; transform: translate3d(-1%,2%,0) scale(1.02); }
-}
 .dashboard .hs-home-heading {
   display: flex;
   align-items: center;
