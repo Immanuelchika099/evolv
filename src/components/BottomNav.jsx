@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import './BottomNav.css'
 
 function BottomNav({ active, onNavigate, onLog, avatarUrl = '' }) {
-  const selected = active === 'routine' ? 'routine' : active === 'goals' ? 'goals' : 'home'
+  const selected = active === 'routine' ? 'routine' : active === 'goals' ? 'goals' : ['overview', 'progress', 'area', 'faith', 'money', 'notifications'].includes(active) ? 'home' : ''
 
   return createPortal(
     <nav className="ev-tabbar" aria-label="Main navigation">
