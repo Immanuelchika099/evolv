@@ -41,7 +41,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after 
     radial-gradient(ellipse at 49% 0%, rgba(215,205,245,.40), transparent 53%),
     #f2f2f7;
   opacity: 0;
-  animation: evolv-aurora-crossfade 6s ease-in-out infinite;
+  animation: evolv-aurora-crossfade 10s ease-in-out infinite;
 }
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > * {
   position: relative;
@@ -54,7 +54,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > * {
   100% { transform: translate3d(0, 0, 0) scale(1.01); }
 }
 
-/* Crossfade between warm orange and muted lavender palettes over 3 seconds. */
+/* Crossfade between warm orange and muted lavender palettes over 5 seconds each way. */
 @keyframes evolv-aurora-crossfade {
   0%, 100% { opacity: 0; }
   50% { opacity: 1; }
