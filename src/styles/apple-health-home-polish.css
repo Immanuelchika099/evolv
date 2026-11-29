@@ -364,3 +364,9 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .bott
   color: #17171b !important;
   stroke: #17171b !important;
 }
+
+
+/* Remove the floating Ask AI shortcut from the dashboard. */
+.dashboard .ai-floating-button {
+  display: none !important;
+}
