@@ -109,7 +109,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-heading
 
 /* Other authenticated pages clear the notch on their own first content row. */
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active)
-  .dash-main > .dashboard-pages > :is(.panel-page, .daily-routine-page, .goals-page, .progress-page, .settings-page, .profile-page, .profile-v2) {
+  .dash-main > :is(.panel-page, .daily-routine-page, .goals-page, .progress-page, .settings-page, .profile-page, .profile-v2) {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
