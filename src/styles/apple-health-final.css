@@ -461,11 +461,6 @@ body { overflow-x: clip; }
   .dashboard .hs-home-heading { padding-top: 48px !important; }
   .dashboard .hs-pin-card { min-height: 138px !important; padding: 17px !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dashboard .hs-home::before { animation: none !important; }
-}
-
-
 /* Remove the artificial top gutter across authenticated pages.
    The app bar is fixed/overlayed, so page wrappers must not reserve a second header gap. */
 .dashboard:not(.dashboard-ai-active) .dash-main {
