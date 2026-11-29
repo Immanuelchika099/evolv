@@ -158,7 +158,7 @@ export default function HealthSummaryHome({ pageProps }) {
     </section>}
 
     <section className="hs-section">
-      <div className="hs-section-heading"><h2>Pinned</h2><button type="button" onClick={() => goTo('goals')}>Edit</button></div>
+      <div className="hs-section-heading"><button type="button" onClick={() => goTo('goals')}>Edit</button></div>
       <div className="hs-pin-grid">
         <PinCard title="Daily activity" tone="orange" icon={Activity} value={todayCount} unit=" entries" detail="Today" onClick={() => goTo('logs')} graphic={<MiniBars tone="orange" values={week.map(day => day.count)}/>} />
         <PinCard title="Focus today" tone="amber" icon={Focus} value={focusToday ? latestFocus : '—'} unit="" detail="Today" onClick={() => focusDef ? openLog(metricArea[focusDef.slug] || 'career', focusDef) : goTo('goals')} graphic={<span className="hs-orb tone-amber"><span/></span>} />

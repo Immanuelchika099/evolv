@@ -384,38 +384,6 @@ body { overflow-x: clip; }
 }
 
 
-/* Reference-matched Summary: animated pastel wash, expressive color and visual-first cards. */
-.dashboard .hs-home {
-  position: relative;
-  isolation: isolate;
-  padding: 20px 20px 0 !important;
-}
-.dashboard .hs-home::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -110px;
-  left: -24px;
-  right: -24px;
-  height: 570px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 12% 25%, rgba(221,166,244,.72), transparent 42%),
-    radial-gradient(ellipse at 82% 16%, rgba(133,225,194,.72), transparent 43%),
-    radial-gradient(ellipse at 50% 0%, rgba(255,218,155,.68), transparent 48%),
-    radial-gradient(ellipse at 34% 70%, rgba(248,183,205,.42), transparent 45%);
-  background-size: 150% 150%;
-  filter: blur(22px);
-  opacity: .95;
-  animation: hs-pastel-drift 16s ease-in-out infinite alternate;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-}
-@keyframes hs-pastel-drift {
-  0% { background-position: 0% 0%; transform: translate3d(-1%,0,0) scale(1); }
-  50% { background-position: 55% 35%; transform: translate3d(1.5%,1%,0) scale(1.04); }
-  100% { background-position: 100% 15%; transform: translate3d(-1%,2%,0) scale(1.02); }
-}
 .dashboard .hs-home-heading {
   display: flex;
   align-items: center;
@@ -493,11 +461,6 @@ body { overflow-x: clip; }
   .dashboard .hs-home-heading { padding-top: 48px !important; }
   .dashboard .hs-pin-card { min-height: 138px !important; padding: 17px !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dashboard .hs-home::before { animation: none !important; }
-}
-
-
 /* Remove the artificial top gutter across authenticated pages.
    The app bar is fixed/overlayed, so page wrappers must not reserve a second header gap. */
 .dashboard:not(.dashboard-ai-active) .dash-main {
@@ -594,29 +557,6 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .profil
 
 /* One continuous, viewport-sized animated aurora behind every authenticated page.
    This replaces the short Home-only pseudo-element, which ended partway down the screen. */
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
-  content: "" !important;
-  display: block !important;
-  position: fixed !important;
-  z-index: 0 !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100dvh !important;
-  min-height: 100dvh !important;
-  pointer-events: none !important;
-  opacity: 1 !important;
-  background:
-    radial-gradient(ellipse at 8% 16%, rgba(208,164,239,.62), transparent 48%),
-    radial-gradient(ellipse at 88% 12%, rgba(130,222,193,.62), transparent 48%),
-    radial-gradient(ellipse at 48% 2%, rgba(255,205,157,.58), transparent 50%),
-    radial-gradient(ellipse at 40% 68%, rgba(245,180,207,.40), transparent 52%),
-    #f2f2f7 !important;
-  background-size: 150% 150% !important;
-  background-position: 0% 0% !important;
-  filter: blur(24px) saturate(118%) !important;
-  animation: evolv-app-aurora 18s ease-in-out infinite alternate !important;
-  will-change: background-position, filter !important;
-}
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::after {
   content: none !important;
   display: none !important;
@@ -635,10 +575,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .panel-
   100% { background-position: 100% 100%; filter: blur(26px) saturate(120%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
-    animation: none !important;
   }
-}
 
 
 /* Full-bleed mobile canvas: remove the duplicate app chrome above page headings. */
@@ -665,23 +602,6 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .panel-
   .dashboard::after {
     display: none !important;
     content: none !important;
-  }
-  .dashboard::before {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    z-index: -1 !important;
-    opacity: 1 !important;
-    pointer-events: none !important;
-    background:
-      radial-gradient(ellipse at 12% 5%, rgba(219,174,239,.70), transparent 43%),
-      radial-gradient(ellipse at 86% 7%, rgba(144,226,199,.68), transparent 44%),
-      radial-gradient(ellipse at 48% 0%, rgba(255,218,166,.62), transparent 48%),
-      radial-gradient(ellipse at 35% 28%, rgba(246,188,211,.34), transparent 48%),
-      #f2f2f7 !important;
-    filter: blur(24px) !important;
-    animation: evolv-aurora-drift 18s ease-in-out infinite alternate !important;
   }
   .dashboard .dash-main {
     width: 100% !important;
@@ -732,12 +652,6 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-hom
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.panel-page,.goals-page,.progress-page,.daily-routine-page,.profile-v2,.settings-page,.profile-page) {
   padding-top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
   margin-top: 0 !important;
-}
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
-  z-index: 0 !important;
-  position: fixed !important;
-  inset: 0 !important;
-  height: 100dvh !important;
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .dash-main {
   position: relative !important;
@@ -795,32 +709,6 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.pa
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) {
   background: #f2f2f7 !important;
 }
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: auto !important;
-  width: 100% !important;
-  height: 390px !important;
-  min-height: 0 !important;
-  z-index: 0 !important;
-  background:
-    radial-gradient(ellipse at 8% 12%, rgba(208,164,239,.62), transparent 48%),
-    radial-gradient(ellipse at 88% 8%, rgba(130,222,193,.62), transparent 48%),
-    radial-gradient(ellipse at 48% 0%, rgba(255,205,157,.58), transparent 50%),
-    radial-gradient(ellipse at 40% 68%, rgba(245,180,207,.40), transparent 52%),
-    #f2f2f7 !important;
-  background-size: 150% 150% !important;
-  filter: blur(24px) saturate(118%) !important;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%) !important;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%) !important;
-  animation: evolv-app-aurora 18s ease-in-out infinite alternate !important;
-}
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home::before {
-  content: none !important;
-  display: none !important;
-}
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .dash-main,
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home,
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.panel-page,.goals-page,.progress-page,.daily-routine-page,.profile-v2,.settings-page,.profile-page) {
@@ -832,8 +720,4 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .dash-m
   z-index: 1 !important;
 }
 @media (max-width: 700px) {
-  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active)::before {
-    position: absolute !important;
-    height: 390px !important;
   }
-}
