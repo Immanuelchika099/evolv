@@ -150,7 +150,6 @@ export default function HealthSummaryHome({ pageProps }) {
     </div>
     <header className="hs-home-heading">
       <div className="hs-home-heading-copy"><h1><span>{greeting},</span><span className="hs-home-first-name">{firstName}</span></h1></div>
-      <button type="button" className="hs-home-avatar" onClick={() => goTo('profile')} aria-label="Open profile">{firstName.slice(0,1).toUpperCase()}</button>
     </header>
 
     {returningAfterBreak && <section className="hs-welcome-back">
