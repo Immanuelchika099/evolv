@@ -62,7 +62,7 @@
   gap: 2px !important;
   margin: 0 !important;
   color: var(--hs-ink) !important;
-  font-size: clamp(32px,8vw,43px) !important;
+  font-size: clamp(36px,8.5vw,48px) !important;
   font-weight: 850 !important;
   line-height: 1.02 !important;
   letter-spacing: -.055em !important;
@@ -355,4 +355,12 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .bott
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-heading {
   padding-top: 8px !important;
+}
+
+
+/* Keep the streak symbol consistent with the dark Home iconography. */
+.dashboard:not(.dashboard-ai-active) .hs-home-streak .streak-chip svg,
+.dashboard:not(.dashboard-ai-active) .hs-home-streak .streak-widget svg {
+  color: #17171b !important;
+  stroke: #17171b !important;
 }
