@@ -18,6 +18,7 @@ import './styles/light-dashboard-visual-fixes.css'
 import './styles/apple-health-final.css'
 import './styles/apple-health-home-polish.css'
 import './styles/ios-full-bleed-safe-area.css'
+import './styles/device-gate.css'
 import { applyThemePreference, getThemePreference } from './lib/theme'
 
 applyThemePreference(getThemePreference())
