@@ -311,6 +311,14 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   stroke: #17171b !important;
 }
 
+/* The streak count stays white; only the flame icon is dark. */
+.dashboard:not(.dashboard-ai-active) .hs-home-streak .streak-chip span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 
 /* Remove the floating Ask AI shortcut from the dashboard. */
 .dashboard .ai-floating-button {
