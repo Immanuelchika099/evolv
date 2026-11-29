@@ -299,3 +299,45 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .bott
     animation: none !important;
   }
 }
+
+
+/* Home header controls now live inside the Home gradient, above the greeting. */
+.dashboard:not(.dashboard-ai-active) .hs-home-top-actions {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  min-height: 42px !important;
+  margin: 0 2px 8px !important;
+}
+.dashboard:not(.dashboard-ai-active) .hs-home-streak {
+  display: flex !important;
+  align-items: center !important;
+}
+.dashboard:not(.dashboard-ai-active) .hs-home-streak .streak-widget,
+.dashboard:not(.dashboard-ai-active) .hs-home-streak button {
+  min-height: 40px !important;
+}
+.dashboard:not(.dashboard-ai-active) .hs-home-notification {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 50% !important;
+  color: #17171b !important;
+  background: rgba(255,255,255,.62) !important;
+  box-shadow: 0 3px 12px rgba(35,35,48,.06) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+  backdrop-filter: blur(12px) saturate(125%) !important;
+}
+.dashboard:not(.dashboard-ai-active) .hs-home-notification:active {
+  transform: scale(.96) !important;
+}
+.dashboard:not(.dashboard-ai-active) .hs-home-heading {
+  padding-top: 8px !important;
+}
