@@ -345,3 +345,9 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   line-height: 1 !important;
   letter-spacing: -.06em !important;
 }
+
+
+/* Slightly enlarge the first-name line beneath the greeting. */
+.dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-first-name {
+  font-size: 1.04em !important;
+}
