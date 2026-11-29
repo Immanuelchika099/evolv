@@ -13,7 +13,8 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home {
   position: relative !important;
   isolation: isolate !important;
 }
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before,
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -21,19 +22,26 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before
   width: 100%;
   height: 470px;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 8% 12%, rgba(127,218,198,.44), transparent 49%),
-    radial-gradient(ellipse at 91% 8%, rgba(255,174,150,.43), transparent 49%),
-    radial-gradient(ellipse at 49% 0%, rgba(245,208,157,.43), transparent 53%),
-    radial-gradient(ellipse at 43% 44%, rgba(196,177,235,.30), transparent 53%),
-    #f2f2f7;
-  filter: blur(25px) saturate(108%) hue-rotate(0deg);
+  filter: blur(25px) saturate(108%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
-  animation:
-    evolv-viewport-aurora 24s ease-in-out infinite alternate,
-    evolv-aurora-colors 12s steps(4, end) infinite;
-  will-change: auto;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255,157,105,.48), transparent 49%),
+    radial-gradient(ellipse at 91% 8%, rgba(255,190,145,.42), transparent 49%),
+    radial-gradient(ellipse at 49% 0%, rgba(255,218,174,.46), transparent 53%),
+    #f2f2f7;
+  animation: evolv-viewport-aurora 24s ease-in-out infinite alternate;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(185,174,235,.43), transparent 49%),
+    radial-gradient(ellipse at 91% 8%, rgba(255,185,165,.36), transparent 49%),
+    radial-gradient(ellipse at 49% 0%, rgba(215,205,245,.40), transparent 53%),
+    #f2f2f7;
+  opacity: 0;
+  animation: evolv-aurora-crossfade 6s ease-in-out infinite;
 }
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > * {
   position: relative;
@@ -46,13 +54,10 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > * {
   100% { transform: translate3d(0, 0, 0) scale(1.01); }
 }
 
-/* Shift the gradient palette in four distinct stages: one every 3 seconds. */
-@keyframes evolv-aurora-colors {
-  0% { filter: blur(25px) saturate(108%) hue-rotate(0deg); }
-  25% { filter: blur(25px) saturate(108%) hue-rotate(90deg); }
-  50% { filter: blur(25px) saturate(108%) hue-rotate(180deg); }
-  75% { filter: blur(25px) saturate(108%) hue-rotate(270deg); }
-  100% { filter: blur(25px) saturate(108%) hue-rotate(360deg); }
+/* Crossfade between warm orange and muted lavender palettes over 3 seconds. */
+@keyframes evolv-aurora-crossfade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 
 body:has(#root .dashboard) {
@@ -140,5 +145,9 @@ body:has(#root .dashboard.dashboard-ai-active) .dashboard .ai-page {
   body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before {
     animation: none;
     will-change: auto;
+  }
+  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
+    animation: none;
+    opacity: 0;
   }
 }
