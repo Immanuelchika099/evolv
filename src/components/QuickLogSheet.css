@@ -1695,3 +1695,49 @@
 @media (prefers-reduced-motion: reduce) {
   .quick-log-wheel-close { transition: none; }
 }
+
+
+/* Soft light behind the floating Log wheel, with stronger glass blur. */
+.quick-log-overlay.quick-log-wheel-mode {
+  isolation: isolate !important;
+  background: rgba(255,255,255,.13) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.08) brightness(1.06) !important;
+  backdrop-filter: blur(20px) saturate(1.08) brightness(1.06) !important;
+}
+.quick-log-overlay.quick-log-wheel-mode::before {
+  content: "";
+  position: absolute;
+  right: -8rem;
+  bottom: 4rem;
+  width: min(82vw, 54rem);
+  height: min(76dvh, 62rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 72% 76%,
+    rgba(255,255,255,.19) 0%,
+    rgba(255,255,255,.105) 34%,
+    rgba(255,255,255,.035) 57%,
+    rgba(255,255,255,0) 76%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+.quick-log-overlay.quick-log-wheel-mode .quick-log-sheet {
+  position: relative !important;
+  z-index: 1 !important;
+}
+.quick-log-overlay.quick-log-wheel-mode .quick-log-content,
+.quick-log-overlay.quick-log-wheel-mode .quick-log-menu,
+.quick-log-overlay.quick-log-wheel-mode .option-wheel {
+  position: relative;
+  z-index: 1;
+}
+.quick-log-overlay.quick-log-wheel-mode .option-wheel__item {
+  font-size: 4.3rem !important;
+}
+@media (max-width: 480px) {
+  .quick-log-overlay.quick-log-wheel-mode .option-wheel__item {
+    font-size: 4.3rem !important;
+  }
+}
