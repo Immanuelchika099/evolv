@@ -146,8 +146,8 @@ export default function HealthSummaryHome({ pageProps }) {
 
   return <main className="hs-home">
     <div className="hs-home-top-actions" aria-label="Home shortcuts">
-      <div className="hs-home-streak">{StreakControl ? <StreakControl /> : null}</div>
       <button type="button" className="hs-home-notification" onClick={() => goTo('notifications')} aria-label="Open notifications" title="Notifications"><Bell size={19} strokeWidth={2}/></button>
+      <div className="hs-home-streak">{StreakControl ? <StreakControl /> : null}</div>
       <button type="button" className="hs-home-profile-action" onClick={() => goTo('profile')} aria-label="Open profile" title="Profile">{avatarUrl ? <img src={avatarUrl} alt="" /> : <UserRound size={19} strokeWidth={2}/>}</button>
     </div>
     <header className="hs-home-heading">
