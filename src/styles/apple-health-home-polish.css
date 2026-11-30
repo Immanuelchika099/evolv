@@ -347,14 +347,14 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-greeting {
   color: #777780 !important;
-  font-size: clamp(27px, 7.2vw, 32px) !important;
+  font-size: clamp(24px, 6.5vw, 28px) !important;
   font-weight: 650 !important;
   line-height: 1.12 !important;
   letter-spacing: -.045em !important;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-first-name {
   color: #17171b !important;
-  font-size: clamp(46px, 12vw, 56px) !important;
+  font-size: clamp(54px, 14vw, 66px) !important;
   font-weight: 850 !important;
   line-height: .98 !important;
   letter-spacing: -.065em !important;
