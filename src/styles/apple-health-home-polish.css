@@ -327,29 +327,36 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
 }
 
 
-/* Restore the date line above the Home greeting and give the greeting more presence. */
+/* Give the Home greeting a clearer editorial hierarchy. */
 .dashboard:not(.dashboard-ai-active) .hs-home-heading-copy {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-date {
-  margin: 0 0 9px 2px !important;
-  color: #777780 !important;
-  font-size: 14px !important;
-  font-weight: 650 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -.01em !important;
+  margin: 0 0 12px 2px !important;
+  color: #85858d !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.005em !important;
+}
+.dashboard:not(.dashboard-ai-active) .hs-home-heading h1 {
+  gap: 3px !important;
+  line-height: 1 !important;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-greeting {
-  font-size: clamp(40px, 9.5vw, 54px) !important;
-  line-height: 1 !important;
-  letter-spacing: -.06em !important;
+  color: #777780 !important;
+  font-size: clamp(27px, 7.2vw, 32px) !important;
+  font-weight: 650 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.045em !important;
 }
-
-
-/* Slightly enlarge the first-name line beneath the greeting. */
 .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-first-name {
-  font-size: 1.04em !important;
-  opacity: .62 !important;
+  color: #17171b !important;
+  font-size: clamp(46px, 12vw, 56px) !important;
+  font-weight: 850 !important;
+  line-height: .98 !important;
+  letter-spacing: -.065em !important;
+  opacity: 1 !important;
 }
