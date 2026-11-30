@@ -172,3 +172,9 @@ html[data-theme="light"] body:has(#root .dashboard) #root .dashboard:not(.dashbo
   letter-spacing: -.065em !important;
   opacity: 1 !important;
 }
+
+
+/* Dock position: lower it further while preserving the iPhone safe-area inset. */
+html[data-theme="light"] body:has(#root .dashboard) #root .dashboard:not(.dashboard-ai-active) .evolv-bottom-nav {
+  bottom: calc(env(safe-area-inset-bottom, 0px) - 10px) !important;
+}
