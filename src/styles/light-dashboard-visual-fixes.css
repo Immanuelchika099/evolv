@@ -175,7 +175,7 @@ body:has(.dashboard), #root:has(.dashboard),
   position: fixed !important;
   left: 50% !important;
   right: auto !important;
-  bottom: max(1.2rem, env(safe-area-inset-bottom, 0px)) !important;
+  bottom: max(4px, env(safe-area-inset-bottom, 0px)) !important;
   transform: translateX(-50%) !important;
   width: min(56rem, calc(100% - 2.4rem)) !important;
   min-height: 6.8rem !important;
