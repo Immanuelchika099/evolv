@@ -272,6 +272,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   min-height: 40px !important;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-notification {
+  margin-right: auto !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
