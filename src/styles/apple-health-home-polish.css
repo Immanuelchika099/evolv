@@ -261,7 +261,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   justify-content: flex-end !important;
   gap: 12px !important;
   min-height: 42px !important;
-  margin: 0 2px 22px !important;
+  margin: 0 2px 36px !important;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-streak {
   display: flex !important;
