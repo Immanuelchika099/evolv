@@ -358,7 +358,10 @@
 .dashboard .notifications-page-hero h2 {
   margin: 0 !important;
   color: #17171b !important;
-  font: 650 clamp(3.2rem, 7vw, 4.4rem)/1.05 inherit !important;
+  font-family: inherit !important;
+  font-size: clamp(3.2rem, 7vw, 4.4rem) !important;
+  font-weight: 650 !important;
+  line-height: 1.05 !important;
   letter-spacing: -.055em !important;
 }
 .dashboard .notifications-page-list {
