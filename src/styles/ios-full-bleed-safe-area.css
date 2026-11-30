@@ -187,3 +187,76 @@ html body .evolv-bottom-nav {
   bottom: env(safe-area-inset-bottom, 0px) !important;
   transform: translateX(-50%) !important;
 }
+
+ 
+/* Streak sheet: restrained monochrome finish. The sheet is portaled to body,
+   so these selectors intentionally do not depend on a .dashboard ancestor. */
+body .streak-sheet {
+  color: #17171b !important;
+  background: #f3f3f6 !important;
+}
+body .streak-sheet .streak-head,
+body .streak-sheet .streak-tools {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body .streak-sheet .streak-tools {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 14px !important;
+  padding: 0 !important;
+}
+body .streak-sheet .streak-tools button {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  color: #45454d !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+body .streak-sheet .streak-tools button:active {
+  background: rgba(25,25,30,.06) !important;
+}
+body .streak-sheet .streak-tools button svg,
+body .streak-sheet .streak-now > svg,
+body .streak-sheet .streak-best svg {
+  color: #62626b !important;
+  stroke: currentColor !important;
+}
+body .streak-sheet .streak-stats {
+  background: #e9e9ee !important;
+  border: 1px solid #dedee5 !important;
+  box-shadow: none !important;
+}
+body .streak-sheet .streak-stat + .streak-stat {
+  border-left-color: #d5d5dd !important;
+}
+body .streak-sheet .streak-ring-icon,
+body .streak-sheet .streak-ring-small {
+  border-color: #777780 !important;
+  background: #dedee5 !important;
+}
+body .streak-sheet .streak-week .cell.active {
+  background: #29292f !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body .streak-sheet .streak-week .cell.active::before {
+  background: #fff !important;
+}
+body .streak-sheet .streak-week .cell.today {
+  background: #17171b !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: none !important;
+}
+body .streak-sheet .streak-week .cell.today::before {
+  background: #fff !important;
+}
+body .streak-sheet .streak-week .name {
+  color: #55555e !important;
+}
