@@ -610,8 +610,8 @@ function NotificationsPage({ pageProps }) {
   })
 
   return <section className="panel-page dashboard-panel notifications-page">
-    <button className="area-back" onClick={() => goTo('overview')}>
-      <ChevronLeft size={16} /> Home
+    <button className="area-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}>
+      <ChevronLeft size={19} />
     </button>
     <div className="notifications-page-hero">
       <h2>Notifications</h2>
