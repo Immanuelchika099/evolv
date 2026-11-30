@@ -552,60 +552,86 @@ function ProfilePage({ pageProps }) {
 }
 
 function NotificationsPage({ pageProps }) {
-  const { notifications = [], goTo, deleteNotification } = pageProps
-  const [selectedIds, setSelectedIds] = useState([])
-  const allSelected = notifications.length > 0 && notifications.every(item => selectedIds.includes(item.id))
-  const selectedCount = notifications.filter(item => selectedIds.includes(item.id)).length
+  const { notifications = [], goTo } = pageProps
+  const today = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date())
 
-  useEffect(() => {
-    setSelectedIds(current => current.filter(id => notifications.some(item => item.id === id)))
-  }, [notifications])
-
-  function toggleSelected(id) {
-    setSelectedIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])
+  const getDateKey = item => {
+    if (item.delivery_date) return String(item.delivery_date).slice(0, 10)
+    const date = new Date(item.created_at)
+    return Number.isNaN(date.getTime())
+      ? ''
+      : new Intl.DateTimeFormat('en-CA', {
+          year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(date)
   }
 
-  async function deleteSelected() {
-    const selected = notifications.filter(item => selectedIds.includes(item.id))
-    if (!selected.length) return
-    if (!window.confirm(`Delete ${selected.length} selected notification${selected.length === 1 ? '' : 's'}?`)) return
-    for (const item of selected) await deleteNotification?.(item)
-    setSelectedIds([])
+  const todayItems = notifications.filter(item => getDateKey(item) === today)
+  const earlierItems = notifications.filter(item => getDateKey(item) !== today)
+
+  const notificationCopy = item => ({
+    morning: { title: 'A fresh start', detail: 'Your daily check-in is ready.' },
+    hydration: { title: 'Time for a water break', detail: 'Take a moment to hydrate.' },
+    reflection: { title: 'Your day in review', detail: 'A little time to reflect.' }
+  }[item.kind] || { title: 'A note from EVOLV', detail: 'You have a new reminder.' })
+
+  const openNotification = item => {
+    if (item.kind === 'hydration') goTo('area', 'health')
+    else if (item.kind === 'reflection') goTo('area', 'mind')
+    else goTo('overview')
   }
+
+  const timeLabel = item => {
+    const value = item.created_at || item.delivery_date
+    if (!value) return ''
+    const date = new Date(value)
+    if (Number.isNaN(date.getTime())) return ''
+    return getDateKey(item) === today
+      ? date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      : date.toLocaleDateString([], { month: 'short', day: 'numeric' })
+  }
+
+  const renderRows = items => items.map(item => {
+    const copy = notificationCopy(item)
+    return <button
+      type="button"
+      className="notification-page-row"
+      key={item.id}
+      onClick={() => openNotification(item)}
+    >
+      <span className="notification-page-icon"><Bell size={17} /></span>
+      <span className="notification-page-copy">
+        <strong>{copy.title}</strong>
+        <span>{copy.detail}</span>
+      </span>
+      <time>{timeLabel(item)}</time>
+    </button>
+  })
 
   return <section className="panel-page dashboard-panel notifications-page">
-        <button className="area-back" onClick={()=>goTo('overview')}><ChevronLeft size={16}/> Home</button>
-        <div className="notifications-page-hero">
-          <span className="section-label">YOUR NOTIFICATIONS</span>
-          <h2>Notifications.</h2>
-        </div>
-        {notifications.length > 0 && <div className="notifications-bulk-actions">
-          <button type="button" className="notifications-select-all" onClick={() => setSelectedIds(allSelected ? [] : notifications.map(item => item.id))} aria-pressed={allSelected}>
-            {allSelected ? 'Deselect all' : 'Select all'}
-          </button>
-          {selectedCount > 0 && <span>{selectedCount} selected</span>}
-          <button type="button" className="notifications-delete-selected" onClick={deleteSelected} disabled={!selectedCount}>
-            <Trash2 size={15}/><span>Delete selected</span>
-          </button>
-        </div>}
-        <div className="notifications-page-list">
-          {notifications.length ? notifications.map(item=>{
-            const copy={
-              morning:{title:'Start your day with intention.',body:'A small reminder from EVOLV to check in with yourself and choose what matters today.'},
-              hydration:{title:'Take a small reset.',body:'A gentle moment to drink some water, breathe and check in with how your day is going.'},
-              reflection:{title:'Time to wind down.',body:'Your evening reflection is ready. Take a quiet moment to notice how today felt.'}
-            }[item.kind]||{title:'A note from EVOLV.',body:'You have a new reminder from EVOLV.'}
-            const selected = selectedIds.includes(item.id)
-            return <article className={'notification-page-row' + (selected ? ' is-selected' : '')} key={item.id}>
-              <label className="notification-page-select" aria-label={`Select notification: ${copy.title}`}>
-                <input type="checkbox" checked={selected} onChange={() => toggleSelected(item.id)} />
-                <span aria-hidden="true"/>
-              </label>
-              <span className="notification-page-icon"><Bell size={17}/></span>
-              <div className="notification-page-copy"><span>{item.kind.toUpperCase()} · {new Date(item.delivery_date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><strong>{copy.title}</strong><p>{copy.body}</p></div>
-              <button type="button" className="notification-page-delete" onClick={()=>deleteNotification?.(item)} aria-label="Delete notification" title="Delete notification"><Trash2 size={16}/></button>
-            </article>
-          }) : <div className="notifications-empty"><Bell size={24}/><strong>No notifications yet.</strong><p>When EVOLV sends a reminder, it will appear here.</p></div>}
-        </div>
-      </section>
+    <button className="area-back" onClick={() => goTo('overview')}>
+      <ChevronLeft size={16} /> Home
+    </button>
+    <div className="notifications-page-hero">
+      <h2>Notifications</h2>
+    </div>
+    {notifications.length ? (
+      <div className="notifications-page-list">
+        {todayItems.length > 0 && <>
+          <h3 className="notification-group-heading">Today</h3>
+          {renderRows(todayItems)}
+        </>}
+        {earlierItems.length > 0 && <>
+          <h3 className="notification-group-heading">Earlier</h3>
+          {renderRows(earlierItems)}
+        </>}
+      </div>
+    ) : (
+      <div className="notifications-empty">
+        <Bell size={21} />
+        <strong>You're all caught up.</strong>
+      </div>
+    )}
+  </section>
 }
