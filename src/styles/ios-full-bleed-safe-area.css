@@ -178,3 +178,12 @@ html[data-theme="light"] body:has(#root .dashboard) #root .dashboard:not(.dashbo
 html[data-theme="light"] body:has(#root .dashboard) #root .dashboard:not(.dashboard-ai-active) .evolv-bottom-nav {
   bottom: calc(env(safe-area-inset-bottom, 0px) - 10px) !important;
 }
+
+
+/* The dock can render outside the dashboard wrapper on some app routes.
+   Target it directly so wrapper/theme selectors cannot leave it floating high. */
+html body .evolv-bottom-nav {
+  position: fixed !important;
+  bottom: env(safe-area-inset-bottom, 0px) !important;
+  transform: translateX(-50%) !important;
+}
