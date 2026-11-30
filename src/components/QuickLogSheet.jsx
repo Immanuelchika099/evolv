@@ -395,8 +395,8 @@ export default function QuickLogSheet({ onClose, onLogWithAI, onLogManual, onSav
             <OptionWheel
               items={loggingOptionTitles}
               defaultSelected={2}
-              textColor="#a6a6a6"
-              activeColor="#ffffff"
+              textColor="#55555b"
+              activeColor="#111114"
               side="right"
               fontSize={4}
               spacing={1.22}
