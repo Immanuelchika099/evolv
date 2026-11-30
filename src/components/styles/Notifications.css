@@ -465,3 +465,44 @@
     height: 3.6rem !important;
   }
 }
+
+
+/* Notifications header and back control: clean light-mode treatment. */
+html[data-theme="light"] body #root .dashboard .notifications-page .notifications-page-hero,
+html[data-theme="light"] body #root .dashboard .notifications-page .notifications-page-hero h2 {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] body #root .dashboard .notifications-page .notifications-page-hero::before,
+html[data-theme="light"] body #root .dashboard .notifications-page .notifications-page-hero::after,
+html[data-theme="light"] body #root .dashboard .notifications-page .notifications-page-hero h2::before,
+html[data-theme="light"] body #root .dashboard .notifications-page .notifications-page-hero h2::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-theme="light"] body #root .dashboard .notifications-page .area-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  color: #17171b !important;
+  -webkit-text-fill-color: #17171b !important;
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgba(20,20,25,.08) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+html[data-theme="light"] body #root .dashboard .notifications-page .area-back svg {
+  width: 19px !important;
+  height: 19px !important;
+  color: #17171b !important;
+  stroke: currentColor !important;
+}
