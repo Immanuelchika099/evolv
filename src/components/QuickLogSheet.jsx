@@ -398,7 +398,7 @@ export default function QuickLogSheet({ onClose, onLogWithAI, onLogManual, onSav
               textColor="#55555b"
               activeColor="#111114"
               side="right"
-              fontSize={4}
+              fontSize={4.3}
               spacing={1.22}
               curve={1.8}
               tilt={7.2}
