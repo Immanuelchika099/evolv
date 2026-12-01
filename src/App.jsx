@@ -2738,7 +2738,7 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
     StreakWidget,
   }
 
-  return <div className={`page-enter dashboard ${active==='ai'?'dashboard-ai-active':''}`}>
+  return <div className={`dashboard dashboard-${active}-active ${active==='ai'?'dashboard-ai-active':''}`}>
     <DesktopSidebar active={active} onNavigate={goTo} open={desktopSidebarOpen} onToggle={setDesktopSidebarOpen}/>
     <main className="dash-main">
       {error&&<p className="auth-error" role="alert">{error}</p>}
