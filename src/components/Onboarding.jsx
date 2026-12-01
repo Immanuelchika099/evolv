@@ -99,7 +99,7 @@ function Building({ onDone }) {
   const C = 2 * Math.PI * 88;
   const active = BUILD.findIndex((_, i) => p < (i + 1) * 25);
   return <div className="ev-body ev-center">
-    <div className="ev-ring"><svg viewBox="0 0 200 200" aria-hidden><circle cx="100" cy="100" r="88" strokeDasharray={`${(p / 100) * C} ${C}`} /></svg><span className="ev-core">🧠</span><i className="ev-em f1">📝</i><i className="ev-em f2">💡</i><i className="ev-em f3">✅</i><i className="ev-em f4">⏰</i></div>
+    <div className="ev-ring"><svg viewBox="0 0 200 200" aria-hidden><circle cx="100" cy="100" r="88" strokeDasharray={`${(p / 100) * C} ${C}`} /></svg><span className="ev-build-object ev-build-object--brain" aria-hidden="true" /><span className="ev-build-object f1" aria-hidden="true" /><span className="ev-build-object f2" aria-hidden="true" /><span className="ev-build-object f3" aria-hidden="true" /><span className="ev-build-object f4" aria-hidden="true" /></div>
     <div className="ev-pct">{Math.round(p)}%</div><h1 className="ev-h">Building your{"\n"}plan…</h1><p className="ev-sub">Evolv AI is shaping your day around your goals.</p>
     <ul className="ev-card ev-list">{BUILD.map((t, i) => { const st = p >= (i + 1) * 25 ? "done" : i === active ? "live" : "wait"; return <li key={t} className={st}><span className="ev-dot">{st === "done" && <Tick />}</span>{t}{st === "live" && <em>…</em>}</li>; })}</ul>
   </div>;
