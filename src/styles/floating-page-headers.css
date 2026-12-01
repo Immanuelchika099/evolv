@@ -273,7 +273,7 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2 {
   min-height: 100dvh !important;
-  padding: calc(148px + env(safe-area-inset-top, 0px)) 16px calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: calc(184px + env(safe-area-inset-top, 0px)) 16px calc(108px + env(safe-area-inset-bottom, 0px)) !important;
   color: #17171B !important;
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-summary,
