@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, AlarmClock, Apple, Bell, BookOpen, Brain, Check, ChevronDown, ChevronRight, Clock3, Droplets, Dumbbell, Flower2, HeartPulse, Moon, RotateCcw, Sunrise, Target, Trash2, Utensils, WalletCards, Waves } from 'lucide-react'
+import { Activity, AlarmClock, Apple, Bell, BookOpen, Brain, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Droplets, Dumbbell, Flower2, HeartPulse, Moon, RotateCcw, Sunrise, Target, Trash2, Utensils, WalletCards, Waves } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import './DailyRoutinePage.css'
 
@@ -280,6 +280,7 @@ export default function DailyRoutinePage({ pageProps }) {
   return (
     <div className="daily-routine-page">
       <header className="routine-heading page-floating-header routine-floating-header">
+        <button className="page-home-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}><ChevronLeft size={20} /></button>
         <div>
           <h1>Daily Routine<span>.</span></h1>
         </div>
