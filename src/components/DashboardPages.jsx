@@ -556,85 +556,77 @@ function ProfilePage({ pageProps }) {
 }
 
 function NotificationsPage({ pageProps }) {
-  const { notifications = [], goTo } = pageProps
-  const today = new Intl.DateTimeFormat('en-CA', {
-    year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date())
-
+  const { notifications = [], goTo, deleteNotification = async () => {} } = pageProps
+  const [filter, setFilter] = useState('all')
+  const [selectedIds, setSelectedIds] = useState([])
+  const today = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   const getDateKey = item => {
     if (item.delivery_date) return String(item.delivery_date).slice(0, 10)
     const date = new Date(item.created_at)
-    return Number.isNaN(date.getTime())
-      ? ''
-      : new Intl.DateTimeFormat('en-CA', {
-          year: 'numeric', month: '2-digit', day: '2-digit'
-        }).format(date)
+    return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
   }
-
-  const todayItems = notifications.filter(item => getDateKey(item) === today)
-  const earlierItems = notifications.filter(item => getDateKey(item) !== today)
-
+  const filterKinds = { all: () => true, daily: item => item.kind === 'morning', hydration: item => item.kind === 'hydration', reflection: item => item.kind === 'reflection' }
+  const filteredItems = notifications.filter(filterKinds[filter] || filterKinds.all)
+  const todayItems = filteredItems.filter(item => getDateKey(item) === today)
+  const earlierItems = filteredItems.filter(item => getDateKey(item) !== today)
+  const selectedVisible = filteredItems.filter(item => selectedIds.includes(item.id))
+  const allVisibleSelected = filteredItems.length > 0 && selectedVisible.length === filteredItems.length
   const notificationCopy = item => ({
     morning: { title: 'A fresh start', detail: 'Your daily check-in is ready.' },
     hydration: { title: 'Time for a water break', detail: 'Take a moment to hydrate.' },
     reflection: { title: 'Your day in review', detail: 'A little time to reflect.' }
   }[item.kind] || { title: 'A note from EVOLV', detail: 'You have a new reminder.' })
-
-  const openNotification = item => {
-    if (item.kind === 'hydration') goTo('area', 'health')
-    else if (item.kind === 'reflection') goTo('area', 'mind')
-    else goTo('overview')
-  }
-
   const timeLabel = item => {
     const value = item.created_at || item.delivery_date
     if (!value) return ''
     const date = new Date(value)
     if (Number.isNaN(date.getTime())) return ''
-    return getDateKey(item) === today
-      ? date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-      : date.toLocaleDateString([], { month: 'short', day: 'numeric' })
+    return getDateKey(item) === today ? date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : date.toLocaleDateString([], { month: 'short', day: 'numeric' })
   }
-
+  const toggleSelected = id => setSelectedIds(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id])
+  const toggleAll = () => {
+    const visibleIds = filteredItems.map(item => item.id)
+    setSelectedIds(current => allVisibleSelected ? current.filter(id => !visibleIds.includes(id)) : [...new Set([...current, ...visibleIds])])
+  }
+  const removeSelected = async () => {
+    const targets = [...selectedVisible]
+    setSelectedIds(current => current.filter(id => !targets.some(item => item.id === id)))
+    await Promise.all(targets.map(item => deleteNotification(item)))
+  }
   const renderRows = items => items.map(item => {
     const copy = notificationCopy(item)
-    return <button
-      type="button"
-      className="notification-page-row"
-      key={item.id}
-      onClick={() => openNotification(item)}
-    >
+    return <div className="notification-page-row" key={item.id}>
+      <label className="notification-page-select" aria-label={'Select ' + copy.title}>
+        <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleSelected(item.id)} /><span />
+      </label>
       <span className="notification-page-icon"><Bell size={17} /></span>
-      <span className="notification-page-copy">
-        <strong>{copy.title}</strong>
-        <span>{copy.detail}</span>
-      </span>
+      <span className="notification-page-copy"><strong>{copy.title}</strong><span>{copy.detail}</span></span>
       <time>{timeLabel(item)}</time>
-    </button>
+    </div>
   })
-
   return <section className="panel-page dashboard-panel notifications-page">
     {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal">
       <button type="button" className="profile-v2-icon-button" onClick={() => goTo('overview')} aria-label="Back to home"><ChevronLeft size={21} /></button>
-      <h1 className="profile-v2-title">Notifications</h1>
-      <span aria-hidden="true" />
+      <h1 className="profile-v2-title">Notifications</h1><span aria-hidden="true" />
     </header>, document.body)}
-    {notifications.length ? (
-      <div className="notifications-page-list">
-        {todayItems.length > 0 && <>
-          <h3 className="notification-group-heading">Today</h3>
-          {renderRows(todayItems)}
-        </>}
-        {earlierItems.length > 0 && <>
-          <h3 className="notification-group-heading">Earlier</h3>
-          {renderRows(earlierItems)}
-        </>}
+    <div className="notifications-page-list">
+      <div className="notifications-toolbar">
+        <label className="notifications-filter-label">
+          <span className="sr-only">Filter notifications</span>
+          <select value={filter} onChange={event => { setFilter(event.target.value); setSelectedIds([]) }}>
+            <option value="all">All notifications</option><option value="daily">Daily check-ins</option>
+            <option value="hydration">Hydration</option><option value="reflection">Reflections</option>
+          </select><ChevronDown size={16} aria-hidden="true" />
+        </label>
+        {filteredItems.length > 0 && <div className="notifications-bulk-actions">
+          <label className="notifications-select-all"><input type="checkbox" checked={allVisibleSelected} onChange={toggleAll} /><span /><span>Select all</span></label>
+          <button type="button" className="notifications-delete-selected" disabled={!selectedVisible.length} onClick={removeSelected}><Trash2 size={15} /> Delete{selectedVisible.length ? ' (' + selectedVisible.length + ')' : ''}</button>
+        </div>}
       </div>
-    ) : (
-      <div className="notifications-empty">
-        <Bell size={21} />
-        <strong>You're all caught up.</strong>
-      </div>
-    )}
+      {filteredItems.length ? <>
+        {todayItems.length > 0 && <><h3 className="notification-group-heading">Today</h3>{renderRows(todayItems)}</>}
+        {earlierItems.length > 0 && <><h3 className="notification-group-heading">Earlier</h3>{renderRows(earlierItems)}</>}
+      </> : <div className="notifications-empty"><Bell size={21} /><strong>{notifications.length ? 'No notifications in this view.' : "You're all caught up."}</strong></div>}
+    </div>
   </section>
 }
