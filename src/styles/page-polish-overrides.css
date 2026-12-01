@@ -26,6 +26,7 @@ html body #root .dashboard-ai-active {
 html body #root .dashboard-notifications-active,
 html body #root .dashboard-profile-active,
 html body #root .dashboard-routine-active,
+html body #root .dashboard-goals-active,
 html body #root .dashboard-ai-active {
   min-height: 100dvh !important;
   height: 100dvh !important;
@@ -792,7 +793,8 @@ html body #root .dashboard-goals-active .dash-main,
 html body #root .dashboard-notifications-active .dashboard-panel,
 html body #root .dashboard-profile-active .dashboard-panel,
 html body #root .dashboard-routine-active .daily-routine-page,
-html body #root .dashboard-ai-active .ai-page {
+html body #root .dashboard-ai-active .ai-page,
+html body #root .dashboard-goals-active .goals-page {
   background: var(--evolv-page-canvas) !important;
 }
 
@@ -929,7 +931,6 @@ html body #root .dashboard-routine-active .routine-add-form,
 html body #root .dashboard-routine-active .routine-reminder-note,
 html body #root .dashboard-goals-active .goal-list > article.goal-item {
   background: var(--evolv-page-card) !important;
-  background-color: #FFFFFF !important;
   background-image: none !important;
   border-color: rgba(23,23,27,.07) !important;
   box-shadow: none !important;
