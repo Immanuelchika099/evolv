@@ -9,9 +9,9 @@ const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const defaults = [
   { id: 'wake', label: 'Wake up', time: '06:30', group: 'Morning', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'sunrise' },
   { id: 'water', label: 'Drink water', time: '07:00', group: 'Morning', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'water' },
-  { id: 'breakfast', label: 'Breakfast', time: '08:00', group: 'Meals', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
-  { id: 'lunch', label: 'Lunch', time: '13:00', group: 'Meals', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
-  { id: 'dinner', label: 'Dinner', time: '19:00', group: 'Meals', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
+  { id: 'breakfast', label: 'Breakfast', time: '08:00', group: 'Afternoon', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
+  { id: 'lunch', label: 'Lunch', time: '13:00', group: 'Afternoon', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
+  { id: 'dinner', label: 'Dinner', time: '19:00', group: 'Evening', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'winddown', label: 'Wind down', time: '21:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
   { id: 'bedtime', label: 'Bedtime', time: '22:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
 ]
@@ -139,7 +139,7 @@ export default function DailyRoutinePage({ pageProps }) {
   useEffect(() => {
     try {
       const stored = JSON.parse(localStorage.getItem(storageKey) || '{}')
-      const loadedItems = Array.isArray(stored.items) ? stored.items : defaults
+      const loadedItems = (Array.isArray(stored.items) ? stored.items : defaults).map(item => item.group === 'Meals' ? { ...item, group: item.id === 'dinner' ? 'Evening' : 'Afternoon' } : item)
       setItems(loadedItems)
       setCompleted(stored.completedDate === date ? (stored.completed || {}) : {})
       syncRoutineReminders(loadedItems, remindersEnabled)
@@ -221,7 +221,7 @@ export default function DailyRoutinePage({ pageProps }) {
     const label = newLabel.trim()
     if (!label) return
     const group = newGroup
-    const icon = group === 'Morning' ? 'sunrise' : group === 'Meals' ? 'meal' : 'moon'
+    const icon = group === 'Morning' ? 'sunrise' : group === 'Afternoon' ? 'meal' : 'moon'
     const item = { id: 'custom-' + Date.now(), label, time: newTime || '09:00', group, enabled: true, days: [...WEEKDAYS], icon }
     const nextItems = [...items, item]
     persist(nextItems)
@@ -337,14 +337,14 @@ export default function DailyRoutinePage({ pageProps }) {
         <div className="routine-section-heading"><div><span className="routine-label">YOUR SCHEDULE</span><h2>Set your rhythm.</h2></div><div className="routine-schedule-actions"><span className="routine-saved-state">{saved ? <><Check size={13}/> Saved</> : null}</span><button type="button" className="routine-add-button" onClick={() => setShowAddRoutine(value => !value)}><span>{showAddRoutine ? 'Cancel' : 'Add routine'}</span>{showAddRoutine ? null : <span aria-hidden="true">+</span>}</button></div></div>
         {showAddRoutine && <form className="routine-add-form" onSubmit={addRoutine}>
           <label><span>What do you want to add?</span><input autoFocus value={newLabel} onChange={event => setNewLabel(event.target.value)} placeholder="e.g. Read for 20 minutes" maxLength={60} required /></label>
-          <div className="routine-add-form-row"><label><span>Time</span><input type="time" value={newTime} onChange={event => setNewTime(event.target.value)} required /></label><label><span>Part of day</span><select value={newGroup} onChange={event => setNewGroup(event.target.value)}><option>Morning</option><option>Meals</option><option>Evening</option></select></label></div>
+          <div className="routine-add-form-row"><label><span>Time</span><input type="time" value={newTime} onChange={event => setNewTime(event.target.value)} required /></label><label><span>Part of day</span><select value={newGroup} onChange={event => setNewGroup(event.target.value)}><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
           <button type="submit" className="routine-add-submit">Add to my routine</button>
         </form>}
         <div className="routine-group-switcher" role="tablist" aria-label="Routine time of day">
-          {['Morning', 'Meals', 'Evening'].map(group => <button type="button" role="tab" aria-selected={activeRoutineGroup === group} className={activeRoutineGroup === group ? 'is-active' : ''} key={group} onClick={() => setActiveRoutineGroup(group)}>{group}</button>)}
+          {['Morning', 'Afternoon', 'Evening'].map(group => <button type="button" role="tab" aria-selected={activeRoutineGroup === group} className={activeRoutineGroup === group ? 'is-active' : ''} key={group} onClick={() => setActiveRoutineGroup(group)}>{group}</button>)}
         </div>
         <div className="routine-schedule-list">
-          {['Morning', 'Meals', 'Evening'].filter(group => group === activeRoutineGroup).map(group => {
+          {['Morning', 'Afternoon', 'Evening'].filter(group => group === activeRoutineGroup).map(group => {
             const groupItems = items.filter(item => item.group === group).sort((a, b) => a.time.localeCompare(b.time))
             return <div className="routine-group" key={group}>
               <h3>{group}</h3>
