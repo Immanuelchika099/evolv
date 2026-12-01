@@ -318,7 +318,7 @@ export default function DailyRoutinePage({ pageProps }) {
                   }}
                 >
                   <span className="routine-coach-card-top">
-                    <span className="routine-coach-icon" style={{ color: coach.color }}><Icon size={23} strokeWidth={1.8}/></span>
+                    <span className="routine-coach-icon" style={{ "--coach-color": coach.color }}><Icon size={23} strokeWidth={1.8}/></span>
                     <span className="routine-coach-arrow" aria-hidden="true"><ChevronRight size={17}/></span>
                   </span>
                   <span className="routine-coach-card-copy">
