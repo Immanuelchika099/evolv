@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import "./Onboarding.css";
-import { ProductivityIllustration } from "./ProductivityIllustration";
 
 const ROLES = ["Student", "Professional", "Creator"];
 const PACES = [
