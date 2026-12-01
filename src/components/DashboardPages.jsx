@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   ArrowRight, Bell, Camera, Upload, Check, ChevronLeft, ChevronRight,
   Plus, Settings, Target, Pencil, Trash2, MessageCircle, HeartPulse, Apple,
@@ -373,10 +374,11 @@ function GoalsPage({ pageProps }) {
   const resetForm = () => { setEditingGoal(null); setGoalTitle(''); setGoalDescription(''); setGoalDueDate(''); setGoalType('project'); setGoalNextAction('') }
   const dateKey = date => new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(date)
   return <section className="panel-page dashboard-panel goals-page">
-    <header className="page-floating-header goals-floating-header">
-      <button className="page-home-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}><ChevronLeft size={20} /></button>
-      <h1>Goals</h1>
-    </header>
+    {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal">
+      <button type="button" className="profile-v2-icon-button" onClick={() => goTo('overview')} aria-label="Back to home"><ChevronLeft size={21} /></button>
+      <h1 className="profile-v2-title">Goals</h1>
+      <span aria-hidden="true" />
+    </header>, document.body)}
     <form className="goal-create-form" onSubmit={editingGoal?saveGoalEdit:createGoal}>
       <div className="goal-type-choice" role="group" aria-label="Goal structure">
         <button type="button" className={goalType==='project'?'is-active':''} aria-pressed={goalType==='project'} onClick={()=>setGoalType('project')}><BriefcaseBusiness size={17}/><span><strong>Project</strong></span></button>
@@ -612,12 +614,11 @@ function NotificationsPage({ pageProps }) {
   })
 
   return <section className="panel-page dashboard-panel notifications-page">
-    <header className="page-floating-header notifications-floating-header">
-      <button className="area-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}>
-        <ChevronLeft size={19} />
-      </button>
-      <h1>Notifications</h1>
-    </header>
+    {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal">
+      <button type="button" className="profile-v2-icon-button" onClick={() => goTo('overview')} aria-label="Back to home"><ChevronLeft size={21} /></button>
+      <h1 className="profile-v2-title">Notifications</h1>
+      <span aria-hidden="true" />
+    </header>, document.body)}
     {notifications.length ? (
       <div className="notifications-page-list">
         {todayItems.length > 0 && <>
