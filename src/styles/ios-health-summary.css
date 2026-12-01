@@ -179,11 +179,12 @@ p,.routine-heading p,.routine-section-heading p,.routine-label,.routine-date,
 .routine-progress-top>strong { color:var(--ev-orange) !important; }
 .routine-progress-track,.routine-goal-progress-track { background:#F0F0F4 !important; }
 .routine-progress-track span { background:var(--ev-orange) !important; }
-.routine-progress-bottom button,.routine-insight-card>button,.routine-reminder-note>button { color:#E77D32 !important; }
+.routine-progress-bottom button,.routine-insight-card>button { color:#45454d !important; }
+.routine-reminder-note>button { color:#45454d !important; }
 .routine-insight-grid { gap:12px !important; margin:14px 0 24px !important; }
 .routine-insight-card,.routine-coach-card { padding:17px !important; }
 .routine-coach-section,.routine-schedule-section { margin-top:24px !important; }
-.routine-coach-icon,.routine-row-icon,.routine-check,.routine-coach-arrow {
+.routine-row-icon,.routine-check,.routine-coach-arrow {
   background:#FFF0E5 !important; color:#E77D32 !important; border:0 !important;
 }
 .routine-schedule-section { padding:18px !important; }
