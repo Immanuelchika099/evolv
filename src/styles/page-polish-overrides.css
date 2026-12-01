@@ -957,3 +957,10 @@ html body #root .dashboard-routine-active .routine-time input,
 html body #root .dashboard-routine-active .routine-lead-time input {
   background: #FFFFFF !important;
 }
+
+/* Goals content clears the shared Profile-style fixed portal header. */
+html body #root .dashboard-goals-active .goals-page {
+  box-sizing: border-box !important;
+  padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+}
