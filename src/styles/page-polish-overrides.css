@@ -777,3 +777,183 @@ html body #root .dashboard-ai-active .ai-messages {
     padding-right: 15px !important;
   }
 }
+
+
+/* FINAL surface + profile header correction (Dec 2026).
+   The Home canvas is #F2F2F7; page cards stay white. */
+:root {
+  --evolv-page-canvas: #F2F2F7;
+  --evolv-page-card: #FFFFFF;
+}
+
+/* Match the exact light canvas used by the Home screen. */
+html body #root .dashboard-notifications-active,
+html body #root .dashboard-profile-active,
+html body #root .dashboard-routine-active,
+html body #root .dashboard-ai-active,
+html body #root .dashboard-notifications-active .dash-main,
+html body #root .dashboard-profile-active .dash-main,
+html body #root .dashboard-routine-active .dash-main,
+html body #root .dashboard-ai-active .dash-main,
+html body #root .dashboard-notifications-active .dashboard-panel,
+html body #root .dashboard-profile-active .dashboard-panel,
+html body #root .dashboard-routine-active .daily-routine-page,
+html body #root .dashboard-ai-active .ai-page {
+  background: var(--evolv-page-canvas) !important;
+  background-color: var(--evolv-page-canvas) !important;
+  background-image: none !important;
+}
+
+/* Profile: keep the actual top controls fixed; the Account/Preferences
+   segmented control belongs to the scrolling content, never the header. */
+html body #root .dashboard-profile-active .profile-v2 {
+  position: static !important;
+  padding-top: calc(118px + env(safe-area-inset-top, 0px)) !important;
+  background: var(--evolv-page-canvas) !important;
+}
+html body #root .dashboard-profile-active .profile-v2-topbar,
+html body #root .dashboard-profile-active .profile-floating-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10050 !important;
+  display: grid !important;
+  grid-template-columns: 44px minmax(0,1fr) 44px !important;
+  align-items: end !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  height: calc(104px + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(104px + env(safe-area-inset-top, 0px)) !important;
+  margin: 0 !important;
+  padding: 0 18px 13px !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(242,242,247,.98) 0%,
+    rgba(242,242,247,.94) 48%,
+    rgba(242,242,247,.76) 72%,
+    rgba(242,242,247,0) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25) !important;
+  backdrop-filter: blur(24px) saturate(1.25) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body #root .dashboard-profile-active .profile-v2-title {
+  position: static !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: end !important;
+  justify-self: center !important;
+  margin: 0 0 7px !important;
+  padding: 0 !important;
+  color: #17171B !important;
+  -webkit-text-fill-color: #17171B !important;
+  font: 750 22px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.04em !important;
+  white-space: nowrap !important;
+}
+html body #root .dashboard-profile-active .profile-v2-topbar .profile-v2-icon-button {
+  position: static !important;
+  display: grid !important;
+  place-items: center !important;
+  align-self: end !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin: 0 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  color: #17171B !important;
+  box-shadow: none !important;
+}
+html body #root .dashboard-profile-active .profile-v2-topbar .profile-v2-icon-button:first-child {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+html body #root .dashboard-profile-active .profile-v2-topbar .profile-v2-icon-button:last-child {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+}
+
+/* The segmented control scrolls naturally with profile content. */
+html body #root .dashboard-profile-active .profile-v2-tabs {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1 !important;
+  margin-top: 18px !important;
+  background: #E7E7ED !important;
+  border: 0 !important;
+}
+html body #root .dashboard-profile-active .profile-v2-tab-indicator {
+  background: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(23,23,27,.08) !important;
+}
+html body #root .dashboard-profile-active .profile-v2-tabs button,
+html body #root .dashboard-profile-active .profile-v2-tabs button.is-active {
+  color: #17171B !important;
+}
+
+/* Remove every legacy warm/orange profile surface. Cards are white. */
+html body #root .dashboard-profile-active .profile-v2-summary,
+html body #root .dashboard-profile-active .profile-v2-stats,
+html body #root .dashboard-profile-active .profile-settings-section,
+html body #root .dashboard-profile-active .profile-v2-actions,
+html body #root .dashboard-profile-active .profile-stat-grid article,
+html body #root .dashboard-profile-active .profile-settings-section-head,
+html body #root .dashboard-profile-active .profile-v2-action-row {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(23,23,27,.07) !important;
+  box-shadow: none !important;
+}
+html body #root .dashboard-profile-active .profile-v2-summary {
+  border: 1px solid rgba(23,23,27,.07) !important;
+}
+html body #root .dashboard-profile-active .profile-v2-stats {
+  border-radius: 16px !important;
+}
+html body #root .dashboard-profile-active .profile-v2-summary *,
+html body #root .dashboard-profile-active .profile-settings-section *,
+html body #root .dashboard-profile-active .profile-v2-actions * {
+  text-shadow: none !important;
+}
+html body #root .dashboard-profile-active .profile-v2-group-label,
+html body #root .dashboard-profile-active .profile-v2-stats span,
+html body #root .dashboard-profile-active .profile-setting-row span,
+html body #root .dashboard-profile-active .profile-setting-row small {
+  color: #777780 !important;
+}
+html body #root .dashboard-profile-active .profile-v2-identity h2,
+html body #root .dashboard-profile-active .profile-v2-stats strong,
+html body #root .dashboard-profile-active .profile-settings-section-heading strong,
+html body #root .dashboard-profile-active .profile-setting-row strong,
+html body #root .dashboard-profile-active .profile-v2-action-row strong {
+  color: #17171B !important;
+}
+
+/* Keep all other refined page cards white on the Home ash canvas. */
+html body #root .dashboard-notifications-active .notification-page-row,
+html body #root .dashboard-routine-active .routine-progress-panel,
+html body #root .dashboard-routine-active .routine-coach-card,
+html body #root .dashboard-routine-active .routine-group,
+html body #root .dashboard-routine-active .routine-add-form,
+html body #root .dashboard-routine-active .routine-reminder-note {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(23,23,27,.07) !important;
+  box-shadow: none !important;
+}
+html body #root .dashboard-routine-active .routine-day-picker button,
+html body #root .dashboard-routine-active .routine-time input,
+html body #root .dashboard-routine-active .routine-lead-time input {
+  background: #FFFFFF !important;
+}
