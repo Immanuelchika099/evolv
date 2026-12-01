@@ -115,7 +115,7 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
   padding: 0 !important;
   color: #111114 !important;
   -webkit-text-fill-color: #111114 !important;
-  font-size: 22px !important;
+  font-size: 19px !important;
   font-weight: 750 !important;
   line-height: 1.15 !important;
   letter-spacing: -.045em !important;
@@ -182,7 +182,7 @@ html:has(body #root .dashboard .routine-floating-header) body #root .dashboard .
   margin: 0 !important;
   color: #111114 !important;
   -webkit-text-fill-color: #111114 !important;
-  font-size: 22px !important;
+  font-size: 19px !important;
   font-weight: 750 !important;
   letter-spacing: -.045em !important;
 }
@@ -222,7 +222,7 @@ html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .go
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h1,
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h2,
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .profile-v2-title {
-    font-size: 22px !important;
+    font-size: 19px !important;
   }
 }
 
@@ -282,7 +282,7 @@ body > .profile-floating-header-portal .profile-v2-title {
   padding: 0 !important;
   color: #17171B !important;
   -webkit-text-fill-color: #17171B !important;
-  font: 750 22px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font: 750 19px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   letter-spacing: -.04em !important;
   white-space: nowrap !important;
   text-align: center !important;
