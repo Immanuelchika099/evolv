@@ -373,8 +373,9 @@ function GoalsPage({ pageProps }) {
   const resetForm = () => { setEditingGoal(null); setGoalTitle(''); setGoalDescription(''); setGoalDueDate(''); setGoalType('project'); setGoalNextAction('') }
   const dateKey = date => new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(date)
   return <section className="panel-page dashboard-panel goals-page">
-
-<h2 style={{ paddingTop: "40px" }}>Goals</h2>
+    <header className="page-floating-header goals-floating-header">
+      <h1>Goals</h1>
+    </header>
     <form className="goal-create-form" onSubmit={editingGoal?saveGoalEdit:createGoal}>
       <div className="goal-type-choice" role="group" aria-label="Goal structure">
         <button type="button" className={goalType==='project'?'is-active':''} aria-pressed={goalType==='project'} onClick={()=>setGoalType('project')}><BriefcaseBusiness size={17}/><span><strong>Project</strong></span></button>
@@ -610,12 +611,12 @@ function NotificationsPage({ pageProps }) {
   })
 
   return <section className="panel-page dashboard-panel notifications-page">
-    <button className="area-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}>
-      <ChevronLeft size={19} />
-    </button>
-    <div className="notifications-page-hero">
-      <h2>Notifications</h2>
-    </div>
+    <header className="page-floating-header notifications-floating-header">
+      <button className="area-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}>
+        <ChevronLeft size={19} />
+      </button>
+      <h1>Notifications</h1>
+    </header>
     {notifications.length ? (
       <div className="notifications-page-list">
         {todayItems.length > 0 && <>
