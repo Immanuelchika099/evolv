@@ -943,9 +943,6 @@ html body #root .dashboard-goals-active .goals-page {
 }
 
 /* Shared content offset: one source of truth for all four fixed-header pages. */
-html body #root .dashboard-profile-active .profile-v2,
-html body #root .dashboard-routine-active .daily-routine-page,
-html body #root .dashboard-notifications-active .notifications-page,
-html body #root .dashboard-goals-active .goals-page {
+html body #root .dashboard-profile-active .profile-v2 {
   padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
 }
