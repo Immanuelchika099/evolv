@@ -508,8 +508,8 @@ html[data-theme="light"] body #root .dashboard .notifications-page .area-back sv
 }
 
 /* Notifications: native filtering and calm bulk actions, with no accent colour. */
-.dashboard .notifications-page { padding-top:132px !important; }
-.dashboard .notifications-toolbar { display:grid; gap:1rem; margin:0 0 2rem; }
+.dashboard .notifications-page { margin-top:112px !important; padding:24px !important; border-radius:26px !important; background:#fff !important; box-shadow:none !important; }
+.dashboard .notifications-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin:0 0 1.6rem; padding-bottom:1.4rem; border-bottom:1px solid #ededf0; }
 .dashboard .notifications-filter-label { position:relative; display:block; width:min(100%,24rem); }
 .dashboard .notifications-filter-label select { appearance:none; width:100%; min-height:4.4rem; padding:0 3.8rem 0 1.4rem; border:1px solid #e5e5ea; border-radius:1.3rem; color:#24242a; background:#fff; font:inherit; font-size:1.35rem; cursor:pointer; }
 .dashboard .notifications-filter-label > svg { position:absolute; right:1.3rem; top:50%; transform:translateY(-50%); color:#777780; pointer-events:none; }
@@ -525,7 +525,7 @@ html[data-theme="light"] body #root .dashboard .notifications-page .area-back sv
 .dashboard .notification-page-select { display:grid; place-items:center; width:2rem; height:2.8rem; cursor:pointer; }
 .dashboard .notification-page-select > span { width:1.7rem; height:1.7rem; margin:0 !important; }
 @media(max-width:700px) {
-  .dashboard .notifications-page { padding-top:124px !important; }
+  .dashboard .notifications-page { margin-top:104px !important; padding:18px !important; }
   .dashboard .notifications-toolbar { gap:.9rem; margin-bottom:1.6rem; }
   .dashboard .notifications-bulk-actions { padding:1rem; }
   .dashboard .notification-page-row { grid-template-columns:1.8rem 3.6rem minmax(0,1fr) auto !important; gap:.8rem !important; }
