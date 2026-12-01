@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Onboarding.css";
+import { ProductivityIllustration } from "./ProductivityIllustration";
 
 const ROLES = ["Student", "Professional", "Creator"];
 const PACES = [
@@ -308,7 +309,7 @@ export default function Onboarding({ initialScreen = "account", initialAuthMode 
 
   if (screen === "stay") view = <>
     <header className="ev-top"><button type="button" className="ev-back" onClick={prev} aria-label="Back"><Chev /></button></header>
-    <div className="ev-body"><div className="ev-art"><span className="ev-disc">🎯</span><i className="ev-em l">📈</i><i className="ev-em r">⏰</i></div>
+    <div className="ev-body"><div className="ev-art" aria-label="Time, goals and progress"><ProductivityIllustration type="clock" /><ProductivityIllustration type="target" /><ProductivityIllustration type="chart" /></div>
       <h1 className="ev-h">Stay on track,{"\n"}effortlessly</h1><p className="ev-sub">Evolv adjusts your plan when your schedule changes.</p>
       {PERMS.map((r) => <div key={r.k} className="ev-card ev-perm"><span className="ev-tile" style={{ background: r.bg }}>{r.e}</span><span><b>{r.t}</b><small>{r.s}</small></span><Switch on={d[r.k]} label={r.t} onClick={() => set(r.k, !d[r.k])} /></div>)}
     </div>
