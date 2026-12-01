@@ -172,13 +172,16 @@ html body #root .dashboard-profile-active .status-scrim {
 html body #root .dashboard-notifications-active .notifications-page {
   width: 100% !important;
   max-width: 760px !important;
-  margin: 0 auto !important;
-  padding-left: 18px !important;
-  padding-right: 18px !important;
+  margin: 124px auto 0 !important;
+  padding: 24px !important;
+  border-radius: 26px !important;
+  background: #fff !important;
+  box-shadow: none !important;
 }
 html body #root .dashboard-notifications-active .notifications-page-list {
-  display: grid !important;
-  gap: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
 }
 html body #root .dashboard-notifications-active .notification-group-heading {
   margin: 12px 2px 2px !important;
@@ -188,7 +191,7 @@ html body #root .dashboard-notifications-active .notification-group-heading {
 }
 html body #root .dashboard-notifications-active .notification-page-row {
   display: grid !important;
-  grid-template-columns: 42px minmax(0,1fr) auto !important;
+  grid-template-columns: 2rem 42px minmax(0,1fr) auto !important;
   align-items: center !important;
   gap: 12px !important;
   min-height: 76px !important;
@@ -524,7 +527,7 @@ html body #root .dashboard-routine-active .routine-reminder-note {
   color: #111114 !important;
 }
 html body #root .dashboard-routine-active .routine-progress-panel {
-  padding: 18px !important;
+  padding: 30px 18px 18px !important;
 }
 html body #root .dashboard-routine-active .routine-progress-top h2,
 html body #root .dashboard-routine-active .routine-section-heading h2 {
@@ -771,10 +774,10 @@ html body #root .dashboard-ai-active .ai-send {
 }
 
 @media (max-width: 700px) {
-  html body #root .dashboard-notifications-active .notifications-page,
-  html body #root .dashboard-profile-active .profile-v2,
-  html body #root .dashboard-routine-active .daily-routine-page {
-    }
+  html body #root .dashboard-notifications-active .notifications-page {
+    margin-top: 112px !important;
+    padding: 20px 16px !important;
+  }
   html body #root .dashboard-profile-active .profile-v2 {
     padding-left: 15px !important;
     padding-right: 15px !important;
