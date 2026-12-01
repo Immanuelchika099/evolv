@@ -374,6 +374,7 @@ function GoalsPage({ pageProps }) {
   const dateKey = date => new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(date)
   return <section className="panel-page dashboard-panel goals-page">
     <header className="page-floating-header goals-floating-header">
+      <button className="page-home-back" type="button" aria-label="Back to Home" onClick={() => goTo('overview')}><ChevronLeft size={20} /></button>
       <h1>Goals</h1>
     </header>
     <form className="goal-create-form" onSubmit={editingGoal?saveGoalEdit:createGoal}>
