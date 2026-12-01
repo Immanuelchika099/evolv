@@ -121,6 +121,7 @@ export default function DailyRoutinePage({ pageProps }) {
   const [completed, setCompleted] = useState({})
   const [saved, setSaved] = useState(false)
   const [expandedDays, setExpandedDays] = useState({})
+  const [activeRoutineGroup, setActiveRoutineGroup] = useState('Morning')
   const [editingId, setEditingId] = useState(null)
   const [labelDraft, setLabelDraft] = useState('')
   const [showAddRoutine, setShowAddRoutine] = useState(false)
@@ -317,7 +318,7 @@ export default function DailyRoutinePage({ pageProps }) {
                   }}
                 >
                   <span className="routine-coach-card-top">
-                    <span className="routine-coach-icon"><Icon size={23} strokeWidth={1.8}/></span>
+                    <span className="routine-coach-icon" style={{ color: coach.color }}><Icon size={23} strokeWidth={1.8}/></span>
                     <span className="routine-coach-arrow" aria-hidden="true"><ChevronRight size={17}/></span>
                   </span>
                   <span className="routine-coach-card-copy">
@@ -339,8 +340,11 @@ export default function DailyRoutinePage({ pageProps }) {
           <div className="routine-add-form-row"><label><span>Time</span><input type="time" value={newTime} onChange={event => setNewTime(event.target.value)} required /></label><label><span>Part of day</span><select value={newGroup} onChange={event => setNewGroup(event.target.value)}><option>Morning</option><option>Meals</option><option>Evening</option></select></label></div>
           <button type="submit" className="routine-add-submit">Add to my routine</button>
         </form>}
+        <div className="routine-group-switcher" role="tablist" aria-label="Routine time of day">
+          {['Morning', 'Meals', 'Evening'].map(group => <button type="button" role="tab" aria-selected={activeRoutineGroup === group} className={activeRoutineGroup === group ? 'is-active' : ''} key={group} onClick={() => setActiveRoutineGroup(group)}>{group}</button>)}
+        </div>
         <div className="routine-schedule-list">
-          {['Morning', 'Meals', 'Evening'].map(group => {
+          {['Morning', 'Meals', 'Evening'].filter(group => group === activeRoutineGroup).map(group => {
             const groupItems = items.filter(item => item.group === group).sort((a, b) => a.time.localeCompare(b.time))
             return <div className="routine-group" key={group}>
               <h3>{group}</h3>
