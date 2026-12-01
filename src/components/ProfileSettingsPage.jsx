@@ -176,7 +176,7 @@ export default function ProfileSettingsPage({pageProps}){
 
   return <section className="panel-page dashboard-panel settings-page profile-v2">
     <div className="profile-v2-top-scrim status-scrim" aria-hidden="true"/>
-    <header className="profile-v2-topbar">
+    <header className="profile-v2-topbar page-floating-header profile-floating-header">
       <button type="button" className="profile-v2-icon-button" onClick={()=>pageProps.goTo?.('overview')} aria-label="Back to home"><ChevronLeft size={21}/></button>
       <h1 className="profile-v2-title">Profile</h1>
       <button type="button" className="profile-v2-icon-button" onClick={()=>setProfileTab('preferences')} aria-label="Open profile preferences"><Settings size={19}/></button>
