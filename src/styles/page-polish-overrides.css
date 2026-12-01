@@ -6,12 +6,15 @@
   --page-muted: #777780;
   --page-ash: #f4f4f6;
   --page-line: rgba(17,17,20,.075);
+  --evolv-page-canvas: var(--app-bg);
+  --evolv-page-card: var(--color-surface);
 }
 
 /* Remove the transformed page-entry wrapper: transformed ancestors trap fixed headers. */
 html body #root .dashboard-notifications-active,
 html body #root .dashboard-profile-active,
 html body #root .dashboard-routine-active,
+html body #root .dashboard-goals-active,
 html body #root .dashboard-ai-active {
   transform: none !important;
   filter: none !important;
@@ -29,11 +32,11 @@ html body #root .dashboard-ai-active {
   max-height: 100dvh !important;
   overflow: hidden !important;
   background: var(--evolv-page-canvas) !important;
-  background-color: var(--evolv-page-canvas) !important;
 }
 html body #root .dashboard-notifications-active .dash-main,
 html body #root .dashboard-profile-active .dash-main,
-html body #root .dashboard-routine-active .dash-main {
+html body #root .dashboard-routine-active .dash-main,
+html body #root .dashboard-goals-active .dash-main {
   min-height: 100dvh !important;
   height: 100dvh !important;
   max-height: 100dvh !important;
@@ -44,18 +47,17 @@ html body #root .dashboard-routine-active .dash-main {
   box-sizing: border-box !important;
   padding: 0 0 calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   background: var(--evolv-page-canvas) !important;
-  background-image: none !important;
 }
 html body #root .dashboard-notifications-active .dashboard-panel,
 html body #root .dashboard-profile-active .dashboard-panel,
-html body #root .dashboard-routine-active .daily-routine-page {
+html body #root .dashboard-routine-active .daily-routine-page,
+html body #root .dashboard-goals-active .goals-page {
   min-height: 100dvh !important;
   height: auto !important;
   max-width: none !important;
   margin: 0 !important;
   box-sizing: border-box !important;
   background: var(--evolv-page-canvas) !important;
-  background-image: none !important;
   color: var(--page-ink) !important;
   box-shadow: none !important;
 }
@@ -670,7 +672,8 @@ html body #root .dashboard-goals-active .goals-page {
   background: #fff !important;
   color: #111114 !important;
 }
-html body #root .dashboard-ai-active .ai-page {
+html body #root .dashboard-ai-active .ai-page,
+html body #root .dashboard-goals-active .goals-page {
   display: flex !important;
   flex-direction: column !important;
   max-width: none !important;
@@ -774,13 +777,7 @@ html body #root .dashboard-ai-active .ai-send {
 }
 
 
-/* FINAL surface + profile header correction (Dec 2026).
-   The Home canvas is #F2F2F7; page cards stay white. */
-:root {
-  --evolv-page-canvas: var(--app-bg);
-  --evolv-page-card: var(--color-surface);
-}
-
+/* Shared page surface tokens are defined with the page design tokens above. */
 /* Match the exact light canvas used by the Home screen. */
 html body #root .dashboard-notifications-active,
 html body #root .dashboard-profile-active,
@@ -899,7 +896,7 @@ html body #root .dashboard-profile-active .profile-stat-grid article,
 html body #root .dashboard-profile-active .profile-settings-section-head,
 html body #root .dashboard-profile-active .profile-v2-action-row {
   background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
+  background-color: var(--evolv-page-card) !important;
   background-image: none !important;
   border-color: rgba(23,23,27,.07) !important;
   box-shadow: none !important;
@@ -929,8 +926,9 @@ html body #root .dashboard-routine-active .routine-progress-panel,
 html body #root .dashboard-routine-active .routine-coach-card,
 html body #root .dashboard-routine-active .routine-group,
 html body #root .dashboard-routine-active .routine-add-form,
-html body #root .dashboard-routine-active .routine-reminder-note {
-  background: #FFFFFF !important;
+html body #root .dashboard-routine-active .routine-reminder-note,
+html body #root .dashboard-goals-active .goal-list > article.goal-item {
+  background: var(--evolv-page-card) !important;
   background-color: #FFFFFF !important;
   background-image: none !important;
   border-color: rgba(23,23,27,.07) !important;
