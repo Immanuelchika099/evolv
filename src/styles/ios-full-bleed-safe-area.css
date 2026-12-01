@@ -10,8 +10,8 @@ html:has(#root .dashboard) {
 
 /* Home aurora is part of the Home document flow, never viewport-fixed. */
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home {
-  position: relative !important;
-  isolation: isolate !important;
+  position: relative;
+  isolation: isolate;
 }
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before,
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
@@ -114,16 +114,16 @@ body:has(#root .dashboard) .dashboard > .dash-main {
 
 /* Home: safe-area space belongs to the controls row, not the canvas. */
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home {
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  padding-top: 0 !important;
-  background: transparent !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 0;
+  background: transparent;
 }
 
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-top-actions {
-  min-height: 42px !important;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
-  box-sizing: content-box !important;
+  min-height: 42px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+  box-sizing: content-box;
 }
 
 
