@@ -234,8 +234,8 @@ body > .profile-floating-header-portal::before {
   ) !important;
   -webkit-backdrop-filter: blur(24px) saturate(1.18) !important;
   backdrop-filter: blur(24px) saturate(1.18) !important;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,.9) 86%, transparent 100%) !important;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,.9) 86%, transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,.78) 82%, rgba(0,0,0,.3) 92%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,.78) 82%, rgba(0,0,0,.3) 92%, transparent 100%) !important;
   pointer-events: none !important;
 }
 body > .profile-floating-header-portal > * { pointer-events: auto !important; }
@@ -382,4 +382,50 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
   background: transparent !important;
   box-shadow: none !important;
   overflow: visible !important;
+}
+
+
+/* Shared floating glass header treatment for Notifications, Routine and Goals.
+   Keep the controls visually seated on the blur while the lower edge dissolves softly. */
+html body #root .dashboard .notifications-floating-header,
+html body #root .dashboard .routine-floating-header,
+html body #root .dashboard .goals-floating-header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 10000 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  isolation: isolate !important;
+}
+html body #root .dashboard .notifications-floating-header::before,
+html body #root .dashboard .routine-floating-header::before,
+html body #root .dashboard .goals-floating-header::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.92) 0%,
+    rgba(255,255,255,.88) 40%,
+    rgba(255,255,255,.72) 65%,
+    rgba(255,255,255,.46) 82%,
+    rgba(255,255,255,.18) 94%,
+    rgba(255,255,255,0) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
+  backdrop-filter: blur(22px) saturate(1.2) !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,.82) 82%, rgba(0,0,0,.3) 92%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,.82) 82%, rgba(0,0,0,.3) 92%, transparent 100%) !important;
+  pointer-events: none !important;
+}
+html body #root .dashboard .notifications-floating-header > *,
+html body #root .dashboard .routine-floating-header > *,
+html body #root .dashboard .goals-floating-header > * {
+  position: relative !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
 }
