@@ -1424,3 +1424,35 @@ html body #root .daily-routine-page .routine-coach-icon svg {
   stroke: currentColor !important;
   fill: none !important;
 }
+
+
+/* Toy-like dimensional coach icons and neutral reminder navigation. */
+html body #root .dashboard .daily-routine-page .routine-coach-icon {
+  width: 5.4rem !important;
+  height: 5.4rem !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 1.65rem !important;
+  color: var(--coach-color, #7195d5) !important;
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--coach-color, #7195d5) 25%, white),
+    color-mix(in srgb, var(--coach-color, #7195d5) 11%, #f5f5f7)) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.92),
+    inset 0 -3px 5px color-mix(in srgb, var(--coach-color, #7195d5) 20%, transparent),
+    0 5px 10px color-mix(in srgb, var(--coach-color, #7195d5) 18%, transparent) !important;
+  filter: none !important;
+}
+html body #root .dashboard .daily-routine-page .routine-coach-icon svg {
+  width: 2.8rem !important;
+  height: 2.8rem !important;
+  stroke-width: 2.1 !important;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)) !important;
+}
+html body #root .dashboard .daily-routine-page .routine-reminder-note > button,
+html body #root .dashboard .daily-routine-page .routine-reminder-note > button *,
+html body #root .daily-routine-page .routine-reminder-note > button,
+html body #root .daily-routine-page .routine-reminder-note > button * {
+  color: #17171b !important;
+  -webkit-text-fill-color: #17171b !important;
+}
