@@ -690,7 +690,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-hom
   display: block;
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-first-name {
-  font-size: .94em !important;
+  font-size: clamp(56px, 14.5vw, 66px) !important;
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home-avatar {
   margin-top: 5px !important;
