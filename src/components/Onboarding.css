@@ -124,9 +124,12 @@
 .ev-center { text-align: center; align-items: stretch; justify-content: center; }
 .ev-ring { position: relative; width: 230px; height: 230px; margin: 0 auto; }
 .ev-ring svg { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); transform: scaleX(-1) rotate(-90deg); fill: none; stroke: var(--ev-ink); stroke-width: 15; stroke-linecap: round; }
-.ev-core { position: absolute; inset: 0; display: grid; place-items: center; font-size: 76px; filter: drop-shadow(0 10px 12px rgba(0,0,0,.18)); }
-.ev-ring .ev-em { position: absolute; font-size: 46px; animation: ev-float 5s ease-in-out infinite; }
-.f1 { left: -6px; top: 46px; } .f2 { right: -4px; top: 30px; animation-delay: -1s !important; } .f3 { left: 18px; bottom: 6px; animation-delay: -2s !important; } .f4 { right: 4px; bottom: 22px; animation-delay: -3s !important; }
+.ev-build-object { position: absolute; width: 54px; height: 54px; background-image: url("/onboarding/building-objects.webp"); background-repeat: no-repeat; background-size: 500% 100%; filter: drop-shadow(0 5px 7px rgba(35, 30, 24, .12)); animation: ev-float 5s ease-in-out infinite; }
+.ev-build-object--brain { width: 96px; height: 96px; top: 50%; left: 50%; transform: translate(-50%, -50%); background-position: 0% center; background-size: 500% 100%; }
+.ev-ring .f1 { left: -6px; top: 46px; background-position: 25% center; }
+.ev-ring .f2 { right: -4px; top: 30px; background-position: 50% center; animation-delay: -1s; }
+.ev-ring .f3 { left: 18px; bottom: 6px; background-position: 75% center; animation-delay: -2s; }
+.ev-ring .f4 { right: 4px; bottom: 22px; background-position: 100% center; animation-delay: -3s; }
 .ev-pct { margin-top: 6px; font-size: 17px; font-weight: 500; }
 .ev-center .ev-sub { margin-bottom: 6px; }
 .ev-list { display: flex; flex-direction: column; text-align: left; padding: 6px 16px; }
