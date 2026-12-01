@@ -977,3 +977,14 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard-notificat
     padding-top: 26px !important;
   }
 }
+
+
+/* Bottom dock — final viewport-level position, after safe-area legacy rules. */
+html[data-theme="light"] body:has(#root .dashboard) #root .dashboard .evolv-bottom-nav {
+  bottom: calc(env(safe-area-inset-bottom, 0px) - 2px) !important;
+}
+@media (min-width: 701px) {
+  html[data-theme="light"] body:has(#root .dashboard) #root .dashboard .evolv-bottom-nav {
+    bottom: 4px !important;
+  }
+}
