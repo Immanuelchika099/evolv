@@ -1,53 +1,108 @@
-/* EVOLV shared iOS-style floating page headers.
-   Applied only to Notifications, Profile, Routine and Goals (never AI). */
-html[data-theme="light"] body #root .dashboard .page-floating-header {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 80 !important;
+/* EVOLV — fixed iOS-style page headers for the light dashboard pages.
+   Only Notifications, Profile, Routine and Goals use this treatment. AI is excluded. */
+
+/* These pages are true full-height white canvases, not cards inside a second surface. */
+html:has(body #root .dashboard .page-floating-header),
+html:has(body #root .dashboard .page-floating-header) body,
+html:has(body #root .dashboard .page-floating-header) body #root {
+  min-height: 100%;
+  background: #fff !important;
+  background-color: #fff !important;
+  color-scheme: light;
+}
+html:has(body #root .dashboard .page-floating-header) body::before,
+html:has(body #root .dashboard .page-floating-header) body::after,
+html:has(body #root .dashboard .page-floating-header) .dashboard::before,
+html:has(body #root .dashboard .page-floating-header) .dashboard::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+html:has(body #root .dashboard .page-floating-header) body #root,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dash-main,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .panel-page,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+  min-height: 100dvh !important;
+  height: auto !important;
+  background: #fff !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  color: #111114 !important;
+  box-shadow: none !important;
+}
+
+/* A transformed page-entry wrapper makes position:fixed behave like absolute.
+   Remove that containing block on these four destinations only. */
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard.page-enter {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+}
+
+/* Fixed to the viewport — not sticky inside the scrolling page. */
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 1000 !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-end !important;
   justify-content: center !important;
-  min-height: 62px !important;
-  margin: -8px -16px 22px !important;
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 14px !important;
+  width: 100% !important;
+  min-height: calc(112px + env(safe-area-inset-top, 0px)) !important;
+  margin: 0 !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 18px 17px !important;
+  box-sizing: border-box !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: linear-gradient(
     180deg,
-    rgba(255,255,255,.99) 0%,
-    rgba(255,255,255,.94) 58%,
-    rgba(255,255,255,.72) 82%,
+    rgba(255,255,255,.91) 0%,
+    rgba(255,255,255,.84) 38%,
+    rgba(255,255,255,.65) 63%,
+    rgba(255,255,255,.34) 82%,
     rgba(255,255,255,0) 100%
   ) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25) !important;
+  backdrop-filter: blur(24px) saturate(1.25) !important;
   box-shadow: none !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
-  backdrop-filter: blur(22px) saturate(1.35) !important;
   isolation: isolate;
+  pointer-events: none;
 }
 
-html[data-theme="light"] body #root .dashboard .page-floating-header h1,
-html[data-theme="light"] body #root .dashboard .page-floating-header h2 {
+/* Keep the text and any actual controls interactive above the translucent layer. */
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header > * {
+  pointer-events: auto;
+}
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h1,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h2,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .profile-v2-title {
   margin: 0 !important;
   padding: 0 !important;
   color: #111114 !important;
   -webkit-text-fill-color: #111114 !important;
-  font-size: clamp(21px, 5.4vw, 25px) !important;
+  font-size: 22px !important;
   font-weight: 750 !important;
   line-height: 1.15 !important;
   letter-spacing: -.045em !important;
   text-align: center !important;
 }
 
-/* Notifications keeps its circular back control at the left edge. */
-html[data-theme="light"] body #root .dashboard .notifications-floating-header {
-  justify-content: center !important;
-  min-height: 66px !important;
-  margin-bottom: 16px !important;
+/* Reserve the space below the fixed header so content starts cleanly underneath. */
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+  box-sizing: border-box !important;
+  padding-top: calc(126px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
 }
-html[data-theme="light"] body #root .dashboard .notifications-floating-header .area-back {
+
+/* Notifications: back button stays on the left; title remains visually centred. */
+html:has(body #root .dashboard .notifications-floating-header) body #root .dashboard .notifications-floating-header .area-back {
   position: absolute !important;
   left: 16px !important;
-  top: calc(env(safe-area-inset-top, 0px) + 9px) !important;
+  bottom: 13px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -60,95 +115,79 @@ html[data-theme="light"] body #root .dashboard .notifications-floating-header .a
   border: 0 !important;
   border-radius: 50% !important;
   color: #17171b !important;
-  background: #fff !important;
+  background: rgba(255,255,255,.92) !important;
   box-shadow: 0 1px 5px rgba(20,20,25,.07) !important;
   font-size: 0 !important;
 }
-html[data-theme="light"] body #root .dashboard .notifications-floating-header .area-back svg {
+html:has(body #root .dashboard .notifications-floating-header) body #root .dashboard .notifications-floating-header .area-back svg {
   color: #17171b !important;
   stroke: currentColor !important;
 }
 
-/* Routine keeps its date at the right while the page title stays centred. */
-html[data-theme="light"] body #root .dashboard .routine-floating-header {
-  justify-content: center !important;
-  margin-bottom: 22px !important;
+/* Profile: keep both controls while pinning the title to the true centre. */
+html:has(body #root .dashboard .profile-floating-header) body #root .dashboard .profile-floating-header {
+  justify-content: space-between !important;
 }
-html[data-theme="light"] body #root .dashboard .routine-floating-header > div {
+html:has(body #root .dashboard .profile-floating-header) body #root .dashboard .profile-floating-header .profile-v2-title {
   position: absolute !important;
-  left: 16px !important;
-  right: 16px !important;
-  display: flex !important;
-  justify-content: center !important;
-  pointer-events: none !important;
-}
-html[data-theme="light"] body #root .dashboard .routine-floating-header h1 span {
-  color: #111114 !important;
-}
-html[data-theme="light"] body #root .dashboard .routine-floating-header .routine-date {
-  position: absolute !important;
-  right: 16px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  z-index: 1 !important;
-  padding: 6px 9px !important;
-  border-radius: 999px !important;
-  color: #777780 !important;
-  background: rgba(245,245,247,.9) !important;
-  font-size: 10px !important;
+  left: 50% !important;
+  bottom: 17px !important;
+  transform: translateX(-50%) !important;
+  white-space: nowrap !important;
 }
 
-/* Profile already has its own back/settings actions; make that bar float. */
-html[data-theme="light"] body #root .dashboard .profile-floating-header {
-  justify-content: space-between !important;
-  margin: -8px -16px 18px !important;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,.99) 0%,
-    rgba(255,255,255,.94) 58%,
-    rgba(255,255,255,.72) 82%,
-    rgba(255,255,255,0) 100%
-  ) !important;
+/* Routine: no date badge; only the centred page title remains. */
+html:has(body #root .dashboard .routine-floating-header) body #root .dashboard .routine-floating-header {
+  justify-content: center !important;
 }
-html[data-theme="light"] body #root .dashboard .profile-floating-header .profile-v2-title {
+html:has(body #root .dashboard .routine-floating-header) body #root .dashboard .routine-floating-header h1 {
+  margin: 0 !important;
+  color: #111114 !important;
+  -webkit-text-fill-color: #111114 !important;
+  font-size: 22px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.045em !important;
+}
+html:has(body #root .dashboard .routine-floating-header) body #root .dashboard .routine-floating-header h1 span {
   color: #111114 !important;
   -webkit-text-fill-color: #111114 !important;
 }
 
-/* Goals starts beneath the same floating title treatment. */
-html[data-theme="light"] body #root .dashboard .goals-floating-header {
-  margin-bottom: 18px !important;
+/* Profile's old translucent top scrim was creating a second band behind the header. */
+html:has(body #root .dashboard .profile-floating-header) body #root .dashboard .profile-v2-top-scrim,
+html:has(body #root .dashboard .profile-floating-header) body #root .dashboard .status-scrim {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
 }
-html[data-theme="light"] body #root .dashboard .goals-page {
+
+/* Remove the former in-content Notifications title — the fixed bar is the only heading. */
+html:has(body #root .dashboard .notifications-floating-header) body #root .dashboard .notifications-page-hero {
+  display: none !important;
+}
+
+html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .goals-page {
   color: #111114 !important;
 }
-html[data-theme="light"] body #root .dashboard .goals-page :is(h1,h2,h3,strong,label) {
+html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .goals-page :is(h1,h2,h3,strong,label) {
   color: #111114 !important;
 }
-html[data-theme="light"] body #root .dashboard .goals-page :is(p,small,.goal-accordion-status,.goal-due-copy) {
+html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .goals-page :is(p,small,.goal-accordion-status,.goal-due-copy) {
   color: #777780 !important;
 }
 
 @media (max-width: 700px) {
-  html[data-theme="light"] body #root .dashboard .page-floating-header {
-    min-height: 58px !important;
-    margin-bottom: 18px !important;
-    padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header {
+    min-height: calc(108px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 15px !important;
   }
-  html[data-theme="light"] body #root .dashboard .page-floating-header h1,
-  html[data-theme="light"] body #root .dashboard .page-floating-header h2 {
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h1,
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h2,
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .profile-v2-title {
     font-size: 22px !important;
   }
-  html[data-theme="light"] body #root .dashboard .routine-floating-header .routine-date {
-    font-size: 9px !important;
-    padding: 5px 7px !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme="light"] body #root .dashboard .page-floating-header {
-    scroll-behavior: auto !important;
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+    padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
   }
 }
