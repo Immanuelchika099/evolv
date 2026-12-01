@@ -1290,11 +1290,20 @@ html[data-theme="light"] body #root .dashboard .routine-row {
   padding: 13px 0 !important;
   border-color: #f0f0f3 !important;
 }
-html[data-theme="light"] body #root .dashboard .routine-row-icon,
-html[data-theme="light"] body #root .dashboard .routine-coach-icon {
+html[data-theme="light"] body #root .dashboard .routine-row-icon {
   background: #f3f3f6 !important;
   border: 0 !important;
   box-shadow: none !important;
+}
+html[data-theme="light"] body #root .dashboard .routine-coach-icon {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--coach-color, #54bda9) !important;
+}
+html[data-theme="light"] body #root .dashboard .routine-coach-icon svg {
+  color: inherit !important;
+  stroke: currentColor !important;
 }
 html[data-theme="light"] body #root .dashboard .routine-check {
   border-color: #d7d7dc !important;
@@ -1305,7 +1314,13 @@ html[data-theme="light"] body #root .dashboard .routine-check.is-complete {
   border-color: #54bda9 !important;
   background: #54bda9 !important;
 }
-html[data-theme="light"] body #root .dashboard .routine-add-button,
+html[data-theme="light"] body #root .dashboard .routine-add-button {
+  color: #25252b !important;
+  background: #fff !important;
+  border: 1px solid #e6e6eb !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
 html[data-theme="light"] body #root .dashboard .routine-add-submit {
   color: #fff !important;
   background: #202024 !important;
