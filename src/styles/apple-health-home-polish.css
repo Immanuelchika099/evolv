@@ -257,7 +257,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
   min-height: 42px;
   margin: 0 2px 36px;
@@ -271,7 +271,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   min-height: 40px;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-notification {
-  margin-right: auto;
+  margin-right: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
