@@ -283,7 +283,6 @@ export default function DailyRoutinePage({ pageProps }) {
         <div>
           <h1>Daily Routine<span>.</span></h1>
         </div>
-        <div className="routine-date">{new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</div>
       </header>
 
       <section className="routine-progress-panel">
