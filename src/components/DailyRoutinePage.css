@@ -1410,3 +1410,10 @@ html body #root .daily-routine-page .routine-heading h1 span {
   .dashboard .daily-routine-page .routine-progress-panel { padding-top:2.7rem !important; }
   .dashboard .daily-routine-page .routine-group-switcher button { min-height:4rem; font-size:1.2rem; }
 }
+
+
+/* Final light-mode controls: keep reminder navigation neutral. */
+html body #root .dashboard .daily-routine-page .routine-reminder-note > button {
+  color: #45454d !important;
+  -webkit-text-fill-color: #45454d !important;
+}
