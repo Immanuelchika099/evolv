@@ -302,6 +302,12 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button.is-active {
   color: #17171B !important;
 }
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button span {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-group-label,
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-stats span,
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-setting-row span,
