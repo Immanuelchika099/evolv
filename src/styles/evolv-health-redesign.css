@@ -1702,11 +1702,13 @@ html[data-theme="light"] body #root .dashboard .dashboard-home.calm-home::before
   height: 850px !important;
   opacity: 1 !important;
   background:
-    radial-gradient(ellipse at 12% 25%, rgba(112,220,184,.72), transparent 44%),
-    radial-gradient(ellipse at 48% 8%, rgba(255,164,151,.76), transparent 48%),
-    radial-gradient(ellipse at 91% 27%, rgba(187,151,235,.66), transparent 45%),
-    radial-gradient(ellipse at 52% 66%, rgba(255,218,164,.56), transparent 54%) !important;
-  filter: blur(34px) saturate(125%) !important;
+    radial-gradient(ellipse at 12% 25%, rgba(112,220,184,.68), transparent 44%),
+    radial-gradient(ellipse at 48% 8%, rgba(255,164,151,.70), transparent 48%),
+    radial-gradient(ellipse at 91% 27%, rgba(187,151,235,.62), transparent 45%),
+    radial-gradient(ellipse at 52% 66%, rgba(255,218,164,.52), transparent 54%),
+    radial-gradient(ellipse at 24% 66%, rgba(164,198,235,.30), transparent 42%),
+    radial-gradient(ellipse at 78% 62%, rgba(225,171,190,.26), transparent 43%) !important;
+  filter: blur(34px) saturate(118%) !important;
   transform: translate3d(0,0,0) scale(1.04) !important;
   animation: evolv-home-aurora-flow 12s ease-in-out infinite alternate !important;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 43%, rgba(0,0,0,.72) 66%, transparent 100%) !important;
