@@ -1395,3 +1395,18 @@ html body #root .daily-routine-page .routine-heading h1 span {
     padding: 108px 16px calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* Daily Routine refinements: breathing room and a clear schedule switcher. */
+.dashboard .daily-routine-page { padding-top:128px !important; }
+.dashboard .daily-routine-page .routine-progress-panel { padding-top:3rem !important; }
+.dashboard .daily-routine-page .routine-coach-icon { width:4.2rem !important; height:4.2rem !important; border:0 !important; border-radius:0 !important; background:transparent !important; color:var(--coach-color,#6b8fd6) !important; }
+.dashboard .daily-routine-page .routine-coach-card-hint { color:#777780 !important; }
+.dashboard .daily-routine-page .routine-coach-card:focus-visible { outline-color:#777780 !important; }
+.dashboard .daily-routine-page .routine-group-switcher { display:flex; width:100%; gap:.35rem; margin:0 0 1.5rem; padding:.4rem; border:1px solid #e6e6eb; border-radius:1.5rem; background:#e9e9ef; }
+.dashboard .daily-routine-page .routine-group-switcher button { flex:1; min-height:4.2rem; padding:.7rem .8rem; border:0; border-radius:1.1rem; color:#777780; background:transparent; font:inherit; font-size:1.3rem; font-weight:550; cursor:pointer; }
+.dashboard .daily-routine-page .routine-group-switcher button.is-active { color:#17171b; background:#fff; box-shadow:0 1px 3px rgba(20,20,25,.08); }
+@media(max-width:700px) {
+  .dashboard .daily-routine-page { padding-top:124px !important; }
+  .dashboard .daily-routine-page .routine-progress-panel { padding-top:2.7rem !important; }
+  .dashboard .daily-routine-page .routine-group-switcher button { min-height:4rem; font-size:1.2rem; }
+}
