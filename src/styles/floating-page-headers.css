@@ -191,3 +191,132 @@ html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .go
     padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
   }
 }
+
+
+/* PROFILE PORTAL HEADER — render directly under body so fixed positioning
+   cannot be captured by dashboard/page transforms or scrolling containers. */
+body > .profile-floating-header-portal {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 20000 !important;
+  display: grid !important;
+  grid-template-columns: 44px minmax(0,1fr) 44px !important;
+  align-items: end !important;
+  width: 100% !important;
+  height: calc(108px + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(108px + env(safe-area-inset-top, 0px)) !important;
+  margin: 0 !important;
+  padding: 0 18px 14px !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(242,242,247,.98) 0%,
+    rgba(242,242,247,.94) 46%,
+    rgba(242,242,247,.72) 72%,
+    rgba(242,242,247,0) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.2) !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+body > .profile-floating-header-portal > * { pointer-events: auto !important; }
+body > .profile-floating-header-portal .profile-v2-title {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  align-self: end !important;
+  margin: 0 0 7px !important;
+  padding: 0 !important;
+  color: #17171B !important;
+  -webkit-text-fill-color: #17171B !important;
+  font: 750 22px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.04em !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  position: static !important;
+  transform: none !important;
+}
+body > .profile-floating-header-portal .profile-v2-icon-button {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  color: #17171B !important;
+  box-shadow: none !important;
+}
+body > .profile-floating-header-portal .profile-v2-icon-button:first-child { grid-column: 1 !important; grid-row: 1 !important; }
+body > .profile-floating-header-portal .profile-v2-icon-button:last-child { grid-column: 3 !important; grid-row: 1 !important; }
+body > .profile-floating-header-portal .profile-v2-icon-button svg { color: #17171B !important; stroke: currentColor !important; }
+
+/* Profile page uses the exact Home ash canvas; its content cards stay white. */
+html:has(body > .profile-floating-header-portal),
+html:has(body > .profile-floating-header-portal) body,
+html:has(body > .profile-floating-header-portal) body #root,
+html:has(body > .profile-floating-header-portal) body #root .dashboard,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .dash-main,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .dashboard-pages,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2 {
+  background: #F2F2F7 !important;
+  background-color: #F2F2F7 !important;
+  background-image: none !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2 {
+  min-height: 100dvh !important;
+  padding: calc(112px + env(safe-area-inset-top, 0px)) 16px calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  color: #17171B !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-summary,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-stats,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-settings-section,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-actions,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-stat-grid article {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: rgba(23,23,27,.07) !important;
+  box-shadow: none !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs {
+  position: relative !important;
+  top: auto !important;
+  background: #E7E7ED !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tab-indicator {
+  background: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(23,23,27,.08) !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button.is-active {
+  color: #17171B !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-group-label,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-stats span,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-setting-row span,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-setting-row small {
+  color: #777780 !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-identity h2,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-stats strong,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-settings-section-heading strong,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-setting-row strong,
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-action-row strong {
+  color: #17171B !important;
+}
+@media (max-width: 700px) {
+  body > .profile-floating-header-portal {
+    height: calc(108px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
