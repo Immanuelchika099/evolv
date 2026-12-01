@@ -1200,12 +1200,26 @@ html body #root .ev-ob .ev-acct > .ev-github {
   margin: 10px 0 0 !important;
 }
 html body #root .ev-ob .ev-acct > .ev-or {
-  margin: 12px 0 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  width: 100% !important;
+  margin: 18px 0 14px !important;
   color: #92909a !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: .14em !important;
   line-height: 1 !important;
+}
+html body #root .ev-ob .ev-acct > .ev-or::before,
+html body #root .ev-ob .ev-acct > .ev-or::after {
+  content: "" !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  height: 1px !important;
+  background: #92909a !important;
+  opacity: .55 !important;
 }
 html body #root .ev-ob .ev-acct > .ev-email-choice {
   margin: 0 !important;
