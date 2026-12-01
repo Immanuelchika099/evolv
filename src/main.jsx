@@ -20,6 +20,7 @@ import './styles/apple-health-home-polish.css'
 import './styles/ios-full-bleed-safe-area.css'
 import './styles/device-gate.css'
 import './styles/floating-page-headers.css'
+import './styles/page-polish-overrides.css'
 import { applyThemePreference, getThemePreference } from './lib/theme'
 
 applyThemePreference(getThemePreference())
