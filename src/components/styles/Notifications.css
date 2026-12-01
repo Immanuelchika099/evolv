@@ -506,3 +506,27 @@ html[data-theme="light"] body #root .dashboard .notifications-page .area-back sv
   color: #17171b !important;
   stroke: currentColor !important;
 }
+
+/* Notifications: native filtering and calm bulk actions, with no accent colour. */
+.dashboard .notifications-page { padding-top:132px !important; }
+.dashboard .notifications-toolbar { display:grid; gap:1rem; margin:0 0 2rem; }
+.dashboard .notifications-filter-label { position:relative; display:block; width:min(100%,24rem); }
+.dashboard .notifications-filter-label select { appearance:none; width:100%; min-height:4.4rem; padding:0 3.8rem 0 1.4rem; border:1px solid #e5e5ea; border-radius:1.3rem; color:#24242a; background:#fff; font:inherit; font-size:1.35rem; cursor:pointer; }
+.dashboard .notifications-filter-label > svg { position:absolute; right:1.3rem; top:50%; transform:translateY(-50%); color:#777780; pointer-events:none; }
+.dashboard .notifications-bulk-actions { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:0; padding:1.1rem 1.3rem; border:1px solid #e9e9ed; border-radius:1.4rem; background:#fff; }
+.dashboard .notifications-select-all { display:inline-flex; align-items:center; gap:.8rem; color:#33333a; font-size:1.25rem; cursor:pointer; }
+.dashboard .notifications-select-all input,.dashboard .notification-page-select input { position:absolute; width:1px; height:1px; opacity:0; }
+.dashboard .notifications-select-all > span:first-of-type,.dashboard .notification-page-select > span { display:block; width:1.8rem; height:1.8rem; border:1.5px solid #b9b9c2; border-radius:.55rem; background:#fff; }
+.dashboard .notifications-select-all input:checked + span,.dashboard .notification-page-select input:checked + span { border-color:#25252b; background:#25252b; box-shadow:inset 0 0 0 4px #fff; }
+.dashboard .notifications-delete-selected { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:3.7rem; padding:0 1.1rem; border:1px solid #e5e5ea; border-radius:1.1rem; color:#42424a; background:#f7f7f9; font:inherit; font-size:1.2rem; cursor:pointer; }
+.dashboard .notifications-delete-selected:disabled { opacity:.38; cursor:not-allowed; }
+.dashboard .notification-page-row { grid-template-columns:2rem 3.8rem minmax(0,1fr) auto !important; cursor:default !important; }
+.dashboard .notification-page-row:active { background:transparent !important; }
+.dashboard .notification-page-select { display:grid; place-items:center; width:2rem; height:2.8rem; cursor:pointer; }
+.dashboard .notification-page-select > span { width:1.7rem; height:1.7rem; margin:0 !important; }
+@media(max-width:700px) {
+  .dashboard .notifications-page { padding-top:124px !important; }
+  .dashboard .notifications-toolbar { gap:.9rem; margin-bottom:1.6rem; }
+  .dashboard .notifications-bulk-actions { padding:1rem; }
+  .dashboard .notification-page-row { grid-template-columns:1.8rem 3.6rem minmax(0,1fr) auto !important; gap:.8rem !important; }
+}
