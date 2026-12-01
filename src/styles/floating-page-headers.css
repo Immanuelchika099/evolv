@@ -68,7 +68,7 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
   position: absolute !important;
   inset: 0 !important;
   z-index: -1 !important;
-  background: linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.80) 46%,rgba(255,255,255,.68) 70%,rgba(255,255,255,.48) 88%,rgba(255,255,255,.20) 98%,transparent 100%) !important;
+  background: linear-gradient(180deg,rgba(242,242,247,.96) 0%,rgba(242,242,247,.92) 46%,rgba(242,242,247,.78) 70%,rgba(242,242,247,.52) 88%,rgba(242,242,247,.20) 98%,transparent 100%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(1.18) !important;
   backdrop-filter: blur(24px) saturate(1.18) !important;
   -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.78) 82%,rgba(0,0,0,.3) 92%,transparent 100%) !important;
@@ -123,6 +123,7 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
 
 /* Reserve the space below the fixed header so content starts cleanly underneath. */
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .notifications-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goals-page {
   box-sizing: border-box !important;
