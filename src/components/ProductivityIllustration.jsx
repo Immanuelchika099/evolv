@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 const illustrations = {
   clock: {
     label: "Time management",
@@ -16,16 +14,15 @@ const illustrations = {
 };
 
 export function ProductivityIllustration({ type = "clock", className = "" }) {
-  const uid = useId().replace(/:/g, "");
   const item = illustrations[type] || illustrations.clock;
   return <svg className={["ev-productivity-illustration", className].filter(Boolean).join(" ")} viewBox="0 0 120 120" role="img" aria-label={item.label}>
     <defs>
-      <linearGradient id={`${uid}-clockShell`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff8ed"/><stop offset="1" stopColor="#d9c7b1"/></linearGradient>
-      <linearGradient id={`${uid}-clockFace`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fffdf8"/><stop offset="1" stopColor="#eee4d7"/></linearGradient>
-      <linearGradient id={`${uid}-targetOuter`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#3c3940"/><stop offset="1" stopColor="#1d1c20"/></linearGradient>
-      <linearGradient id={`${uid}-chartDark`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#55515a"/><stop offset="1" stopColor="#28262d"/></linearGradient>
-      <linearGradient id={`${uid}-chartCream`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff8ec"/><stop offset="1" stopColor="#d8c8b5"/></linearGradient>
-      <linearGradient id={`${uid}-chartSage`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#aab79a"/><stop offset="1" stopColor="#77866a"/></linearGradient>
+      <linearGradient id="clockShell" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff8ed"/><stop offset="1" stopColor="#d9c7b1"/></linearGradient>
+      <linearGradient id="clockFace" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fffdf8"/><stop offset="1" stopColor="#eee4d7"/></linearGradient>
+      <linearGradient id="targetOuter" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#3c3940"/><stop offset="1" stopColor="#1d1c20"/></linearGradient>
+      <linearGradient id="chartDark" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#55515a"/><stop offset="1" stopColor="#28262d"/></linearGradient>
+      <linearGradient id="chartCream" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff8ec"/><stop offset="1" stopColor="#d8c8b5"/></linearGradient>
+      <linearGradient id="chartSage" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#aab79a"/><stop offset="1" stopColor="#77866a"/></linearGradient>
     </defs>
     <g>{item.art}</g>
   </svg>;
