@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+<defs>
+ <linearGradient id="outer" x1="32" y1="27" x2="143" y2="151" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF"/><stop offset=".5" stop-color="#EAE7E0"/><stop offset="1" stop-color="#BEBAB1"/></linearGradient>
+ <linearGradient id="red" x1="52" y1="47" x2="129" y2="133" gradientUnits="userSpaceOnUse"><stop stop-color="#F8B18A"/><stop offset="1" stop-color="#D96F4C"/></linearGradient>
+ <linearGradient id="cream" x1="62" y1="56" x2="116" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#E9E3D8"/></linearGradient>
+ <filter id="s" x="5" y="8" width="170" height="170"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="91" cy="151" rx="55" ry="12" fill="#6C665D" opacity=".15" filter="url(#s)"/>
+<circle cx="90" cy="88" r="67" fill="url(#outer)" stroke="#C8C4BB" stroke-width="2"/>
+<circle cx="90" cy="86" r="55" fill="url(#red)" stroke="#FFF" stroke-width="3"/>
+<circle cx="90" cy="86" r="39" fill="url(#cream)" stroke="#D4CFC5" stroke-width="2"/>
+<circle cx="90" cy="86" r="23" fill="url(#red)" stroke="#FFF" stroke-width="3"/>
+<circle cx="90" cy="86" r="10" fill="#FFF8EA" stroke="#D7A07C" stroke-width="2"/>
+<path d="m91 86 48-49" stroke="#55534E" stroke-width="7" stroke-linecap="round"/>
+<path d="m126 38 15-2-2 15" stroke="#55534E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90" cy="86" r="5" fill="#55534E"/>
+<path d="M48 116c14 18 46 27 72 9" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>

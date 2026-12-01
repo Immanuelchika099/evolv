@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+<defs>
+ <linearGradient id="rim" x1="35" y1="22" x2="145" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".45" stop-color="#E9E7E2"/><stop offset="1" stop-color="#B8B5AE"/></linearGradient>
+ <linearGradient id="face" x1="56" y1="35" x2="121" y2="145" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#E6E2D9"/></linearGradient>
+ <linearGradient id="bell" x1="66" y1="12" x2="112" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF"/><stop offset="1" stop-color="#C9C5BC"/></linearGradient>
+ <filter id="shadow" x="8" y="8" width="164" height="164" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="90" cy="151" rx="54" ry="12" fill="#6C665D" opacity=".15" filter="url(#shadow)"/>
+<path d="M67 31 58 18c-3-5 1-10 7-8l20 11 10-1 18-10c6-3 11 2 8 8l-8 15" fill="url(#bell)" stroke="#B9B5AC" stroke-width="2"/>
+<rect x="78" y="12" width="24" height="12" rx="6" fill="#F8F6F0" stroke="#D0CCC3" stroke-width="2"/>
+<circle cx="90" cy="91" r="66" fill="url(#rim)" stroke="#C4C0B8" stroke-width="2"/>
+<circle cx="90" cy="89" r="56" fill="url(#face)" stroke="#FFF" stroke-width="3"/>
+<circle cx="90" cy="89" r="48" stroke="#D8D4CB" stroke-width="1.5" stroke-dasharray="2 8"/>
+<path d="M90 53v36l24 17" stroke="#55534E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90" cy="89" r="6" fill="#E58A56" stroke="#FFF" stroke-width="2"/>
+<path d="M54 125c15 15 49 21 73 1" stroke="#FFF" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<rect x="72" y="151" width="36" height="10" rx="5" fill="#C8C4BB"/>
+</svg>
