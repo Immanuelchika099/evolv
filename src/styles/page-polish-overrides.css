@@ -903,12 +903,6 @@ html body #root .dashboard-profile-active .profile-v2-action-row {
   border-color: rgba(23,23,27,.07) !important;
   box-shadow: none !important;
 }
-html body #root .dashboard-profile-active .profile-v2-summary {
-  border: 1px solid rgba(23,23,27,.07) !important;
-}
-html body #root .dashboard-profile-active .profile-v2-stats {
-  border-radius: 16px !important;
-}
 html body #root .dashboard-profile-active .profile-v2-summary *,
 html body #root .dashboard-profile-active .profile-settings-section *,
 html body #root .dashboard-profile-active .profile-v2-actions * {
