@@ -113,7 +113,7 @@
 .ev-pace small { display: block; margin-top: 2px; }
 .ev-pace .ev-em { font-size: 34px; }
 .ev-art { position: relative; height: 170px; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 22px); margin-bottom: 14px; }
-.ev-productivity-illustration { display: block; width: clamp(76px, 22vw, 104px); height: auto; aspect-ratio: 1; flex: 0 1 104px; background-image: url("/onboarding/stay-track-icons.webp"); background-repeat: no-repeat; background-size: 300% 100%; filter: drop-shadow(0 7px 9px rgba(39, 34, 30, .11)); animation: ev-float 5.5s ease-in-out infinite; }
+.ev-productivity-illustration { display: block; width: clamp(76px, 22vw, 104px); height: clamp(76px, 22vw, 104px); min-width: 76px; min-height: 76px; flex: 0 0 clamp(76px, 22vw, 104px); background-image: url("/onboarding/stay-track-icons.webp"); background-repeat: no-repeat; background-size: 300% 100%; filter: drop-shadow(0 7px 9px rgba(39, 34, 30, .11)); animation: ev-float 5.5s ease-in-out infinite; }
 .ev-productivity-illustration--clock { background-position: 0% center; }
 .ev-productivity-illustration--target { background-position: 50% center; }
 .ev-productivity-illustration--chart { background-position: 100% center; }
