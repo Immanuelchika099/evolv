@@ -583,8 +583,15 @@ html body #root .dashboard-routine-active .routine-coach-card {
 html body #root .dashboard-routine-active .routine-coach-icon {
   width: 38px !important;
   height: 38px !important;
-  color: #44444c !important;
+  color: var(--coach-color, #54bda9) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   filter: none !important;
+}
+html body #root .dashboard-routine-active .routine-coach-icon svg {
+  color: inherit !important;
+  stroke: currentColor !important;
 }
 html body #root .dashboard-routine-active .routine-coach-arrow {
   width: 28px !important;
