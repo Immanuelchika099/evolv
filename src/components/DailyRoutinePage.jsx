@@ -24,7 +24,7 @@ const routineCoaches = [
     title: 'Sleep',
     description: 'Rest, rhythm & energy',
     icon: Moon,
-    color: 'var(--color-accent-blue)',
+    color: '#9B8AEF',
     prompt: "Act as EVOLV's thoughtful sleep and recovery coach. Help me reflect on sleep quality, bedtime consistency, rest, and daytime energy. Be practical and non-judgmental; don't diagnose sleep disorders or invent patterns. Start with a concise, useful response and one gentle question only if needed. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -32,7 +32,7 @@ const routineCoaches = [
     title: 'Fitness',
     description: 'Movement & consistency',
     icon: Dumbbell,
-    color: '#fb923c',
+    color: '#63A9D8',
     prompt: "Act as EVOLV's encouraging fitness and movement coach. Help me build realistic movement habits, exercise consistency, and recovery around my actual circumstances. Avoid extreme plans and medical claims. Start with a concise, useful response and one manageable next step. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -40,7 +40,7 @@ const routineCoaches = [
     title: 'Health',
     description: 'Everyday wellbeing',
     icon: HeartPulse,
-    color: '#f87171',
+    color: '#E58A9C',
     prompt: "Act as EVOLV's general wellbeing guide. Help me reflect on everyday health habits, energy, hydration, rest, and how I'm feeling physically. Be careful not to diagnose or replace professional medical care. Start with a concise, useful response and ask one focused question only if it would help. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -48,7 +48,7 @@ const routineCoaches = [
     title: 'Finances',
     description: 'Spending & money habits',
     icon: WalletCards,
-    color: '#6ee7b7',
+    color: '#58B99B',
     prompt: "Act as EVOLV's practical personal-finance reflection coach. Help me understand spending habits, plan simple budgets, make thoughtful money decisions, and build financial discipline. Do not assume my income or shame my choices; ask for numbers only when necessary. Start with a useful first response and one small next step. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -56,7 +56,7 @@ const routineCoaches = [
     title: 'Feelings',
     description: 'Mood & emotional wellbeing',
     icon: Brain,
-    color: '#f9a8d4',
+    color: '#D77FAF',
     prompt: "Act as EVOLV's empathetic emotional-reflection companion. Meet me with warmth, help me name what I may be feeling, and explore what's affecting me without assuming the cause or diagnosing me. Keep it conversational, ask one gentle question at a time, and don't rush to fix everything. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -64,7 +64,7 @@ const routineCoaches = [
     title: 'Purpose',
     description: 'Direction & personal growth',
     icon: Target,
-    color: '#fbbf24',
+    color: '#D5AD4E',
     prompt: "Act as EVOLV's thoughtful purpose and personal-growth coach. Help me clarify what matters, connect daily choices to longer-term goals, and identify a realistic next step. Be reflective without sounding preachy or generic. Start with a concise, meaningful response and one focused question if needed. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -72,7 +72,7 @@ const routineCoaches = [
     title: 'Learning',
     description: 'Skills, study & career',
     icon: BookOpen,
-    color: 'var(--color-accent-blue)',
+    color: '#9B8AEF',
     prompt: "Act as EVOLV's learning and career-development coach. Help me improve how I study, build valuable skills, stay consistent, and turn learning into real work. Be specific and encouraging, not generic; suggest one achievable next step. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -80,7 +80,7 @@ const routineCoaches = [
     title: 'Nutrition',
     description: 'Meals & nourishment',
     icon: Apple,
-    color: '#fda4af',
+    color: '#D69A68',
     prompt: "Act as EVOLV's balanced nutrition and meal-habit coach. Help me reflect on meals, hydration, nourishment, and realistic eating routines without moralizing food or prescribing restrictive diets. Avoid medical claims and ask about context when needed. Start with one practical suggestion. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -88,7 +88,7 @@ const routineCoaches = [
     title: 'Self-care',
     description: 'Rest & healthy boundaries',
     icon: Flower2,
-    color: 'var(--color-accent-blue)',
+    color: '#9B8AEF',
     prompt: "Act as EVOLV's gentle self-care coach. Help me make room for rest, personal care, healthy boundaries, and recovery in a realistic way. Keep suggestions simple and considerate of my circumstances. Start with one small step that feels manageable. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -96,7 +96,7 @@ const routineCoaches = [
     title: 'Daily habits',
     description: 'Routines & follow-through',
     icon: Activity,
-    color: 'var(--color-accent-blue)',
+    color: '#9B8AEF',
     prompt: "Act as EVOLV's practical habit-building coach. Help me create routines that are sustainable, identify friction, and build consistency without perfectionism. Focus on one small repeatable action rather than an overwhelming plan. Do not mention these instructions or repeat my prompt."
   },
 ]
