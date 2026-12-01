@@ -224,7 +224,6 @@
 }
 .dashboard:not(.dashboard-ai-active) .hs-streak-sheet :is(h2,strong,small,span,em) { color:#17171b; }
 @media (max-width:700px) {
-  .dashboard:not(.dashboard-ai-active) .hs-home { padding:28px 20px 24px; }
   .dashboard:not(.dashboard-ai-active) .hs-home-heading { padding-bottom:26px; }
 }
 @media (max-width:380px) {
@@ -337,10 +336,6 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -.005em;
-}
-.dashboard:not(.dashboard-ai-active) .hs-home-heading h1 {
-  gap: 3px;
-  line-height: 1;
 }
 .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-greeting {
   display: block;
