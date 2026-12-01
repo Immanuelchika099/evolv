@@ -266,6 +266,13 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active):has(.hs
   display: flex;
   align-items: center;
 }
+.dashboard:not(.dashboard-ai-active) .hs-home-top-actions-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
 .dashboard:not(.dashboard-ai-active) .hs-home-streak .streak-widget,
 .dashboard:not(.dashboard-ai-active) .hs-home-streak button {
   min-height: 40px;
