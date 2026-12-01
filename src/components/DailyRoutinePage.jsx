@@ -279,7 +279,7 @@ export default function DailyRoutinePage({ pageProps }) {
 
   return (
     <div className="daily-routine-page">
-      <header className="routine-heading">
+      <header className="routine-heading page-floating-header routine-floating-header">
         <div>
           <h1>Daily Routine<span>.</span></h1>
         </div>
