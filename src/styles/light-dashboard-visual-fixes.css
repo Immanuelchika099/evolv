@@ -129,7 +129,6 @@ body:has(.dashboard), #root:has(.dashboard),
 .dashboard:not(.dashboard-ai-active) .dash-main {
   padding-bottom: calc(15rem + env(safe-area-inset-bottom, 0px)) !important;
 }
-.dashboard:not(.dashboard-ai-active) .hs-home,
 .dashboard:not(.dashboard-ai-active) .goals-page,
 .dashboard:not(.dashboard-ai-active) .daily-routine-page,
 .dashboard:not(.dashboard-ai-active) .settings-page,
