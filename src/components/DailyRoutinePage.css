@@ -945,7 +945,8 @@ html body #root .daily-routine-page .routine-coach-icon {
   border:0 !important;
   border-radius:0 !important;
   background:transparent !important;
-  color:#E58642 !important;
+  color:var(--coach-color, #63A9D8) !important;
+  -webkit-text-fill-color:var(--coach-color, #63A9D8) !important;
   filter:none !important;
 }
 html body #root .daily-routine-page .routine-coach-arrow {
@@ -1416,4 +1417,10 @@ html body #root .daily-routine-page .routine-heading h1 span {
 html body #root .dashboard .daily-routine-page .routine-reminder-note > button {
   color: #45454d !important;
   -webkit-text-fill-color: #45454d !important;
+}
+
+html body #root .daily-routine-page .routine-coach-icon svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+  fill: none !important;
 }
