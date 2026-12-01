@@ -19,7 +19,7 @@ html body #root .dashboard-ai-active {
   animation: none !important;
 }
 
-/* Full-height white app canvas for the four pages being refined. */
+/* External pages share the Home canvas; their content cards remain white. */
 html body #root .dashboard-notifications-active,
 html body #root .dashboard-profile-active,
 html body #root .dashboard-routine-active,
@@ -28,8 +28,8 @@ html body #root .dashboard-ai-active {
   height: 100dvh !important;
   max-height: 100dvh !important;
   overflow: hidden !important;
-  background: #fff !important;
-  background-color: #fff !important;
+  background: var(--evolv-page-canvas) !important;
+  background-color: var(--evolv-page-canvas) !important;
 }
 html body #root .dashboard-notifications-active .dash-main,
 html body #root .dashboard-profile-active .dash-main,
@@ -43,7 +43,7 @@ html body #root .dashboard-routine-active .dash-main {
   overscroll-behavior-y: contain !important;
   box-sizing: border-box !important;
   padding: 0 0 calc(104px + env(safe-area-inset-bottom, 0px)) !important;
-  background: #fff !important;
+  background: var(--evolv-page-canvas) !important;
   background-image: none !important;
 }
 html body #root .dashboard-notifications-active .dashboard-panel,
@@ -54,7 +54,7 @@ html body #root .dashboard-routine-active .daily-routine-page {
   max-width: none !important;
   margin: 0 !important;
   box-sizing: border-box !important;
-  background: #fff !important;
+  background: var(--evolv-page-canvas) !important;
   background-image: none !important;
   color: var(--page-ink) !important;
   box-shadow: none !important;
@@ -657,7 +657,8 @@ html body #root .dashboard-ai-active {
   color: #111114 !important;
 }
 html body #root .dashboard-ai-active .dash-main,
-html body #root .dashboard-ai-active .ai-page {
+html body #root .dashboard-ai-active .ai-page,
+html body #root .dashboard-goals-active .goals-page {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -776,8 +777,8 @@ html body #root .dashboard-ai-active .ai-send {
 /* FINAL surface + profile header correction (Dec 2026).
    The Home canvas is #F2F2F7; page cards stay white. */
 :root {
-  --evolv-page-canvas: #F2F2F7;
-  --evolv-page-card: #FFFFFF;
+  --evolv-page-canvas: var(--app-bg);
+  --evolv-page-card: var(--color-surface);
 }
 
 /* Match the exact light canvas used by the Home screen. */
@@ -785,17 +786,17 @@ html body #root .dashboard-notifications-active,
 html body #root .dashboard-profile-active,
 html body #root .dashboard-routine-active,
 html body #root .dashboard-ai-active,
+html body #root .dashboard-goals-active,
 html body #root .dashboard-notifications-active .dash-main,
 html body #root .dashboard-profile-active .dash-main,
 html body #root .dashboard-routine-active .dash-main,
 html body #root .dashboard-ai-active .dash-main,
+html body #root .dashboard-goals-active .dash-main,
 html body #root .dashboard-notifications-active .dashboard-panel,
 html body #root .dashboard-profile-active .dashboard-panel,
 html body #root .dashboard-routine-active .daily-routine-page,
 html body #root .dashboard-ai-active .ai-page {
   background: var(--evolv-page-canvas) !important;
-  background-color: var(--evolv-page-canvas) !important;
-  background-image: none !important;
 }
 
 /* Profile: keep the actual top controls fixed; the Account/Preferences
