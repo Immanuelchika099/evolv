@@ -225,17 +225,17 @@ body > .profile-floating-header-portal::before {
   z-index: -1 !important;
   background: linear-gradient(
     180deg,
-    rgba(255,255,255,.90) 0%,
-    rgba(255,255,255,.84) 42%,
-    rgba(255,255,255,.68) 66%,
-    rgba(255,255,255,.42) 84%,
-    rgba(255,255,255,.12) 96%,
+    rgba(255,255,255,.86) 0%,
+    rgba(255,255,255,.80) 46%,
+    rgba(255,255,255,.68) 70%,
+    rgba(255,255,255,.48) 88%,
+    rgba(255,255,255,.20) 98%,
     rgba(255,255,255,0) 100%
   ) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.18) !important;
-  backdrop-filter: blur(22px) saturate(1.18) !important;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.82) 78%, transparent 100%) !important;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,.82) 78%, transparent 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.18) !important;
+  backdrop-filter: blur(24px) saturate(1.18) !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,.9) 86%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,.9) 86%, transparent 100%) !important;
   pointer-events: none !important;
 }
 body > .profile-floating-header-portal > * { pointer-events: auto !important; }
@@ -292,7 +292,7 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
   color: #17171B !important;
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-summary {
-  margin-top: calc(96px + env(safe-area-inset-top, 0px)) !important;
+  margin-top: calc(88px + env(safe-area-inset-top, 0px)) !important;
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-summary,
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-stats,
