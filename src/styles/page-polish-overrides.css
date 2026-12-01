@@ -1,5 +1,4 @@
-/* EVOLV page polish — Notifications, Profile, AI and Daily Routine.
-   Goals is intentionally excluded from this pass. */
+/* EVOLV page polish — shared page layout and page-specific presentation. */
 
 :root {
   --page-white: #ffffff;
@@ -158,7 +157,6 @@ html body #root .dashboard-routine-active .routine-floating-header h1 span {
 html body #root .dashboard-notifications-active .notifications-page,
 html body #root .dashboard-profile-active .profile-v2,
 html body #root .dashboard-routine-active .daily-routine-page {
-  padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
 }
 html body #root .dashboard-profile-active .profile-v2-top-scrim,
@@ -711,6 +709,7 @@ html body #root .dashboard-ai-active .ai-messages {
   max-height: none !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
   background: #fff !important;
   color: #111114 !important;
 }
@@ -757,17 +756,12 @@ html body #root .dashboard-ai-active .ai-send {
   background: #222226 !important;
   color: #fff !important;
 }
-html body #root .dashboard-ai-active .ai-chat,
-html body #root .dashboard-ai-active .ai-messages {
-  -webkit-overflow-scrolling: touch !important;
-}
 
 @media (max-width: 700px) {
   html body #root .dashboard-notifications-active .notifications-page,
   html body #root .dashboard-profile-active .profile-v2,
   html body #root .dashboard-routine-active .daily-routine-page {
-    padding-top: calc(114px + env(safe-area-inset-top, 0px)) !important;
-  }
+    }
   html body #root .dashboard-profile-active .profile-v2 {
     padding-left: 15px !important;
     padding-right: 15px !important;
@@ -808,7 +802,6 @@ html body #root .dashboard-ai-active .ai-page {
    segmented control belongs to the scrolling content, never the header. */
 html body #root .dashboard-profile-active .profile-v2 {
   position: static !important;
-  padding-top: calc(118px + env(safe-area-inset-top, 0px)) !important;
   background: var(--evolv-page-canvas) !important;
 }
 html body #root .dashboard-profile-active .profile-v2-topbar,
@@ -891,10 +884,6 @@ html body #root .dashboard-profile-active .profile-v2-tabs {
   background: #E7E7ED !important;
   border: 0 !important;
 }
-html body #root .dashboard-profile-active .profile-v2-tab-indicator {
-  background: #FFFFFF !important;
-  box-shadow: 0 1px 3px rgba(23,23,27,.08) !important;
-}
 html body #root .dashboard-profile-active .profile-v2-tabs button,
 html body #root .dashboard-profile-active .profile-v2-tabs button.is-active {
   color: #17171B !important;
@@ -952,20 +941,14 @@ html body #root .dashboard-routine-active .routine-reminder-note {
   border-color: rgba(23,23,27,.07) !important;
   box-shadow: none !important;
 }
-html body #root .dashboard-routine-active .routine-day-picker button,
-html body #root .dashboard-routine-active .routine-time input,
-html body #root .dashboard-routine-active .routine-lead-time input {
-  background: #FFFFFF !important;
-}
 
-/* Goals content clears the shared Profile-style fixed portal header. */
+/* Goals page layout. */
 html body #root .dashboard-goals-active .goals-page {
   box-sizing: border-box !important;
-  padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
-/* Shared content offset: align every refined page to the compact 90px header spacing. */
+/* Shared content offset: one source of truth for all four fixed-header pages. */
 html body #root .dashboard-profile-active .profile-v2,
 html body #root .dashboard-routine-active .daily-routine-page,
 html body #root .dashboard-notifications-active .notifications-page,
