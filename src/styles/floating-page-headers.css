@@ -333,9 +333,9 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
   height: 52px !important;
   margin: 18px 0 !important;
   padding: 4px !important;
-  border: 0 !important;
+  border: 1px solid rgba(23,23,27,.06) !important;
   border-radius: 999px !important;
-  background: transparent !important;
+  background: #FFFFFF !important;
   box-shadow: none !important;
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button {
