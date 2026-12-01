@@ -22,6 +22,7 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dash-main,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .panel-page,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .notifications-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goals-page {
   min-height: 100dvh !important;
@@ -218,10 +219,6 @@ html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .go
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header h2,
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .profile-v2-title {
     font-size: 22px !important;
-  }
-  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
-  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
-    padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
   }
 }
 
