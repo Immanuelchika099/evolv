@@ -964,3 +964,11 @@ html body #root .dashboard-goals-active .goals-page {
   padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
 }
+
+/* Shared content offset: align every refined page to the compact 90px header spacing. */
+html body #root .dashboard-profile-active .profile-v2,
+html body #root .dashboard-routine-active .daily-routine-page,
+html body #root .dashboard-notifications-active .notifications-page,
+html body #root .dashboard-goals-active .goals-page {
+  padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
+}
