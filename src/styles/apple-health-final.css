@@ -695,8 +695,11 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-hom
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home-avatar {
   margin-top: 5px !important;
 }
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.panel-page,.goals-page,.progress-page,.daily-routine-page,.profile-v2,.settings-page,.profile-page,.notifications-page,.area-page) {
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.panel-page,.goals-page,.progress-page,.profile-v2,.settings-page,.profile-page,.notifications-page,.area-page) {
   padding-top: calc(env(safe-area-inset-top, 0px) + 34px) !important;
+}
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .daily-routine-page {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 60px) !important;
 }
 @media (max-width: 700px) {
   html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home {
