@@ -1,8 +1,8 @@
 /* EVOLV — Apple Health-inspired Home finish.
    Home-only presentation layer. Data, routes, auth and dashboard behavior stay untouched. */
 .dashboard:not(.dashboard-ai-active) {
-  --hs-canvas: #f2f2f7;
-  --hs-surface: #fff;
+  --hs-canvas: var(--app-bg);
+  --hs-surface: var(--color-surface);
   --hs-ink: #17171b;
   --hs-muted: #85858d;
   --hs-divider: rgba(60,60,67,.12);
