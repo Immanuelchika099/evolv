@@ -1,13 +1,13 @@
 /* EVOLV — fixed iOS-style page headers for the light dashboard pages.
    Only Notifications, Profile, Routine and Goals use this treatment. AI is excluded. */
 
-/* These pages are true full-height white canvases, not cards inside a second surface. */
+/* External dashboard pages share the Home canvas; their cards provide the white surfaces. */
 html:has(body #root .dashboard .page-floating-header),
 html:has(body #root .dashboard .page-floating-header) body,
 html:has(body #root .dashboard .page-floating-header) body #root {
   min-height: 100%;
-  background: #fff !important;
-  background-color: #fff !important;
+  background: var(--evolv-page-canvas, var(--app-bg)) !important;
+  background-color: var(--evolv-page-canvas, var(--app-bg)) !important;
   color-scheme: light;
 }
 html:has(body #root .dashboard .page-floating-header) body::before,
@@ -23,11 +23,12 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dash-main,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .panel-page,
-html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goals-page {
   min-height: 100dvh !important;
   height: auto !important;
-  background: #fff !important;
-  background-color: #fff !important;
+  background: var(--evolv-page-canvas, var(--app-bg)) !important;
+  background-color: var(--evolv-page-canvas, var(--app-bg)) !important;
   background-image: none !important;
   color: #111114 !important;
   box-shadow: none !important;
@@ -125,9 +126,10 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
 
 /* Reserve the space below the fixed header so content starts cleanly underneath. */
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
-html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goals-page {
   box-sizing: border-box !important;
-  padding-top: calc(126px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
@@ -221,7 +223,7 @@ html:has(body #root .dashboard .goals-floating-header) body #root .dashboard .go
   }
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
-    padding-top: calc(120px + env(safe-area-inset-top, 0px)) !important;
+    padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
   }
 }
 
@@ -444,11 +446,11 @@ html body #root .dashboard .goals-floating-header::before {
   z-index: -1 !important;
   background: linear-gradient(
     180deg,
-    rgba(255,255,255,.92) 0%,
-    rgba(255,255,255,.88) 40%,
-    rgba(255,255,255,.72) 65%,
-    rgba(255,255,255,.46) 82%,
-    rgba(255,255,255,.18) 94%,
+    rgba(242,242,247,.96) 0%,
+    rgba(242,242,247,.92) 40%,
+    rgba(242,242,247,.76) 65%,
+    rgba(242,242,247,.48) 82%,
+    rgba(242,242,247,.18) 94%,
     rgba(255,255,255,0) 100%
   ) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
