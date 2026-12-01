@@ -174,13 +174,12 @@ export default function ProfileSettingsPage({pageProps}){
 
   if(loading&&!user)return <section className="panel-page dashboard-panel settings-page profile-v2 settings-loading" aria-busy="true"><header className="profile-v2-topbar page-floating-header profile-floating-header"><span className="profile-v2-title">Profile</span></header><div className="settings-loading-line"/><div className="settings-loading-line short"/></section>
 
-  return <div className="profile-page-root">
+  return <section className="panel-page dashboard-panel settings-page profile-v2">
     {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal">
       <button type="button" className="profile-v2-icon-button" onClick={()=>pageProps.goTo?.('overview')} aria-label="Back to home"><ChevronLeft size={21}/></button>
       <h1 className="profile-v2-title">Profile</h1>
       <button type="button" className="profile-v2-icon-button" onClick={()=>setProfileTab('preferences')} aria-label="Open profile preferences"><Settings size={19}/></button>
     </header>,document.body)}
-    <section className="panel-page dashboard-panel settings-page profile-v2">
       <div className="profile-v2-top-scrim status-scrim" aria-hidden="true"/>
     <div className="profile-v2-summary">
       <div className="profile-v2-summary-main">
@@ -285,4 +284,3 @@ export default function ProfileSettingsPage({pageProps}){
     {confirmAction&&createPortal(<div className="profile-modal-backdrop confirmation-backdrop" role="presentation" onMouseDown={e=>e.target===e.currentTarget&&setConfirmAction(null)}><section className="profile-modal confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="profile-confirm-title" aria-describedby="profile-confirm-copy"><div className={'confirmation-icon '+(confirmAction==='delete'?'is-destructive':'')}>{confirmAction==='delete'?<Trash2 size={19}/>:confirmAction==='logout'?<LogOut size={19}/>:<Check size={19}/>}</div><span className="section-label">ARE YOU SURE</span><h3 id="profile-confirm-title">{confirmAction==='reset'?'Reset habit data?':confirmAction==='logout'?'Log out of EVOLV?':'Delete your account?'}</h3><p id="profile-confirm-copy">{confirmAction==='reset'?'This permanently removes your logs, meals, goals, reflections and notification history. Your account stays intact.':confirmAction==='logout'?'Your data remains saved. You can sign back in whenever you are ready.':'This permanently removes your EVOLV account and saved information. This cannot be undone.'}</p><div className="profile-modal-actions"><button type="button" className="settings-cancel-button" onClick={()=>setConfirmAction(null)}>Cancel</button><button type="button" className="settings-danger-button" disabled={resetting||deleting} onClick={handleConfirmedAction}>{resetting||deleting?'Working…':confirmAction==='reset'?'Reset data':confirmAction==='logout'?'Log out':'Delete account'}</button></div></section></div>,document.body)}
     {toast&&<div className={'profile-toast '+(toastError?'error':'')} role="status" aria-live="polite">{toast}</div>}
   </section>
-  </div>
