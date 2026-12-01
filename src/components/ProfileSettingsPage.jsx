@@ -172,7 +172,7 @@ export default function ProfileSettingsPage({pageProps}){
   const focusLabel = profile?.focus || data?.focus || 'Choose your direction'
   const growthAreas = profile?.growth_areas || data?.areas || []
 
-  if(loading&&!user)return <section className="panel-page dashboard-panel settings-page profile-v2 settings-loading" aria-busy="true"><header className="profile-v2-topbar"><span className="profile-v2-title">Profile</span></header><div className="settings-loading-line"/><div className="settings-loading-line short"/></section>
+  if(loading&&!user)return <section className="panel-page dashboard-panel settings-page profile-v2 settings-loading" aria-busy="true"><header className="profile-v2-topbar page-floating-header profile-floating-header"><span className="profile-v2-title">Profile</span></header><div className="settings-loading-line"/><div className="settings-loading-line short"/></section>
 
   return <section className="panel-page dashboard-panel settings-page profile-v2">
     <div className="profile-v2-top-scrim status-scrim" aria-hidden="true"/>
