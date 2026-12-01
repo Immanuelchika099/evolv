@@ -126,9 +126,6 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-top-act
   box-sizing: content-box !important;
 }
 
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-heading {
-  padding-top: 8px !important;
-}
 
 /* Other authenticated pages clear the notch on their own first content row. */
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active)
@@ -154,24 +151,6 @@ body:has(#root .dashboard.dashboard-ai-active) .dashboard .ai-page {
 
 
 /* Final Home header + dock overrides (kept last to beat legacy theme rules). */
-html[data-theme="light"] body:has(#root .dashboard) #root .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-greeting {
-  display: block !important;
-  color: #777780 !important;
-  font-size: clamp(23px, 6.2vw, 27px) !important;
-  font-weight: 650 !important;
-  line-height: 1.08 !important;
-  letter-spacing: -.04em !important;
-  opacity: 1 !important;
-}
-html[data-theme="light"] body:has(#root .dashboard) #root .dashboard:not(.dashboard-ai-active) .hs-home-heading h1 .hs-home-first-name {
-  display: block !important;
-  color: #17171b !important;
-  font-size: clamp(56px, 14.5vw, 66px) !important;
-  font-weight: 850 !important;
-  line-height: .96 !important;
-  letter-spacing: -.065em !important;
-  opacity: 1 !important;
-}
 
 
 /* Dock position: lower it further while preserving the iPhone safe-area inset. */
