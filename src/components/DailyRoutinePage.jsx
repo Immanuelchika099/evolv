@@ -9,7 +9,7 @@ const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const defaults = [
   { id: 'wake', label: 'Wake up', time: '06:30', group: 'Morning', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'sunrise' },
   { id: 'water', label: 'Drink water', time: '07:00', group: 'Morning', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'water' },
-  { id: 'breakfast', label: 'Breakfast', time: '08:00', group: 'Afternoon', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
+  { id: 'breakfast', label: 'Breakfast', time: '08:00', group: 'Morning', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'lunch', label: 'Lunch', time: '13:00', group: 'Afternoon', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'dinner', label: 'Dinner', time: '19:00', group: 'Evening', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'winddown', label: 'Wind down', time: '21:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
@@ -139,7 +139,7 @@ export default function DailyRoutinePage({ pageProps }) {
   useEffect(() => {
     try {
       const stored = JSON.parse(localStorage.getItem(storageKey) || '{}')
-      const loadedItems = (Array.isArray(stored.items) ? stored.items : defaults).map(item => item.group === 'Meals' ? { ...item, group: item.id === 'dinner' ? 'Evening' : 'Afternoon' } : item)
+      const loadedItems = (Array.isArray(stored.items) ? stored.items : defaults).map(item => item.group === 'Meals' ? { ...item, group: item.id === 'breakfast' ? 'Morning' : item.id === 'dinner' ? 'Evening' : 'Afternoon' } : item)
       setItems(loadedItems)
       setCompleted(stored.completedDate === date ? (stored.completed || {}) : {})
       syncRoutineReminders(loadedItems, remindersEnabled)
