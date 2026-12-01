@@ -125,10 +125,14 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
 /* Reserve the space below the fixed header so content starts cleanly underneath. */
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .dashboard-pages > .panel-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .notifications-page,
-html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goals-page {
   box-sizing: border-box !important;
   padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+  box-sizing: border-box !important;
+  padding-top: calc(60px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
