@@ -1300,3 +1300,98 @@ html body #root .daily-routine-page .routine-progress-track span {
 html body #root .daily-routine-page .routine-heading h1 span {
   color: #fff !important;
 }
+
+
+/* Routine layout: the page sits directly on the dashboard canvas.
+   Only individual content surfaces are cards; schedule groups are not. */
+.dashboard .daily-routine-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 112px 18px calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+  color: #17171B !important;
+  background: transparent !important;
+}
+.dashboard-panel:has(.daily-routine-page),
+.panel-page:has(.daily-routine-page) {
+  min-height: 100dvh !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #F2F2F7 !important;
+  box-shadow: none !important;
+}
+.dashboard .daily-routine-page .routine-schedule-section,
+.dashboard .daily-routine-page .routine-coach-section {
+  padding: 0 !important;
+  margin: 0 0 26px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.dashboard .daily-routine-page .routine-group {
+  padding: 0 !important;
+  margin: 0 0 22px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.dashboard .daily-routine-page .routine-group > h3 {
+  margin: 0 0 8px !important;
+  padding: 0 2px 10px !important;
+  color: #777780 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.dashboard .daily-routine-page .routine-row {
+  padding: 12px 2px !important;
+  border-top: 1px solid rgba(23,23,27,.07) !important;
+  background: transparent !important;
+}
+.dashboard .daily-routine-page .routine-row-main,
+.dashboard .daily-routine-page .routine-days-disclosure,
+.dashboard .daily-routine-page .routine-day-picker {
+  background: transparent !important;
+}
+.dashboard .daily-routine-page .routine-row-copy,
+.dashboard .daily-routine-page .routine-name-button {
+  color: #17171B !important;
+}
+.dashboard .daily-routine-page .routine-row-copy small,
+.dashboard .daily-routine-page .routine-days-summary {
+  color: #777780 !important;
+}
+.dashboard .daily-routine-page .routine-progress-panel,
+.dashboard .daily-routine-page .routine-coach-card,
+.dashboard .daily-routine-page .routine-add-form,
+.dashboard .daily-routine-page .routine-reminder-control,
+.dashboard .daily-routine-page .routine-next-step,
+.dashboard .daily-routine-page .routine-reminder-note {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+.dashboard .daily-routine-page .routine-heading h1,
+.dashboard .daily-routine-page .routine-section-heading h2,
+.dashboard .daily-routine-page .routine-progress-top h2,
+.dashboard .daily-routine-page .routine-next-step h2 {
+  color: #17171B !important;
+}
+.dashboard .daily-routine-page .routine-label,
+.dashboard .daily-routine-page .routine-progress-bottom,
+.dashboard .daily-routine-page .routine-section-heading p,
+.dashboard .daily-routine-page .routine-next-step p {
+  color: #777780 !important;
+}
+@media(max-width:700px) {
+  .dashboard .daily-routine-page {
+    padding: 108px 16px calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
