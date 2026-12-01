@@ -42,7 +42,7 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard.page
   perspective: none !important;
 }
 
-/* Fixed to the viewport — not sticky inside the scrolling page. */
+/* Fixed floating header — same soft glass treatment as Profile. */
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header {
   position: fixed !important;
   inset: 0 0 auto 0 !important;
@@ -51,25 +51,58 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
   align-items: flex-end !important;
   justify-content: center !important;
   width: 100% !important;
-  min-height: calc(112px + env(safe-area-inset-top, 0px)) !important;
+  height: calc(90px + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(90px + env(safe-area-inset-top, 0px)) !important;
   margin: 0 !important;
-  padding: calc(env(safe-area-inset-top, 0px) + 12px) 18px 17px !important;
+  padding: 0 18px 10px !important;
   box-sizing: border-box !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,.91) 0%,
-    rgba(255,255,255,.84) 38%,
-    rgba(255,255,255,.65) 63%,
-    rgba(255,255,255,.34) 82%,
-    rgba(255,255,255,0) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.25) !important;
-  backdrop-filter: blur(24px) saturate(1.25) !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   box-shadow: none !important;
-  isolation: isolate;
-  pointer-events: none;
+  isolation: isolate !important;
+  pointer-events: none !important;
+}
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.80) 46%,rgba(255,255,255,.68) 70%,rgba(255,255,255,.48) 88%,rgba(255,255,255,.20) 98%,transparent 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.18) !important;
+  backdrop-filter: blur(24px) saturate(1.18) !important;
+  -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.78) 82%,rgba(0,0,0,.3) 92%,transparent 100%) !important;
+  mask-image: linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.78) 82%,rgba(0,0,0,.3) 92%,transparent 100%) !important;
+  pointer-events: none !important;
+}
+
+/* Every page-level back control is the same white circular Home button. */
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .area-back,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .page-home-back {
+  position: absolute !important;
+  left: 16px !important;
+  bottom: 9px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  color: #17171B !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+}
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .area-back svg,
+html:has(body #root .dashboard .page-floating-header) body #root .dashboard .page-floating-header .page-home-back svg {
+  color: #17171B !important;
+  stroke: currentColor !important;
 }
 
 /* Keep the text and any actual controls interactive above the translucent layer. */
@@ -203,10 +236,10 @@ body > .profile-floating-header-portal {
   grid-template-columns: 44px minmax(0,1fr) 44px !important;
   align-items: end !important;
   width: 100% !important;
-  height: calc(90px + env(safe-area-inset-top, 0px)) !important;
-  min-height: calc(90px + env(safe-area-inset-top, 0px)) !important;
+  height: calc(78px + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(78px + env(safe-area-inset-top, 0px)) !important;
   margin: 0 !important;
-  padding: 0 18px 10px !important;
+  padding: 0 18px 8px !important;
   box-sizing: border-box !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -341,9 +374,9 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
 }
 @media (max-width: 700px) {
   body > .profile-floating-header-portal {
-    height: calc(90px + env(safe-area-inset-top, 0px)) !important;
-    min-height: calc(90px + env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: 10px !important;
+    height: calc(78px + env(safe-area-inset-top, 0px)) !important;
+    min-height: calc(78px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 8px !important;
   }
 }
 
