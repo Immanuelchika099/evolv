@@ -530,3 +530,15 @@ html[data-theme="light"] body #root .dashboard .notifications-page .area-back sv
   .dashboard .notifications-bulk-actions { padding:1rem; }
   .dashboard .notification-page-row { grid-template-columns:1.8rem 3.6rem minmax(0,1fr) auto !important; gap:.8rem !important; }
 }
+
+/* Keyboard focus remains neutral in the notifications inbox. */
+.dashboard .notification-page-select input:focus-visible + span,
+.dashboard .notifications-select-all input:focus-visible + span {
+  outline:2px solid #777780 !important;
+  outline-offset:3px !important;
+}
+.dashboard .notifications-delete-selected:focus-visible,
+.dashboard .notifications-filter-label select:focus-visible {
+  outline:2px solid #777780 !important;
+  outline-offset:2px !important;
+}
