@@ -326,3 +326,42 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
     height: calc(108px + env(safe-area-inset-top, 0px)) !important;
   }
 }
+
+/* Profile tabs: keep only the moving full-pill indicator; no second content pill. */
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs {
+  min-height: 52px !important;
+  height: 52px !important;
+  margin: 18px 0 !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tabs button {
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tab-indicator {
+  top: 4px !important;
+  left: 4px !important;
+  width: calc(50% - 4px) !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tab-indicator.is-preferences {
+  transform: translateX(100%) !important;
+}
+html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-tab-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
