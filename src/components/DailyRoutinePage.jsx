@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Activity, AlarmClock, Apple, Bell, BookOpen, Brain, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Droplets, Dumbbell, Flower2, HeartPulse, Moon, RotateCcw, Sunrise, Target, Trash2, Utensils, WalletCards, Waves } from 'lucide-react'
+import { Activity, Apple, BookOpen, Brain, Check, ChevronDown, ChevronLeft, ChevronRight, Dumbbell, Flower2, HeartPulse, Moon, RotateCcw, Target, Trash2, WalletCards } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import './DailyRoutinePage.css'
 
@@ -16,7 +16,6 @@ const defaults = [
   { id: 'bedtime', label: 'Bedtime', time: '22:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
 ]
 
-const iconMap = { sunrise: Sunrise, water: Droplets, meal: Utensils, moon: Moon }
 const routineVisuals = {
   sunrise: { emoji: '🌞', tint: '#FFF0D8' },
   water: { emoji: '💧', tint: '#E5F4FF' },
