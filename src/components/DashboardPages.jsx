@@ -556,7 +556,7 @@ function ProfilePage({ pageProps }) {
 }
 
 function NotificationsPage({ pageProps }) {
-  const { notifications = [], goTo, deleteNotification = async () => {} } = pageProps
+  const { notifications = [], goTo, deleteNotification = async () => {}, deleteAllNotifications = async () => false } = pageProps
   const [filter, setFilter] = useState('all')
   const [selectedIds, setSelectedIds] = useState([])
   const today = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
@@ -593,6 +593,12 @@ function NotificationsPage({ pageProps }) {
     setSelectedIds(current => current.filter(id => !targets.some(item => item.id === id)))
     await Promise.all(targets.map(item => deleteNotification(item)))
   }
+  const removeAll = async () => {
+    if (!notifications.length) return
+    if (!window.confirm('Delete your entire notification history? This cannot be undone.')) return
+    const deleted = await deleteAllNotifications()
+    if (deleted) setSelectedIds([])
+  }
   const renderRows = items => items.map(item => {
     const copy = notificationCopy(item)
     return <div className="notification-page-row" key={item.id}>
@@ -621,6 +627,7 @@ function NotificationsPage({ pageProps }) {
         {filteredItems.length > 0 && <div className="notifications-bulk-actions">
           <label className="notifications-select-all"><input type="checkbox" checked={allVisibleSelected} onChange={toggleAll} /><span /><span>Select all</span></label>
           <button type="button" className="notifications-delete-selected" disabled={!selectedVisible.length} onClick={removeSelected}><Trash2 size={15} /> Delete{selectedVisible.length ? ' (' + selectedVisible.length + ')' : ''}</button>
+          <button type="button" className="notifications-delete-selected" onClick={removeAll}><Trash2 size={15} /> Delete all</button>
         </div>}
       </div>
       {filteredItems.length ? <>
