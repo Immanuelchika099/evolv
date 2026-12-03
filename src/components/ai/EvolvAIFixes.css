@@ -3582,3 +3582,110 @@ html body #root .dashboard.dashboard-ai-active .ai-cursor {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* AI PAGE SURFACE RESET — one continuous canvas, no nested card treatment. */
+html body #root .dashboard.dashboard-ai-active .dash-main .panel-page.ai-page {
+  width:100% !important; max-width:none !important; min-width:0 !important;
+  height:100% !important; min-height:0 !important; max-height:none !important;
+  margin:0 !important; padding:calc(env(safe-area-inset-top,0px) + 7.2rem) 0 0 !important;
+  border:0 !important; border-radius:0 !important; outline:0 !important;
+  box-shadow:none !important; background:#F2F2F7 !important;
+  background-image:none !important; overflow:hidden !important; isolation:auto !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-chat,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages {
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:transparent !important; background-image:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar {
+  background:#F2F2F7 !important; background-image:none !important;
+  border:0 !important; box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+
+/* Clean top controls: no grey tiles behind the icons. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button {
+  min-width:4rem !important; min-height:4rem !important;
+  border:0 !important; border-radius:1.2rem !important;
+  background:transparent !important; box-shadow:none !important; color:#34343B !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button:hover,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button:active {
+  background:rgba(35,35,45,.055) !important; box-shadow:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button svg {
+  color:currentColor !important; stroke-width:1.9 !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar-actions {
+  background:transparent !important; box-shadow:none !important;
+}
+
+/* Assistant response text sits directly on the page canvas. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content > p,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content > h2,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content > h3 {
+  padding:0 !important; margin-top:0 !important;
+  background:transparent !important; background-image:none !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content {
+  color:#25252C !important;
+}
+
+/* Refined user chat bubble: soft ash, content-sized, no shadow. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.user > p {
+  padding:1.15rem 1.55rem !important;
+  border:1px solid #E1E1E8 !important;
+  border-radius:2rem 2rem .65rem 2rem !important;
+  background:#E8E8EE !important; color:#282830 !important;
+  box-shadow:none !important; line-height:1.55 !important;
+}
+
+/* Remove the black gradient beneath the composer and the separate input tile. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell::before {
+  background:transparent !important; background-image:none !important;
+  border:0 !important; box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field:focus-within {
+  background:transparent !important; background-image:none !important;
+  border:0 !important; border-radius:0 !important; outline:0 !important;
+  box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field {
+  padding:1rem .25rem !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field::before,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__sparks {
+  display:none !important; content:none !important; background:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input:focus,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input:focus-visible {
+  background:transparent !important; border:0 !important; outline:0 !important;
+  box-shadow:none !important; color:#25252C !important; -webkit-text-fill-color:#25252C !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input::placeholder {
+  color:#92929B !important; -webkit-text-fill-color:#92929B !important; opacity:1 !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__tool,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__pick {
+  border:0 !important; border-radius:1rem !important;
+  background:transparent !important; box-shadow:none !important; color:#65656F !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__tool:hover,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__pick:hover {
+  background:rgba(35,35,45,.055) !important;
+}
+@media(max-width:800px) {
+  html body #root .dashboard.dashboard-ai-active .dash-main .panel-page.ai-page {
+    padding-top:calc(env(safe-area-inset-top,0px) + 7.2rem) !important;
+  }
+}
