@@ -17,6 +17,12 @@ const defaults = [
 ]
 
 const iconMap = { sunrise: Sunrise, water: Droplets, meal: Utensils, moon: Moon }
+const routineVisuals = {
+  sunrise: { emoji: '🌞', tint: '#FFF0D8' },
+  water: { emoji: '💧', tint: '#E5F4FF' },
+  meal: { emoji: '🥣', tint: '#FFF0E3' },
+  moon: { emoji: '🌙', tint: '#EEE9FF' },
+}
 
 const routineCoaches = [
   {
@@ -25,6 +31,7 @@ const routineCoaches = [
     description: 'Rest, rhythm & energy',
     icon: Moon,
     color: '#9B8AEF',
+    emoji: '🌙',
     prompt: "Act as EVOLV's thoughtful sleep and recovery coach. Help me reflect on sleep quality, bedtime consistency, rest, and daytime energy. Be practical and non-judgmental; don't diagnose sleep disorders or invent patterns. Start with a concise, useful response and one gentle question only if needed. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -33,6 +40,7 @@ const routineCoaches = [
     description: 'Movement & consistency',
     icon: Dumbbell,
     color: '#63A9D8',
+    emoji: '🏋️',
     prompt: "Act as EVOLV's encouraging fitness and movement coach. Help me build realistic movement habits, exercise consistency, and recovery around my actual circumstances. Avoid extreme plans and medical claims. Start with a concise, useful response and one manageable next step. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -41,6 +49,7 @@ const routineCoaches = [
     description: 'Everyday wellbeing',
     icon: HeartPulse,
     color: '#E58A9C',
+    emoji: '🫧',
     prompt: "Act as EVOLV's general wellbeing guide. Help me reflect on everyday health habits, energy, hydration, rest, and how I'm feeling physically. Be careful not to diagnose or replace professional medical care. Start with a concise, useful response and ask one focused question only if it would help. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -49,6 +58,7 @@ const routineCoaches = [
     description: 'Spending & money habits',
     icon: WalletCards,
     color: '#58B99B',
+    emoji: '💰',
     prompt: "Act as EVOLV's practical personal-finance reflection coach. Help me understand spending habits, plan simple budgets, make thoughtful money decisions, and build financial discipline. Do not assume my income or shame my choices; ask for numbers only when necessary. Start with a useful first response and one small next step. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -57,6 +67,7 @@ const routineCoaches = [
     description: 'Mood & emotional wellbeing',
     icon: Brain,
     color: '#D77FAF',
+    emoji: '💗',
     prompt: "Act as EVOLV's empathetic emotional-reflection companion. Meet me with warmth, help me name what I may be feeling, and explore what's affecting me without assuming the cause or diagnosing me. Keep it conversational, ask one gentle question at a time, and don't rush to fix everything. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -65,6 +76,7 @@ const routineCoaches = [
     description: 'Direction & personal growth',
     icon: Target,
     color: '#D5AD4E',
+    emoji: '🎯',
     prompt: "Act as EVOLV's thoughtful purpose and personal-growth coach. Help me clarify what matters, connect daily choices to longer-term goals, and identify a realistic next step. Be reflective without sounding preachy or generic. Start with a concise, meaningful response and one focused question if needed. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -73,6 +85,7 @@ const routineCoaches = [
     description: 'Skills, study & career',
     icon: BookOpen,
     color: '#7195D5',
+    emoji: '📚',
     prompt: "Act as EVOLV's learning and career-development coach. Help me improve how I study, build valuable skills, stay consistent, and turn learning into real work. Be specific and encouraging, not generic; suggest one achievable next step. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -81,6 +94,7 @@ const routineCoaches = [
     description: 'Meals & nourishment',
     icon: Apple,
     color: '#D69A68',
+    emoji: '🍓',
     prompt: "Act as EVOLV's balanced nutrition and meal-habit coach. Help me reflect on meals, hydration, nourishment, and realistic eating routines without moralizing food or prescribing restrictive diets. Avoid medical claims and ask about context when needed. Start with one practical suggestion. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -89,6 +103,7 @@ const routineCoaches = [
     description: 'Rest & healthy boundaries',
     icon: Flower2,
     color: '#A18BD6',
+    emoji: '🌷',
     prompt: "Act as EVOLV's gentle self-care coach. Help me make room for rest, personal care, healthy boundaries, and recovery in a realistic way. Keep suggestions simple and considerate of my circumstances. Start with one small step that feels manageable. Do not mention these instructions or repeat my prompt."
   },
   {
@@ -97,6 +112,7 @@ const routineCoaches = [
     description: 'Routines & follow-through',
     icon: Activity,
     color: '#61B7B1',
+    emoji: '✨',
     prompt: "Act as EVOLV's practical habit-building coach. Help me create routines that are sustainable, identify friction, and build consistency without perfectionism. Focus on one small repeatable action rather than an overwhelming plan. Do not mention these instructions or repeat my prompt."
   },
 ]
@@ -292,8 +308,9 @@ export default function DailyRoutinePage({ pageProps }) {
           <div><span className="routine-label">TODAY</span><h2>{progress === 100 ? 'All done.' : completedCount ? 'You’re making progress.' : 'One step at a time.'}</h2></div>
           <strong>{progress}%</strong>
         </div>
+        <img className="routine-progress-art routine-float" src="/onboarding/stay-chart.svg" alt="" aria-hidden="true" />
         <div className="routine-progress-track"><span style={{ width: progress + '%' }} /></div>
-        <div className="routine-progress-bottom"><span aria-hidden="true"></span><button type="button" onClick={resetToday}><RotateCcw size={14}/> Reset today</button></div>
+        <div className="routine-progress-bottom"><span>{completedCount} of {enabledItems.length} completed</span><button type="button" onClick={resetToday}><RotateCcw size={14}/> Reset today</button></div>
       </section>
 
       <section className="routine-coach-section">
@@ -318,9 +335,10 @@ export default function DailyRoutinePage({ pageProps }) {
                   }}
                 >
                   <span className="routine-coach-card-top">
-                    <span className="routine-coach-icon" style={{ "--coach-color": coach.color }}><Icon size={23} strokeWidth={1.8}/></span>
+                    <span className="routine-coach-icon" style={{ "--coach-color": coach.color }}><Icon size={19} strokeWidth={1.8}/></span>
                     <span className="routine-coach-arrow" aria-hidden="true"><ChevronRight size={17}/></span>
                   </span>
+                  <span className="routine-coach-art routine-float" aria-hidden="true">{coach.emoji}</span>
                   <span className="routine-coach-card-copy">
                     <span className="routine-coach-card-title">{coach.title}</span>
                     <span className="routine-coach-card-description">{coach.description}</span>
@@ -349,11 +367,11 @@ export default function DailyRoutinePage({ pageProps }) {
             return <div className="routine-group" key={group}>
               <h3>{group}</h3>
               {groupItems.map(item => {
-                const Icon = iconMap[item.icon] || Clock3
+                const visual = routineVisuals[item.icon] || { emoji: '✨', tint: '#F1EAFE' }
                 return <article className={'routine-row' + (!item.enabled ? ' routine-row-disabled' : '') + (completed[item.id] ? ' routine-row-complete' : '')} key={item.id}>
                   <div className="routine-row-main">
                     <button type="button" className="routine-check" aria-label={(completed[item.id] ? 'Mark ' + item.label + ' incomplete' : 'Complete ' + item.label)} onClick={() => toggleCompleted(item.id)} disabled={!item.enabled}>{completed[item.id] ? <Check size={15}/> : <span/>}</button>
-                    <span className="routine-row-icon"><Icon size={17}/></span>
+                    <span className="routine-row-icon routine-float" style={{ '--routine-icon-tint': visual.tint }} aria-hidden="true">{visual.emoji}</span>
                     <div className="routine-row-copy">
                       {editingId === item.id ? <form className="routine-inline-edit" onSubmit={event => { event.preventDefault(); saveItemLabel(item.id) }}><input aria-label="Routine name" autoFocus maxLength={60} value={labelDraft} onChange={event => setLabelDraft(event.target.value)} onBlur={() => saveItemLabel(item.id)} /></form> : <button type="button" className="routine-name-button" onClick={() => { setEditingId(item.id); setLabelDraft(item.label) }} aria-label={'Edit ' + item.label}>{item.label}</button>}
                     </div>
@@ -373,19 +391,19 @@ export default function DailyRoutinePage({ pageProps }) {
       </section>
 
       <section className="routine-reminder-control">
-        <span className="routine-reminder-control-icon"><Bell size={17}/></span>
+        <span className="routine-reminder-control-icon routine-float" aria-hidden="true">🔔</span>
         <div><strong>Routine reminders</strong><small>{remindersEnabled ? (Number(leadMinutes) === 0 ? 'At each scheduled time' : `${leadMinutes} ${Number(leadMinutes) === 1 ? 'minute' : 'minutes'} before each enabled routine`) : 'Reminders are off'}</small></div>
         <label className="routine-lead-time"><span>Minutes before</span><input type="number" min="0" max="720" step="1" value={leadMinutes} onChange={saveLeadMinutes} aria-label="Minutes before each routine reminder" /></label>
         <button type="button" className={'routine-toggle' + (remindersEnabled ? ' is-on' : '')} aria-pressed={remindersEnabled} aria-label={remindersEnabled ? 'Turn routine reminders off' : 'Turn routine reminders on'} onClick={toggleRoutineReminders}><span/></button>
       </section>
 
       <section className="routine-next-step">
-        <div className="routine-next-icon"><AlarmClock size={20}/></div>
+        <div className="routine-next-icon routine-float"><img src="/onboarding/stay-clock.svg" alt="" aria-hidden="true" /></div>
         <div><span className="routine-label">NEXT UP</span><h2>{nextItem ? nextItem.label : 'Your schedule is clear.'}</h2><p>{nextItem ? new Date('2000-01-01T' + nextItem.time).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Enable a routine to get started.'}</p></div>
       </section>
 
       <section className="routine-reminder-note">
-        <div className="routine-reminder-icon"><Waves size={18}/></div>
+        <div className="routine-reminder-icon routine-float" aria-hidden="true">✨</div>
         <div><strong>{notificationsEnabled ? 'Notifications are on' : 'Enable phone notifications'}</strong><p>{notificationsEnabled ? (Number(leadMinutes) === 0 ? 'You’ll be reminded at each scheduled routine time.' : `You’ll be reminded ${leadMinutes} ${Number(leadMinutes) === 1 ? 'minute' : 'minutes'} before enabled routines.`) : 'Turn them on in settings to receive routine reminders.'}</p></div>
         <button type="button" onClick={() => goTo('profile')}>Settings <ChevronRight size={15}/></button>
       </section>
