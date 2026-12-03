@@ -738,3 +738,25 @@ html[data-theme="light"] body #root .dashboard .notifications-page .area-back sv
   .dashboard .notifications-page .notifications-reference-copy > span { font-size: 1.12rem; }
   .dashboard .notifications-page .notifications-reference-actions { justify-content: space-between; flex-wrap: wrap; }
 }
+
+
+/* Inbox type scale and centered empty state. */
+.dashboard .notifications-page .notifications-reference-copy strong {
+  font-size: 1.65rem !important;
+  font-weight: 750 !important;
+}
+.dashboard .notifications-page .notifications-reference-copy > span {
+  font-size: 1.4rem !important;
+  font-weight: 500 !important;
+}
+.dashboard .notifications-page .notifications-reference-empty strong {
+  font-size: 1.8rem !important;
+  font-weight: 800 !important;
+}
+.dashboard .notifications-page .notifications-reference-empty p {
+  font-size: 1.35rem !important;
+}
+@media (max-width: 700px) {
+  .dashboard .notifications-page .notifications-reference-copy strong { font-size: 1.55rem !important; }
+  .dashboard .notifications-page .notifications-reference-copy > span { font-size: 1.3rem !important; }
+}
