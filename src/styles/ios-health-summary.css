@@ -153,7 +153,7 @@ html, body, #root, body #root, .dashboard, .dashboard .dash-main {
   color:#17171B !important; background:transparent !important;
 }
 .panel-page,.dashboard-panel,.progress-section-card,.progress-heatmap-card,.home-heatmap-card,
-.goal-item,.goal-create-form,.routine-progress-panel,.routine-insight-card,.routine-coach-card,
+.goal-item,.goal-create-form,.routine-progress-panel,.routine-insight-card,
 .routine-schedule-section,.routine-group,.profile-v2-group,.profile-settings-section,
 .profile-summary-card,.profile-v2-summary,.profile-modal,.profile-photo-menu,.ai-history-sheet,
 .ai-uploaded-files-sheet,.ai-prompt-menu,.ai-calendar-confirm,.ai-workout-logged-card {
