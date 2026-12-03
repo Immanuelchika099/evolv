@@ -21,6 +21,41 @@ const routineVisuals = {
   water: { emoji: '💧', tint: '#E5F4FF' },
   meal: { emoji: '🥣', tint: '#FFF0E3' },
   moon: { emoji: '🌙', tint: '#EEE9FF' },
+  prayer: { emoji: '🙏', tint: '#F7E9FF' },
+  reading: { emoji: '📖', tint: '#E8EEFF' },
+  work: { emoji: '💻', tint: '#E4F3F1' },
+  exercise: { emoji: '🏃', tint: '#FFE8E7' },
+  cleaning: { emoji: '🧹', tint: '#FFF0D9' },
+  journaling: { emoji: '✍️', tint: '#FCE9F1' },
+  meditation: { emoji: '🧘', tint: '#E9E8FF' },
+  music: { emoji: '🎧', tint: '#E7F2FF' },
+  planning: { emoji: '🗓️', tint: '#E6F4EA' },
+  walk: { emoji: '🚶', tint: '#E6F4EA' },
+  default: { emoji: '✨', tint: '#F1EAFE' },
+}
+
+function getRoutineVisual(label, fallbackIcon, group) {
+  const value = String(label || '').toLowerCase()
+  const matches = [
+    [/pray|prayer|devotion|worship|bible|scripture|church/, 'prayer'],
+    [/read|reading|book|study|learn|course/, 'reading'],
+    [/work|code|coding|job|project|business/, 'work'],
+    [/gym|workout|exercise|fitness|train|run|running/, 'exercise'],
+    [/clean|tidy|laundry|organis/, 'cleaning'],
+    [/journal|write|writing|diary|reflect/, 'journaling'],
+    [/meditat|breath|mindful|quiet time/, 'meditation'],
+    [/music|podcast|listen/, 'music'],
+    [/plan|review|schedule|organize/, 'planning'],
+    [/walk|stretch/, 'walk'],
+    [/water|hydrate|drink/, 'water'],
+    [/breakfast|lunch|dinner|meal|eat/, 'meal'],
+    [/sleep|bed|wind.?down|rest|nap/, 'moon'],
+    [/wake|morning/, 'sunrise'],
+  ]
+  const match = matches.find(([pattern]) => pattern.test(value))
+  if (match) return { ...routineVisuals[match[1]], key: match[1] }
+  const fallback = routineVisuals[fallbackIcon] || routineVisuals.default
+  return { ...fallback, key: fallbackIcon || 'default' }
 }
 
 const routineCoaches = [
@@ -246,8 +281,8 @@ export default function DailyRoutinePage({ pageProps }) {
     const label = newLabel.trim()
     if (!label) return
     const group = newGroup
-    const icon = group === 'Morning' ? 'sunrise' : group === 'Afternoon' ? 'meal' : 'moon'
-    const item = { id: 'custom-' + Date.now(), label, time: newTime || '09:00', group, enabled: true, days: [...WEEKDAYS], icon }
+    const visual = getRoutineVisual(label, null, group)
+    const item = { id: 'custom-' + Date.now(), label, time: newTime || '09:00', group, enabled: true, days: [...WEEKDAYS], icon: visual.key }
     const nextItems = [...items, item]
     persist(nextItems)
     syncRoutineReminders(nextItems)
@@ -334,6 +369,7 @@ export default function DailyRoutinePage({ pageProps }) {
                 <button
                   type="button"
                   className="routine-coach-card"
+                  style={{ "--coach-tint": coach.tint, "--coach-color": coach.color }}
                   key={coach.id}
                   onClick={() => {
                     try {
@@ -344,7 +380,6 @@ export default function DailyRoutinePage({ pageProps }) {
                   }}
                 >
                   <span className="routine-coach-card-top">
-                    <span className="routine-coach-icon" style={{ "--coach-color": coach.color, "--coach-tint": coach.tint }}><Icon size={19} strokeWidth={1.8}/></span>
                     <span className="routine-coach-arrow" aria-hidden="true"><ChevronRight size={17}/></span>
                   </span>
                   <span className="routine-coach-art routine-float" aria-hidden="true">{coach.emoji}</span>
@@ -352,7 +387,6 @@ export default function DailyRoutinePage({ pageProps }) {
                     <span className="routine-coach-card-title">{coach.title}</span>
                     <span className="routine-coach-card-description">{coach.description}</span>
                   </span>
-                  <span className="routine-coach-card-hint">Explore with AI <ChevronRight size={13}/></span>
                 </button>
               )
             })}
@@ -376,7 +410,7 @@ export default function DailyRoutinePage({ pageProps }) {
             return <div className="routine-group" key={group}>
               <h3>{group}</h3>
               {groupItems.map(item => {
-                const visual = routineVisuals[item.icon] || { emoji: '✨', tint: '#F1EAFE' }
+                const visual = getRoutineVisual(item.label, item.icon, item.group)
                 return <article className={'routine-row' + (!item.enabled ? ' routine-row-disabled' : '') + (completed[item.id] ? ' routine-row-complete' : '')} key={item.id}>
                   <div className="routine-row-main">
                     <button type="button" className="routine-check" aria-label={(completed[item.id] ? 'Mark ' + item.label + ' incomplete' : 'Complete ' + item.label)} onClick={() => toggleCompleted(item.id)} disabled={!item.enabled}>{completed[item.id] ? <Check size={15}/> : <span/>}</button>
