@@ -1283,3 +1283,17 @@ html:before {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* On phones, keep the compact [evolv] wordmark loader and suppress any large logo artwork. */
+@media (max-width: 700px) {
+  html body #root .evolv-loader .evolv-loader-logo,
+  html body #root .evolv-loader img {
+    display: none !important;
+  }
+  html body #root .evolv-loader .evolv-loader-wordmark {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
