@@ -172,8 +172,8 @@ html body #root .dashboard-profile-active .status-scrim {
 html body #root .dashboard-notifications-active .notifications-page {
   width: 100% !important;
   max-width: 760px !important;
-  margin: 124px auto 0 !important;
-  padding: 68px 30px 30px !important;
+  margin: 0 auto !important;
+  padding: 30px !important;
   border-radius: 28px !important;
   background: #fff !important;
   box-shadow: none !important;
@@ -841,10 +841,6 @@ html body #root .dashboard-ai-active .ai-send {
 }
 
 @media (max-width: 700px) {
-  html body #root .dashboard-notifications-active .notifications-page {
-    margin-top: 112px !important;
-    padding: 60px 18px 24px !important;
-  }
   html body #root .dashboard-routine-active .routine-progress-panel {
     padding: 38px 18px 20px !important;
   }
@@ -1048,3 +1044,18 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard-notificat
   }
 }
 
+
+
+/* FINAL PAGE OFFSET — match the clear first-card separation used on Profile.
+   Apply the gap to the notifications panel itself, not its inner content padding.
+   Direct active-page selector avoids the fragile :has()/portal condition. */
+html body #root .dashboard.dashboard-notifications-active > .dash-main > .notifications-page {
+  margin-top: calc(122px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: 30px !important;
+}
+@media (max-width: 700px) {
+  html body #root .dashboard.dashboard-notifications-active > .dash-main > .notifications-page {
+    margin-top: calc(122px + env(safe-area-inset-top, 0px)) !important;
+    padding: 24px 18px !important;
+  }
+}
