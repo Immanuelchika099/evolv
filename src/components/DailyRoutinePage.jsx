@@ -61,6 +61,7 @@ function getRoutineVisual(label, fallbackIcon, group) {
 const routineCoaches = [
   {
     id: 'sleep',
+    art: '/routine-toys/sleep.svg',
     title: 'Sleep',
     description: 'Rest, rhythm & energy',
     icon: Moon,
@@ -71,6 +72,7 @@ const routineCoaches = [
   },
   {
     id: 'fitness',
+    art: '/routine-toys/fitness.svg',
     title: 'Fitness',
     description: 'Movement & consistency',
     icon: Dumbbell,
@@ -81,6 +83,7 @@ const routineCoaches = [
   },
   {
     id: 'health',
+    art: '/routine-toys/health.svg',
     title: 'Health',
     description: 'Everyday wellbeing',
     icon: HeartPulse,
@@ -91,6 +94,7 @@ const routineCoaches = [
   },
   {
     id: 'finances',
+    art: '/routine-toys/finances.svg',
     title: 'Finances',
     description: 'Spending & money habits',
     icon: WalletCards,
@@ -101,6 +105,7 @@ const routineCoaches = [
   },
   {
     id: 'feelings',
+    art: '/routine-toys/feelings.svg',
     title: 'Feelings',
     description: 'Mood & emotional wellbeing',
     icon: Brain,
@@ -111,6 +116,7 @@ const routineCoaches = [
   },
   {
     id: 'purpose',
+    art: '/routine-toys/purpose.svg',
     title: 'Purpose',
     description: 'Direction & personal growth',
     icon: Target,
@@ -121,6 +127,7 @@ const routineCoaches = [
   },
   {
     id: 'learning',
+    art: '/routine-toys/learning.svg',
     title: 'Learning',
     description: 'Skills, study & career',
     icon: BookOpen,
@@ -131,6 +138,7 @@ const routineCoaches = [
   },
   {
     id: 'nutrition',
+    art: '/routine-toys/nutrition.svg',
     title: 'Nutrition',
     description: 'Meals & nourishment',
     icon: Apple,
@@ -141,6 +149,7 @@ const routineCoaches = [
   },
   {
     id: 'self-care',
+    art: '/routine-toys/selfcare.svg',
     title: 'Self-care',
     description: 'Rest & healthy boundaries',
     icon: Flower2,
@@ -151,6 +160,7 @@ const routineCoaches = [
   },
   {
     id: 'habits',
+    art: '/routine-toys/habits.svg',
     title: 'Daily habits',
     description: 'Routines & follow-through',
     icon: Activity,
@@ -381,7 +391,7 @@ export default function DailyRoutinePage({ pageProps }) {
                   <span className="routine-coach-card-top">
                     <span className="routine-coach-arrow" aria-hidden="true"><ChevronRight size={17}/></span>
                   </span>
-                  <span className="routine-coach-art routine-float" aria-hidden="true">{coach.emoji}</span>
+                  <span className="routine-coach-art routine-float" aria-hidden="true"><img src={coach.art} alt="" /></span>
                   <span className="routine-coach-card-copy">
                     <span className="routine-coach-card-title">{coach.title}</span>
                     </span>
