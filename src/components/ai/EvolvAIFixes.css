@@ -3686,7 +3686,7 @@ html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell {
   padding: 0 1.1rem max(10px, env(safe-area-inset-bottom, 0px)) !important;
   box-sizing: border-box !important;
   transform: translateY(-100%) !important;
-  background: transparent !important;
+  background: none !important;
   background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
