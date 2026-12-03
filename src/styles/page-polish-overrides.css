@@ -1539,3 +1539,22 @@ html body #root .dashboard-routine-active .daily-routine-page {
     font-size: 20px !important;
   }
 }
+
+/* Infinite reflection-topic rail: keep the swipe seamless at either end. */
+html body #root .dashboard-routine-active .daily-routine-page .routine-coach-track {
+  scroll-behavior: auto !important;
+  scroll-snap-type: x mandatory !important;
+  overscroll-behavior-x: contain !important;
+  touch-action: pan-x pan-y !important;
+}
+html body #root .dashboard-routine-active .daily-routine-page .routine-coach-card-title {
+  font-size: 25px !important;
+  line-height: 1.06 !important;
+  font-weight: 850 !important;
+  letter-spacing: -.055em !important;
+}
+@media (max-width: 700px) {
+  html body #root .dashboard-routine-active .daily-routine-page .routine-coach-card-title {
+    font-size: 23px !important;
+  }
+}
