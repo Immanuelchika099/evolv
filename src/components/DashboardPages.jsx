@@ -619,7 +619,7 @@ function NotificationsPage({ pageProps }) {
     const deleted = await deleteAllNotifications()
     if (deleted) setSelectedIds([])
   }
-  return <section className="panel-page dashboard-panel notifications-page">
+  return <section className={"panel-page dashboard-panel notifications-page" + (!filteredItems.length ? " is-empty" : "")}>
     {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal">
       <button type="button" className="profile-v2-icon-button" onClick={() => goTo('overview')} aria-label="Back to home"><ChevronLeft size={21} /></button>
       <h1 className="profile-v2-title">Notifications</h1><span aria-hidden="true" />
