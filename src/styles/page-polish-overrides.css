@@ -1293,3 +1293,129 @@ html body #root .dashboard.dashboard-notifications-active > .dash-main > .notifi
     padding: 24px 18px !important;
   }
 }
+
+
+/* Routine polish pass — stronger colour, fewer labels, and a deliberate add flow. */
+html body #root .dashboard-routine-active .routine-coach-card {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--coach-tint, #F0EBFF) 90%, #fff 10%) 0%, var(--coach-tint, #F0EBFF) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--coach-color, #8269C8) 16%, transparent) !important;
+  box-shadow: 0 12px 26px rgba(31,35,48,.065), inset 0 1px 0 rgba(255,255,255,.72) !important;
+  min-height: 184px !important;
+  padding: 17px 18px !important;
+}
+html body #root .dashboard-routine-active .routine-coach-card-top {
+  min-height: 28px !important;
+}
+html body #root .dashboard-routine-active .routine-coach-arrow {
+  width: 30px !important;
+  height: 30px !important;
+  background: rgba(255,255,255,.76) !important;
+}
+html body #root .dashboard-routine-active .routine-coach-art {
+  right: 17px !important;
+  bottom: 27px !important;
+  font-size: 64px !important;
+  filter: drop-shadow(0 9px 7px rgba(45,35,60,.16)) !important;
+}
+html body #root .dashboard-routine-active .routine-coach-card-copy {
+  max-width: 74% !important;
+  gap: 0 !important;
+}
+html body #root .dashboard-routine-active .routine-coach-card-title {
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.045em !important;
+}
+html body #root .dashboard-routine-active .routine-coach-card-description,
+html body #root .dashboard-routine-active .routine-coach-card-hint,
+html body #root .dashboard-routine-active .routine-coach-icon {
+  display: none !important;
+}
+html body #root .dashboard-routine-active .routine-add-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 17px !important;
+  margin: 0 0 15px !important;
+  padding: 22px !important;
+  border: 1px solid rgba(23,23,27,.07) !important;
+  border-radius: 25px !important;
+  background: linear-gradient(150deg,#fff 0%,#F8F8FA 100%) !important;
+  box-shadow: 0 14px 34px rgba(31,35,48,.07) !important;
+}
+html body #root .dashboard-routine-active .routine-add-form > label,
+html body #root .dashboard-routine-active .routine-add-form-row > label {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  color: #777780 !important;
+  font: 650 11px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .015em !important;
+}
+html body #root .dashboard-routine-active .routine-add-form > label > span,
+html body #root .dashboard-routine-active .routine-add-form-row > label > span {
+  color: #25252B !important;
+  font: 750 13px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.015em !important;
+}
+html body #root .dashboard-routine-active .routine-add-form input,
+html body #root .dashboard-routine-active .routine-add-form select {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 49px !important;
+  box-sizing: border-box !important;
+  padding: 0 14px !important;
+  border: 1px solid #E8E8ED !important;
+  border-radius: 15px !important;
+  outline: none !important;
+  background: #F7F7F9 !important;
+  color: #17171B !important;
+  font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  box-shadow: none !important;
+}
+html body #root .dashboard-routine-active .routine-add-form input:focus,
+html body #root .dashboard-routine-active .routine-add-form select:focus {
+  border-color: #B9B0E9 !important;
+  background: #fff !important;
+}
+html body #root .dashboard-routine-active .routine-add-form-row {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  gap: 12px !important;
+  align-items: end !important;
+}
+html body #root .dashboard-routine-active .routine-add-submit {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 51px !important;
+  margin: 2px 0 0 !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: #17171B !important;
+  color: #fff !important;
+  font: 750 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.01em !important;
+  box-shadow: 0 7px 15px rgba(23,23,27,.14) !important;
+}
+html body #root .dashboard-routine-active .routine-add-submit:active {
+  transform: translateY(1px) !important;
+}
+@media (max-width: 700px) {
+  html body #root .dashboard-routine-active .routine-coach-card {
+    min-height: 174px !important;
+  }
+  html body #root .dashboard-routine-active .routine-coach-art {
+    font-size: 58px !important;
+  }
+  html body #root .dashboard-routine-active .routine-add-form {
+    padding: 18px 16px !important;
+    gap: 15px !important;
+  }
+  html body #root .dashboard-routine-active .routine-add-form-row {
+    gap: 9px !important;
+  }
+}
