@@ -1864,7 +1864,7 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
       supabase.from('metric_logs').select('id,metric_id,value,unit,note,metadata,logged_at,created_at').eq('user_id',u.id).order('logged_at',{ascending:false}).limit(500),
       supabase.from('meal_logs').select('id,meal_type,description,calories,protein_g,carbs_g,fat_g,water_ml,note,logged_at,created_at').eq('user_id',u.id).order('logged_at',{ascending:false}).limit(200),
       supabase.from('goals').select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').eq('user_id',u.id).order('created_at',{ascending:false}),
-      supabase.from('notification_delivery_log').select('id,delivery_date,kind,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(50),
+      supabase.from('notification_delivery_log').select('id,delivery_date,kind,created_at').eq('user_id',u.id).order('created_at',{ascending:false}),
       supabase.from('goal_checkins').select('id,goal_id,user_id,checkin_date,note,created_at').eq('user_id',u.id).order('checkin_date',{ascending:false}).limit(2000),
       supabase.from('goal_milestones').select('id,goal_id,user_id,title,sort_order,is_completed,created_at,completed_at').eq('user_id',u.id).order('sort_order',{ascending:true}),
       supabase.from('daily_reflections').select('id,reflection_date,mood,day_feeling,note,created_at').eq('user_id',u.id).order('reflection_date',{ascending:false}).limit(30)
@@ -1880,7 +1880,7 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
       const {data:a}=await supabase.auth.getUser()
       const u=a?.user
       if(!u)return
-      const {data:n}=await supabase.from('notification_delivery_log').select('id,delivery_date,kind,created_at').eq('user_id',u.id).order('created_at',{ascending:false}).limit(50)
+      const {data:n}=await supabase.from('notification_delivery_log').select('id,delivery_date,kind,created_at').eq('user_id',u.id).order('created_at',{ascending:false})
       if(mounted && n) setNotifications(n)
     }
     refreshNotifications()
@@ -1905,6 +1905,26 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
       setError('Could not delete that notification. Please try again.')
       setNotifications(current=>current.some(item=>item.id===notification.id)?current:[notification,...current])
     }
+  }
+
+  async function deleteAllNotifications(){
+    const {data:a}=await supabase.auth.getUser()
+    const u=a?.user
+    if(!u) return false
+
+    const {error:x}=await supabase
+      .from('notification_delivery_log')
+      .delete()
+      .eq('user_id',u.id)
+      .select('id')
+
+    if(x){
+      setError('Could not delete all notifications. Please try again.')
+      return false
+    }
+
+    setNotifications([])
+    return true
   }
 
   useEffect(()=>{
@@ -2731,7 +2751,7 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
     goTo, areas, metricArea, icons, name, latest, today, todayLogs, todayMeals, dailyReflections, valueText, openLog, openMoodCheckIn,
     openEntry, startEditEntry, deleteEntry, handleLogSaved, createGoal, beginGoalEdit, saveGoalEdit,
     updateGoal, deleteGoal, checkInGoal, addGoalMilestone, toggleGoalMilestone, deleteGoalMilestone, generateGoalPlan, applyGoalPlan, saveProfile,
-    toggleNotifications, toggleNotificationTime, saveNotificationTime, saveNotificationFrequency, toggleQuietHours, saveQuietHour, deleteNotification,
+    toggleNotifications, toggleNotificationTime, saveNotificationTime, saveNotificationFrequency, toggleQuietHours, saveQuietHour, deleteNotification, deleteAllNotifications,
     openReflection, setReflectionOpen, deleteAccount, onLogout, onArticle, data,
     handleAvatarChange, removeAvatar, setProfileMessage,
     WeeklyProgressChart,
