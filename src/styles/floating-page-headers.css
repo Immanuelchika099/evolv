@@ -132,8 +132,13 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goa
 }
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
   box-sizing: border-box !important;
-  padding-top: calc(60px + env(safe-area-inset-top, 0px)) !important;
+  padding-top: calc(190px + env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (max-width: 700px) {
+  html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
+    padding-top: calc(180px + env(safe-area-inset-top, 0px)) !important;
+  }
 }
 
 /* Notifications: back button stays on the left; title remains visually centred. */
