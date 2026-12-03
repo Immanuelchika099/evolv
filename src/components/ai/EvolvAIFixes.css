@@ -3380,10 +3380,7 @@ html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.user p {
   box-shadow: none !important;
 }
 html body #root .dashboard.dashboard-ai-active .ai-promptbar-shell {
-  background: linear-gradient(to top, #F2F2F7 0%, rgba(242,242,247,.98) 72%, rgba(242,242,247,0) 100%) !important;
-  background-color: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  background: #FFFFFF;
 }
 html body #root .dashboard.dashboard-ai-active .ai-promptbar-shell .prompt-bar,
 html body #root .dashboard.dashboard-ai-active .ai-promptbar-shell .prompt-bar__field {
@@ -3530,20 +3527,16 @@ html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages {
 
 /* A continuous frosted-white backing plate behind the fixed controls. */
 html body #root .dashboard.dashboard-ai-active .ai-page .ai-top-progressive-blur {
-  position: fixed !important;
-  display: block !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: calc(env(safe-area-inset-top, 0px) + 8.4rem) !important;
-  z-index: 100499 !important;
-  pointer-events: none !important;
-  background: rgba(255,255,255,.78) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
-  border-bottom: 1px solid rgba(35,35,45,.055) !important;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%) !important;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%) !important;
+  position: fixed;
+  display: block;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(env(safe-area-inset-top, 0px) + 8.4rem);
+  z-index: 100499;
+  pointer-events: none;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E5EA;
 }
 html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar {
   position: fixed !important;
@@ -3782,110 +3775,4 @@ html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .pro
   html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages {
     padding-bottom: 11rem !important;
   }
-}
-
-
-/* =========================================================
-   EVOLV AI — final light-canvas cleanup.
-   Explicitly neutralize legacy assistant cards, dark fades,
-   and older interaction styles that were still winning.
-   ========================================================= */
-
-/* Keep the assistant answer directly on the conversation canvas. */
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant::before,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant::after,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content::before,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content::after {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant {
-  display: block !important;
-  width: calc(100% - 3.2rem) !important;
-  max-width: 86rem !important;
-  margin: 1.3rem auto 1.6rem !important;
-  padding: 0 !important;
-  color: #25252C !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-messages > .ai-message.assistant .ai-response-content {
-  padding: 0 !important;
-  margin: 0 !important;
-  color: #25252C !important;
-}
-
-/* The fixed toolbar has a continuous white glass backing, not a fade to grey. */
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-top-progressive-blur {
-  height: calc(env(safe-area-inset-top, 0px) + 8.4rem) !important;
-  background: rgba(255,255,255,.94) !important;
-  background-color: rgba(255,255,255,.94) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
-  mask-image: none !important;
-  -webkit-mask-image: none !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-top-progressive-blur::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  background-image: none !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-top-progressive-blur .ai-top-blur-layer {
-  opacity: .16 !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar {
-  background: transparent !important;
-}
-
-/* Remove the legacy black composer gradient, including pseudo-element fades. */
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell::before,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell::after {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell {
-  top: calc(var(--evolv-ai-viewport-top, 0px) + var(--evolv-ai-viewport-height, 100dvh) - 3px) !important;
-  padding: 0 1.1rem 0 !important;
-  transform: translateY(-100%) !important;
-}
-
-/* Neutral ash controls for copy, read-aloud and share. */
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button svg {
-  color: #85858E !important;
-  stroke: #85858E !important;
-  fill: none !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button:hover,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button:focus-visible,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button:active {
-  color: #666670 !important;
-  background: #F0F0F3 !important;
-}
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button:hover svg,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button:focus-visible svg,
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-message-actions button:active svg {
-  color: #666670 !important;
-  stroke: #666670 !important;
-}
-
-/* White toolbar controls stay legible above the frosted backing. */
-html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button svg {
-  color: #555560 !important;
-  stroke: #555560 !important;
 }
