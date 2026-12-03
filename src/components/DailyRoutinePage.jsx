@@ -364,7 +364,6 @@ export default function DailyRoutinePage({ pageProps }) {
         <div className="routine-coach-carousel" aria-label="Explore reflection topics">
           <div className="routine-coach-track">
             {routineCoaches.map((coach) => {
-              const Icon = coach.icon
               return (
                 <button
                   type="button"
@@ -385,8 +384,7 @@ export default function DailyRoutinePage({ pageProps }) {
                   <span className="routine-coach-art routine-float" aria-hidden="true">{coach.emoji}</span>
                   <span className="routine-coach-card-copy">
                     <span className="routine-coach-card-title">{coach.title}</span>
-                    <span className="routine-coach-card-description">{coach.description}</span>
-                  </span>
+                    </span>
                 </button>
               )
             })}
