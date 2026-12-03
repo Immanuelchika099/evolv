@@ -528,7 +528,7 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .dash
   min-height: 100dvh !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 0 0 calc(148px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom, 0px)) !important;
   background: transparent !important;
   transform: none !important;
 }
@@ -698,8 +698,12 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-hom
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.panel-page,.goals-page,.progress-page,.profile-v2,.settings-page,.profile-page,.notifications-page,.area-page) {
   padding-top: calc(env(safe-area-inset-top, 0px) + 34px) !important;
 }
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .profile-v2 {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 112px) !important;
+}
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .daily-routine-page {
   padding-top: calc(env(safe-area-inset-top, 0px) + 90px) !important;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
 }
 @media (max-width: 700px) {
   html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .daily-routine-page {
