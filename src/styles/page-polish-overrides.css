@@ -1630,3 +1630,120 @@ html body #root .dashboard-notifications-active .notifications-page.is-empty .no
     min-height: calc(100dvh - 90px - 80px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* EVOLV spacing + AI light-surface cleanup (final cascade) */
+@media (max-width: 700px) {
+  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) > .dash-main {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-home {
+    padding-bottom: 0 !important;
+  }
+}
+html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .profile-v2 {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 100px) !important;
+}
+
+/* The AI page uses the same calm light canvas as the rest of EVOLV. */
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .dash-main,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-chat,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-messages {
+  background: #f2f2f7 !important;
+  background-color: #f2f2f7 !important;
+  background-image: none !important;
+  color: #17171b !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page {
+  padding: calc(env(safe-area-inset-top, 0px) + 76px) 14px calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  font-family: inherit !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar::before,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-top-progressive-blur,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-top-blur-layer {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar :is(button,button svg,button svg *) {
+  color: #17171b !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar :is(.ai-history-button,.ai-mobile-navigation-button,.ai-more-button,.ai-new-chat) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-welcome h3 {
+  color: #17171b !important;
+  font-size: clamp(2.8rem, 8vw, 4.2rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.055em !important;
+  font-weight: 650 !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-welcome h3 :is(span,strong) {
+  color: #17171b !important;
+  -webkit-text-fill-color: #17171b !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-messages {
+  color: #17171b !important;
+  font-size: 1.55rem !important;
+  line-height: 1.65 !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-response-content,
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-message.assistant .ai-response-content :is(p,li,blockquote,strong,em,h1,h2,h3,h4,span,div) {
+  color: #24242a !important;
+  -webkit-text-fill-color: #24242a !important;
+  font-size: 1.5rem !important;
+  line-height: 1.68 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-message.user p {
+  background: #e8e8ed !important;
+  color: #17171b !important;
+  -webkit-text-fill-color: #17171b !important;
+  border: 0 !important;
+  border-radius: 20px 20px 5px 20px !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field {
+  background: #ffffff !important;
+  border: 1px solid rgba(30,30,36,.09) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 5px 22px rgba(25,25,35,.07) !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input {
+  color: #17171b !important;
+  -webkit-text-fill-color: #17171b !important;
+  font-size: 1.5rem !important;
+}
+html[data-theme="light"] body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input::placeholder {
+  color: #85858d !important;
+  -webkit-text-fill-color: #85858d !important;
+}
