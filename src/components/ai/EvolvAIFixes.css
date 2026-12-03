@@ -3689,3 +3689,10 @@ html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .pro
     padding-top:calc(env(safe-area-inset-top,0px) + 7.2rem) !important;
   }
 }
+
+/* Remove the decorative backing plate behind the right-side toolbar actions. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar-actions::before,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar-actions::after {
+  content:none !important;
+  display:none !important;
+}
