@@ -699,11 +699,11 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.pa
   padding-top: calc(env(safe-area-inset-top, 0px) + 34px) !important;
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .daily-routine-page {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 190px) !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 90px) !important;
 }
 @media (max-width: 700px) {
   html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .daily-routine-page {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 180px) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 90px) !important;
   }
 }
 @media (max-width: 700px) {
