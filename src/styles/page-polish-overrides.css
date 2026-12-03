@@ -1025,22 +1025,13 @@ html body #root .dashboard-profile-active .profile-v2 {
 }
 
 
-/* FINAL FIX — reserve real space below the body-ported fixed page header.
-   These selectors intentionally outrank earlier page/card spacing rules. */
-html:has(body > .profile-floating-header-portal) body #root .dashboard-routine-active .daily-routine-page {
+/* Routine retains its own header clearance; Notifications uses the direct offset below. */
+html body #root .dashboard-routine-active .daily-routine-page {
   padding-top: calc(132px + env(safe-area-inset-top, 0px)) !important;
 }
-html:has(body > .profile-floating-header-portal) body #root .dashboard-notifications-active .notifications-page {
-  margin-top: calc(270px + env(safe-area-inset-top, 0px)) !important;
-  padding-top: 30px !important;
-}
 @media (max-width: 700px) {
-  html:has(body > .profile-floating-header-portal) body #root .dashboard-routine-active .daily-routine-page {
+  html body #root .dashboard-routine-active .daily-routine-page {
     padding-top: calc(132px + env(safe-area-inset-top, 0px)) !important;
-  }
-  html:has(body > .profile-floating-header-portal) body #root .dashboard-notifications-active .notifications-page {
-    margin-top: calc(270px + env(safe-area-inset-top, 0px)) !important;
-    padding-top: 24px !important;
   }
 }
 
