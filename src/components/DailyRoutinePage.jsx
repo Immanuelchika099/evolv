@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Activity, Apple, BookOpen, Brain, Check, ChevronDown, ChevronLeft, ChevronRight, Dumbbell, Flower2, HeartPulse, Moon, RotateCcw, Target, Trash2, WalletCards } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -204,7 +204,45 @@ export default function DailyRoutinePage({ pageProps }) {
   const [remindersEnabled, setRemindersEnabled] = useState(() => {
     try { return localStorage.getItem('evolv-routine-reminders-' + (profile?.id || 'local')) !== 'false' } catch { return true }
   })
+  const coachTrackRef = useRef(null)
   const date = todayKey()
+
+  useEffect(() => {
+    const track = coachTrackRef.current
+    if (!track) return
+
+    let cycleWidth = 0
+    let adjusting = false
+    const measure = () => {
+      const firstCard = track.querySelector('.routine-coach-card')
+      if (!firstCard) return
+      const styles = window.getComputedStyle(track)
+      const gap = parseFloat(styles.columnGap || styles.gap) || 0
+      cycleWidth = (firstCard.getBoundingClientRect().width + gap) * routineCoaches.length
+      if (cycleWidth > 0 && track.scrollLeft < cycleWidth * 0.5) track.scrollLeft += cycleWidth
+    }
+
+    measure()
+    window.addEventListener('resize', measure)
+    const handleScroll = () => {
+      if (!cycleWidth || adjusting) return
+      const max = track.scrollWidth - track.clientWidth
+      if (track.scrollLeft < cycleWidth * 0.35) {
+        adjusting = true
+        track.scrollLeft += cycleWidth
+        requestAnimationFrame(() => { adjusting = false })
+      } else if (track.scrollLeft > max - cycleWidth * 0.35) {
+        adjusting = true
+        track.scrollLeft -= cycleWidth
+        requestAnimationFrame(() => { adjusting = false })
+      }
+    }
+    track.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener('resize', measure)
+      track.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -372,14 +410,14 @@ export default function DailyRoutinePage({ pageProps }) {
           <div><h2>What’s on your mind?</h2></div>
         </div>
         <div className="routine-coach-carousel" aria-label="Explore reflection topics">
-          <div className="routine-coach-track">
-            {routineCoaches.map((coach) => {
+          <div className="routine-coach-track" ref={coachTrackRef}>
+            {[...routineCoaches, ...routineCoaches, ...routineCoaches].map((coach, index) => {
               return (
                 <button
                   type="button"
                   className="routine-coach-card"
                   style={{ "--coach-tint": coach.tint, "--coach-color": coach.color }}
-                  key={coach.id}
+                  key={`${coach.id}-loop-${index}`}
                   onClick={() => {
                     try {
                       localStorage.setItem('evolv-ai-start-new-chat', 'true')
