@@ -572,61 +572,99 @@ html body #root .dashboard-profile-active .profile-stat-grid article small {
   font-size: 11px !important;
 }
 
-/* DAILY ROUTINE — consistent ash surfaces, simple black type, no dark cards. */
+/* DAILY ROUTINE — playful, colourful cards; the page canvas and floating header stay untouched. */
 html body #root .dashboard-routine-active .daily-routine-page {
   width: 100% !important;
   max-width: 760px !important;
   margin: 0 auto !important;
   padding-left: 18px !important;
   padding-right: 18px !important;
-  color: #111114 !important;
+  color: #17171B !important;
 }
-html body #root .dashboard-routine-active .routine-heading h1 span { color: #111114 !important; }
 html body #root .dashboard-routine-active .routine-progress-panel,
-html body #root .dashboard-routine-active .routine-coach-card,
 html body #root .dashboard-routine-active .routine-group,
-html body #root .dashboard-routine-active .routine-add-form,
-html body #root .dashboard-routine-active .routine-reminder-note {
-  border: 1px solid var(--page-line) !important;
-  border-radius: 20px !important;
-  background: #f7f7f8 !important;
-  box-shadow: none !important;
-  color: #111114 !important;
+html body #root .dashboard-routine-active .routine-add-form {
+  position: relative !important;
+  border: 1px solid rgba(23,23,27,.055) !important;
+  border-radius: 24px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 8px 24px rgba(31,35,48,.035) !important;
+  color: #17171B !important;
 }
 html body #root .dashboard-routine-active .routine-progress-panel {
-  padding: 42px 22px 22px !important;
+  overflow: hidden !important;
+  min-height: 150px !important;
+  padding: 22px 22px 20px !important;
 }
-html body #root .dashboard-routine-active .routine-progress-top h2,
-html body #root .dashboard-routine-active .routine-section-heading h2 {
-  color: #111114 !important;
+html body #root .dashboard-routine-active .routine-progress-top {
+  position: relative !important;
+  z-index: 1 !important;
+  align-items: center !important;
+}
+html body #root .dashboard-routine-active .routine-progress-top h2 {
+  margin: 7px 0 0 !important;
+  color: #17171B !important;
   font: 700 18px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  letter-spacing: -.025em !important;
+  letter-spacing: -.035em !important;
 }
 html body #root .dashboard-routine-active .routine-progress-top > strong {
-  color: #111114 !important;
-  font: 700 22px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: #17171B !important;
+  font: 750 25px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.055em !important;
 }
 html body #root .dashboard-routine-active .routine-label {
-  color: #85858d !important;
-  font: 650 10px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  letter-spacing: .08em !important;
+  color: #85858D !important;
+  font: 700 10px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .09em !important;
+}
+html body #root .dashboard-routine-active .routine-progress-art {
+  position: absolute !important;
+  right: 15px !important;
+  bottom: 8px !important;
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
 }
 html body #root .dashboard-routine-active .routine-progress-track {
-  height: 5px !important;
-  margin: 16px 0 10px !important;
-  background: #e3e3e7 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  height: 10px !important;
+  margin: 20px 0 12px !important;
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  background: #ECECF1 !important;
 }
-html body #root .dashboard-routine-active .routine-progress-track span { background: #222226 !important; }
+html body #root .dashboard-routine-active .routine-progress-track span {
+  min-width: 0 !important;
+  border-radius: inherit !important;
+  background: linear-gradient(90deg,#F4A66D 0%,#F5CD68 25%,#8DCB9B 52%,#72B9E7 76%,#A58BE8 100%) !important;
+  transition: width .55s cubic-bezier(.2,.75,.25,1) !important;
+}
 html body #root .dashboard-routine-active .routine-progress-bottom {
-  color: #777780 !important;
-  font-size: 11px !important;
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 18px !important;
+  padding-right: 78px !important;
+  color: #85858D !important;
+  font: 500 11px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 html body #root .dashboard-routine-active .routine-progress-bottom button {
   color: #777780 !important;
   font-size: 11px !important;
 }
-html body #root .dashboard-routine-active .routine-coach-section { margin-top: 26px !important; }
-html body #root .dashboard-routine-active .routine-coach-heading { margin-bottom: 10px !important; }
+html body #root .dashboard-routine-active .routine-coach-section {
+  margin-top: 24px !important;
+}
+html body #root .dashboard-routine-active .routine-coach-heading {
+  margin-bottom: 10px !important;
+}
+html body #root .dashboard-routine-active .routine-coach-heading h2,
+html body #root .dashboard-routine-active .routine-section-heading h2 {
+  color: #17171B !important;
+  font: 750 19px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.045em !important;
+}
 html body #root .dashboard-routine-active .routine-coach-carousel {
   height: auto !important;
   min-height: 0 !important;
@@ -638,98 +676,308 @@ html body #root .dashboard-routine-active .routine-coach-track {
   gap: 12px !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
-  padding: 2px 0 8px !important;
+  padding: 2px 0 10px !important;
   scroll-snap-type: x mandatory !important;
   scrollbar-width: none !important;
 }
 html body #root .dashboard-routine-active .routine-coach-track::-webkit-scrollbar { display: none !important; }
 html body #root .dashboard-routine-active .routine-coach-card {
-  flex: 0 0 min(78vw, 270px) !important;
-  min-height: 190px !important;
-  padding: 17px !important;
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 min(76vw, 250px) !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 174px !important;
+  overflow: hidden !important;
+  padding: 16px !important;
+  border: 1px solid rgba(23,23,27,.045) !important;
+  border-radius: 23px !important;
+  background: var(--coach-tint, #F0EBFF) !important;
+  color: #17171B !important;
+  box-shadow: 0 8px 22px rgba(31,35,48,.035) !important;
   text-align: left !important;
   scroll-snap-align: start !important;
 }
+html body #root .dashboard-routine-active .routine-coach-card-top {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
 html body #root .dashboard-routine-active .routine-coach-icon {
-  width: 38px !important;
-  height: 38px !important;
-  color: var(--coach-color, #54bda9) !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 12px !important;
+  color: var(--coach-color, #8269C8) !important;
+  background: rgba(255,255,255,.64) !important;
   filter: none !important;
 }
-html body #root .dashboard-routine-active .routine-coach-icon svg {
-  color: inherit !important;
-  stroke: currentColor !important;
-}
 html body #root .dashboard-routine-active .routine-coach-arrow {
-  width: 28px !important;
-  height: 28px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 27px !important;
+  height: 27px !important;
   border: 0 !important;
-  background: #ededf0 !important;
-  color: #55555d !important;
+  border-radius: 50% !important;
+  color: #34343B !important;
+  background: rgba(255,255,255,.65) !important;
+}
+html body #root .dashboard-routine-active .routine-coach-art {
+  position: absolute !important;
+  right: 18px !important;
+  bottom: 33px !important;
+  z-index: 1 !important;
+  font-size: 52px !important;
+  line-height: 1 !important;
+  filter: drop-shadow(0 7px 5px rgba(45,35,60,.13)) !important;
+  pointer-events: none !important;
+}
+html body #root .dashboard-routine-active .routine-coach-card-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  max-width: 70% !important;
 }
 html body #root .dashboard-routine-active .routine-coach-card-title {
-  color: #111114 !important;
-  font: 700 17px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: #17171B !important;
+  font: 750 16px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 html body #root .dashboard-routine-active .routine-coach-card-description {
-  color: #777780 !important;
-  font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: rgba(23,23,27,.66) !important;
+  font: 500 11px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 html body #root .dashboard-routine-active .routine-coach-card-hint {
-  color: #55555d !important;
-  font: 600 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  align-self: flex-start !important;
+  color: rgba(23,23,27,.78) !important;
+  font: 650 10px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
-html body #root .dashboard-routine-active .routine-schedule-section { margin-top: 24px !important; }
+html body #root .dashboard-routine-active .routine-schedule-section { margin-top: 20px !important; }
 html body #root .dashboard-routine-active .routine-schedule-section .routine-section-heading {
   align-items: center !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 11px !important;
+}
+html body #root .dashboard-routine-active .routine-schedule-section .routine-section-heading h2 {
+  margin: 4px 0 0 !important;
+}
+html body #root .dashboard-routine-active .routine-add-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-height: 38px !important;
+  padding: 0 13px !important;
+  border: 1px solid rgba(23,23,27,.08) !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  color: #17171B !important;
+  font: 650 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+html body #root .dashboard-routine-active .routine-group-switcher {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 4px !important;
+  margin: 0 0 12px !important;
+  padding: 4px !important;
+  border-radius: 16px !important;
+  background: #E8E8ED !important;
+}
+html body #root .dashboard-routine-active .routine-group-switcher button {
+  min-height: 42px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: #777780 !important;
+  font: 650 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+html body #root .dashboard-routine-active .routine-group-switcher button.is-active {
+  background: #FFFFFF !important;
+  color: #17171B !important;
+  box-shadow: 0 2px 6px rgba(23,23,27,.07) !important;
 }
 html body #root .dashboard-routine-active .routine-group {
-  padding: 12px 15px !important;
+  padding: 13px 15px !important;
 }
 html body #root .dashboard-routine-active .routine-group > h3 {
-  color: #8a8a92 !important;
-  border-bottom: 1px solid var(--page-line) !important;
-  font-size: 10px !important;
-  letter-spacing: .08em !important;
+  margin: 0 0 7px !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px solid rgba(23,23,27,.07) !important;
+  color: #85858D !important;
+  font: 700 10px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: .09em !important;
 }
 html body #root .dashboard-routine-active .routine-row {
-  border-top-color: var(--page-line) !important;
+  min-height: 68px !important;
+  gap: 10px !important;
+  border-top-color: rgba(23,23,27,.07) !important;
 }
-html body #root .dashboard-routine-active .routine-row-copy strong {
+html body #root .dashboard-routine-active .routine-row-main {
+  gap: 10px !important;
+}
+html body #root .dashboard-routine-active .routine-row-icon {
+  display: grid !important;
+  flex: 0 0 44px !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 15px !important;
+  background: var(--routine-icon-tint, #F0EBFF) !important;
+  color: inherit !important;
+  font-size: 25px !important;
+  line-height: 1 !important;
+  filter: drop-shadow(0 3px 3px rgba(35,35,45,.08)) !important;
+}
+html body #root .dashboard-routine-active .routine-row-copy {
+  gap: 3px !important;
+}
+html body #root .dashboard-routine-active .routine-row-copy strong,
+html body #root .dashboard-routine-active .routine-row-copy .routine-name-button {
   color: #222226 !important;
-  font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font: 650 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
-html body #root .dashboard-routine-active .routine-row-copy small,
-html body #root .dashboard-routine-active .routine-row-copy span {
-  color: #777780 !important;
-  font-size: 11px !important;
+html body #root .dashboard-routine-active .routine-row-copy small {
+  display: block !important;
+  color: #85858D !important;
+  font-size: 10px !important;
 }
-html body #root .dashboard-routine-active .routine-row-icon,
-html body #root .dashboard-routine-active .routine-next-icon,
-html body #root .dashboard-routine-active .routine-reminder-icon,
-html body #root .dashboard-routine-active .routine-reminder-control-icon {
-  color: #55555d !important;
-  border-color: transparent !important;
-  background: #ededf0 !important;
+html body #root .dashboard-routine-active .routine-time input,
+html body #root .dashboard-routine-active .routine-lead-time input,
+html body #root .dashboard-routine-active .routine-day-picker button {
+  border: 1px solid rgba(23,23,27,.09) !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  color: #222226 !important;
+  color-scheme: light !important;
 }
 html body #root .dashboard-routine-active .routine-check {
-  border-color: #c9c9d0 !important;
+  border-color: #C9C9D0 !important;
+  background: #FFFFFF !important;
 }
 html body #root .dashboard-routine-active .routine-row-complete .routine-check {
-  color: #fff !important;
-  border-color: #222226 !important;
-  background: #222226 !important;
+  color: #FFFFFF !important;
+  border-color: #69B98B !important;
+  background: #69B98B !important;
 }
-html body #root .dashboard-routine-active .routine-day-picker button,
-html body #root .dashboard-routine-active .routine-time input,
-html body #root .dashboard-routine-active .routine-lead-time input {
-  border: 1px solid var(--page-line) !important;
-  background: #fff !important;
-  color: #222226 !important;
+html body #root .dashboard-routine-active .routine-row-complete .routine-row-icon {
+  filter: saturate(.72) !important;
+}
+html body #root .dashboard-routine-active .routine-row-complete .routine-row-copy .routine-name-button {
+  color: #92929A !important;
+  text-decoration: line-through !important;
+}
+html body #root .dashboard-routine-active .routine-toggle {
+  border-color: #D7D7DE !important;
+  background: #E7E7EC !important;
+}
+html body #root .dashboard-routine-active .routine-toggle.is-on {
+  border-color: #9BCFAC !important;
+  background: #DDF1E4 !important;
+}
+html body #root .dashboard-routine-active .routine-toggle.is-on span {
+  background: #55A977 !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control,
+html body #root .dashboard-routine-active .routine-next-step,
+html body #root .dashboard-routine-active .routine-reminder-note {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 13px !important;
+  padding: 15px !important;
+  border: 1px solid rgba(23,23,27,.05) !important;
+  border-radius: 21px !important;
+  box-shadow: 0 7px 20px rgba(31,35,48,.03) !important;
+  color: #17171B !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control {
+  background: #FFF2DF !important;
+}
+html body #root .dashboard-routine-active .routine-next-step {
+  background: #EAF1FF !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-note {
+  background: #E9F6EE !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control-icon,
+html body #root .dashboard-routine-active .routine-reminder-icon,
+html body #root .dashboard-routine-active .routine-next-icon {
+  display: grid !important;
+  flex: 0 0 48px !important;
+  place-items: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: rgba(255,255,255,.72) !important;
+  color: #45454D !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+}
+html body #root .dashboard-routine-active .routine-next-icon img {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control > div,
+html body #root .dashboard-routine-active .routine-next-step > div:nth-child(2),
+html body #root .dashboard-routine-active .routine-reminder-note > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control strong,
+html body #root .dashboard-routine-active .routine-next-step h2,
+html body #root .dashboard-routine-active .routine-reminder-note strong {
+  color: #17171B !important;
+  font: 700 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control small,
+html body #root .dashboard-routine-active .routine-next-step p,
+html body #root .dashboard-routine-active .routine-reminder-note p {
+  color: rgba(23,23,27,.66) !important;
+  font: 450 11px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+html body #root .dashboard-routine-active .routine-lead-time {
+  color: #5F5F68 !important;
+  font-size: 10px !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-note > button {
+  color: #3D6D4E !important;
+  font-size: 11px !important;
+}
+html body #root .dashboard-routine-active .routine-float {
+  animation: routine-gentle-float 4.8s ease-in-out infinite !important;
+  transform-origin: center !important;
+}
+html body #root .dashboard-routine-active .routine-row:nth-child(2n) .routine-float { animation-delay: -1.7s !important; }
+html body #root .dashboard-routine-active .routine-coach-card:nth-child(2n) .routine-float { animation-delay: -2.2s !important; }
+@keyframes routine-gentle-float {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+@media (max-width: 700px) {
+  html body #root .dashboard-routine-active .daily-routine-page { padding-left: 15px !important; padding-right: 15px !important; }
+  html body #root .dashboard-routine-active .routine-progress-panel { padding: 20px 17px 18px !important; }
+  html body #root .dashboard-routine-active .routine-progress-art { width: 62px !important; height: 62px !important; right: 10px !important; bottom: 8px !important; }
+  html body #root .dashboard-routine-active .routine-progress-bottom { padding-right: 64px !important; }
+  html body #root .dashboard-routine-active .routine-coach-card { flex-basis: min(76vw, 235px) !important; min-height: 164px !important; }
+  html body #root .dashboard-routine-active .routine-coach-art { font-size: 47px !important; }
+  html body #root .dashboard-routine-active .routine-group { padding: 11px 12px !important; }
+  html body #root .dashboard-routine-active .routine-row-main { gap: 8px !important; }
+  html body #root .dashboard-routine-active .routine-row-icon { flex-basis: 39px !important; width: 39px !important; height: 39px !important; font-size: 23px !important; }
+  html body #root .dashboard-routine-active .routine-reminder-control { flex-wrap: wrap !important; }
+  html body #root .dashboard-routine-active .routine-lead-time { width: 100% !important; justify-content: space-between !important; padding: 5px 0 0 60px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #root .dashboard-routine-active .routine-float { animation: none !important; }
+  html body #root .dashboard-routine-active .routine-progress-track span { transition: none !important; }
 }
 
 /* AI — retain its dedicated chat layout; clean the palette and lock the viewport. */
@@ -999,13 +1247,8 @@ html body #root .dashboard-profile-active .profile-v2-action-row strong {
   color: #17171B !important;
 }
 
-/* Keep all other refined page cards white on the Home ash canvas. */
+/* Keep Notifications and Goals cards white; Routine uses its own soft colour palette. */
 html body #root .dashboard-notifications-active .notification-page-row,
-html body #root .dashboard-routine-active .routine-progress-panel,
-html body #root .dashboard-routine-active .routine-coach-card,
-html body #root .dashboard-routine-active .routine-group,
-html body #root .dashboard-routine-active .routine-add-form,
-html body #root .dashboard-routine-active .routine-reminder-note,
 html body #root .dashboard-goals-active .goal-list > article.goal-item {
   background: var(--evolv-page-card) !important;
   background-image: none !important;
