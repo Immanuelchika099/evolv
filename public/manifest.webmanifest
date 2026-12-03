@@ -9,8 +9,8 @@
     "window-controls-overlay",
     "standalone"
   ],
-  "background_color": "#EAF1EE",
-  "theme_color": "#EAF1EE",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "description": "Your AI-powered productivity and personal growth companion. Build better routines, plan your day, track goals, and understand your progress.",
   "icons": [
     {
