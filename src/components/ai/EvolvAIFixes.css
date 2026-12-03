@@ -3696,3 +3696,99 @@ html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar-actions::afte
   content:none !important;
   display:none !important;
 }
+
+
+/* MOBILE KEYBOARD + FINAL AI CONTROL POLISH */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell {
+  bottom:var(--ai-keyboard-inset, 0px) !important;
+  z-index:100600 !important;
+  padding:1rem 1.4rem calc(1rem + env(safe-area-inset-bottom,0px)) !important;
+  transition:bottom 100ms ease-out !important;
+  pointer-events:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar {
+  width:min(60rem,100%) !important;
+  margin:0 auto !important;
+  pointer-events:auto !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field {
+  display:flex !important;
+  gap:.9rem !important;
+  padding:1.5rem 1.8rem !important;
+  background:#FFFFFF !important;
+  background-color:#FFFFFF !important;
+  border:1px solid #E2E4EB !important;
+  border-radius:2.6rem !important;
+  box-shadow:0 5px 18px rgba(32,42,70,.07) !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__input {
+  min-width:0 !important;
+  padding:.25rem .55rem !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__bar {
+  align-items:center !important;
+  padding:0 .25rem !important;
+}
+
+/* The send arrow itself uses EVOLV blue, not white. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__send,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__send[data-armed] {
+  background:#E5EEFF !important;
+  border:1px solid #D5E2FF !important;
+  color:#3478E5 !important;
+  box-shadow:none !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__send .prompt-bar__glyph,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__send svg,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__send path {
+  color:#3478E5 !important;
+  fill:currentColor !important;
+  stroke:currentColor !important;
+}
+
+/* Match the other EVOLV pages: white control blocks with blue icons. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button:hover,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button:active {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#FFFFFF !important;
+  background-color:#FFFFFF !important;
+  border:1px solid #E4E8F0 !important;
+  border-radius:1.35rem !important;
+  color:#3478E5 !important;
+  box-shadow:0 2px 7px rgba(32,42,70,.045) !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar button svg {
+  color:#3478E5 !important;
+  stroke:#3478E5 !important;
+}
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-topbar .ai-new-chat {
+  gap:.65rem !important;
+  padding:0 1.25rem !important;
+  color:#3478E5 !important;
+  font-weight:600 !important;
+}
+
+/* The small composer mode/source toggles stay visually quiet, without tiles. */
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__tool,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__pick,
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__tool[data-on],
+html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__pick[data-on] {
+  background:transparent !important;
+  background-color:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+@media(max-width:800px) {
+  html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell {
+    padding:.75rem 1.1rem calc(.7rem + env(safe-area-inset-bottom,0px)) !important;
+  }
+  html body #root .dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell .prompt-bar__field {
+    padding:1.3rem 1.55rem !important;
+    border-radius:2.35rem !important;
+  }
+}
