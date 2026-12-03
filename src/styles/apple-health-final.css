@@ -100,7 +100,7 @@ body { overflow-x: clip; }
 .dashboard .hs-row-copy strong { color: #111114 !important; font-size: 15px; }
 .dashboard .hs-row-copy small { color: #85858d !important; }
 .dashboard .hs-highlight-card h3 { color: #111114 !important; }
-.dashboard .hs-bottom-space { height: 112px; }
+.dashboard .hs-bottom-space { height: 64px; }
 /* Shared card surfaces: remove dark overlays and orange/brown glow treatments. */
 .dashboard :is(.dash-card,.goal-item,.goal-card,.daily-insight,.weekly-progress-card,.glass-task,.dashboard-focus-row,.profile-v2-summary,.profile-settings-section,.profile-stat-grid article,.profile-v2-group,.profile-v2-tabs,.profile-modal,.settings-delete-modal) {
   background-color: #fff !important;
