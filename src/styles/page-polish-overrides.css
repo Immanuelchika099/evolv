@@ -160,7 +160,7 @@ html body #root .dashboard-routine-active .routine-floating-header h1 span {
 html body #root .dashboard-notifications-active .notifications-page,
 html body #root .dashboard-profile-active .profile-v2,
 html body #root .dashboard-routine-active .daily-routine-page {
-  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
 }
 html body #root .dashboard-profile-active .profile-v2-top-scrim,
 html body #root .dashboard-profile-active .status-scrim {
@@ -1284,13 +1284,13 @@ html body #root .dashboard-routine-active .daily-routine-page {
    Apply the gap to the notifications panel itself, not its inner content padding.
    Direct active-page selector avoids the fragile :has()/portal condition. */
 html body #root .dashboard.dashboard-notifications-active > .dash-main > .notifications-page {
-  margin-top: calc(122px + env(safe-area-inset-top, 0px)) !important;
-  padding-top: 30px !important;
+  margin-top: 0 !important;
+  padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
 }
 @media (max-width: 700px) {
   html body #root .dashboard.dashboard-notifications-active > .dash-main > .notifications-page {
-    margin-top: calc(122px + env(safe-area-inset-top, 0px)) !important;
-    padding: 24px 18px !important;
+    margin-top: 0 !important;
+    padding: calc(90px + env(safe-area-inset-top, 0px)) 18px 80px !important;
   }
 }
 
@@ -1513,11 +1513,11 @@ html body #root .dashboard-routine-active .daily-routine-page .routine-coach-ico
 
 /* Give the opening progress card a little more air below the fixed page header. */
 html body #root .dashboard-routine-active .daily-routine-page {
-  padding-top: 190px !important;
+  padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
 }
 @media (max-width: 700px) {
   html body #root .dashboard-routine-active .daily-routine-page {
-    padding-top: 180px !important;
+    padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
   }
   html body #root .dashboard-routine-active .daily-routine-page .routine-coach-card {
     min-height: 184px !important;
@@ -1556,5 +1556,77 @@ html body #root .dashboard-routine-active .daily-routine-page .routine-coach-car
 @media (max-width: 700px) {
   html body #root .dashboard-routine-active .daily-routine-page .routine-coach-card-title {
     font-size: 23px !important;
+  }
+}
+
+
+/* Final spacing and typography alignment across Routine, Profile and Notifications. */
+html body #root .dashboard-routine-active .daily-routine-page,
+html body #root .dashboard-profile-active .profile-v2,
+html body #root .dashboard-notifications-active .notifications-page {
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html body #root .dashboard-routine-active .routine-coach-section,
+html body #root .dashboard-routine-active .routine-coach-carousel,
+html body #root .dashboard-routine-active .routine-coach-track {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+html body #root .dashboard-routine-active .routine-coach-section {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body #root .dashboard-routine-active .routine-coach-track {
+  padding-bottom: 0 !important;
+}
+html body #root .dashboard-routine-active .routine-schedule-section {
+  margin-top: 38px !important;
+}
+html body #root .dashboard-routine-active .routine-schedule-section .routine-section-heading h2 {
+  margin-top: 0 !important;
+  font-size: 24px !important;
+  font-weight: 850 !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control strong,
+html body #root .dashboard-routine-active .routine-next-step h2 {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+html body #root .dashboard-routine-active .routine-reminder-control small,
+html body #root .dashboard-routine-active .routine-next-step p {
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  line-height: 1.45 !important;
+}
+html body #root .dashboard-routine-active .routine-lead-time {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+html body #root .dashboard-notifications-active .notifications-page.is-empty {
+  min-height: calc(100dvh - 90px - 80px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+html body #root .dashboard-notifications-active .notifications-page.is-empty .notifications-reference-layout {
+  flex: 1 1 auto !important;
+}
+html body #root .dashboard-notifications-active .notifications-page.is-empty .notifications-reference-empty {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 700px) {
+  html body #root .dashboard-routine-active .routine-schedule-section {
+    margin-top: 34px !important;
+  }
+  html body #root .dashboard-notifications-active .notifications-page.is-empty {
+    min-height: calc(100dvh - 90px - 80px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
   }
 }
