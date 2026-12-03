@@ -28,7 +28,7 @@ body:has(.dashboard), #root:has(.dashboard),
   min-height: calc(100dvh - env(safe-area-inset-top, 0px)) !important;
   height: auto !important;
   padding-top: 0 !important;
-  padding-bottom: calc(13.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)) !important;
   overflow: visible !important;
 }
 .dashboard .dash-main::before,
@@ -127,7 +127,7 @@ body:has(.dashboard), #root:has(.dashboard),
 .dashboard .evolv-bottom-nav button svg { stroke: currentColor !important; }
 .dashboard .evolv-bottom-nav button small { color: #17171B !important; }
 .dashboard:not(.dashboard-ai-active) .dash-main {
-  padding-bottom: calc(15rem + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)) !important;
 }
 .dashboard:not(.dashboard-ai-active) .goals-page,
 .dashboard:not(.dashboard-ai-active) .daily-routine-page,
