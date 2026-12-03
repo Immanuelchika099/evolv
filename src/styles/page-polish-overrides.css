@@ -1513,11 +1513,11 @@ html body #root .dashboard-routine-active .daily-routine-page .routine-coach-ico
 
 /* Give the opening progress card a little more air below the fixed page header. */
 html body #root .dashboard-routine-active .daily-routine-page {
-  padding-top: 164px !important;
+  padding-top: 190px !important;
 }
 @media (max-width: 700px) {
   html body #root .dashboard-routine-active .daily-routine-page {
-    padding-top: 156px !important;
+    padding-top: 180px !important;
   }
   html body #root .dashboard-routine-active .daily-routine-page .routine-coach-card {
     min-height: 184px !important;
