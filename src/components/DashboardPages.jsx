@@ -626,7 +626,6 @@ function NotificationsPage({ pageProps }) {
     </header>, document.body)}
     <div className="notifications-reference-layout">
       <div className="notifications-reference-heading">
-        <h2>Notifications</h2>
         <button type="button" className="notifications-reference-mark" onClick={removeAll} disabled={!notifications.length}>Delete all</button>
       </div>
       <div className="notifications-reference-filters" role="group" aria-label="Filter notifications">
