@@ -50,8 +50,8 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .pag
   align-items: flex-end !important;
   justify-content: center !important;
   width: 100% !important;
-  height: calc(90px + env(safe-area-inset-top, 0px)) !important;
-  min-height: calc(90px + env(safe-area-inset-top, 0px)) !important;
+  height: calc(100px + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(100px + env(safe-area-inset-top, 0px)) !important;
   margin: 0 !important;
   padding: 0 18px 10px !important;
   box-sizing: border-box !important;
@@ -127,17 +127,17 @@ html:has(body #root .dashboard .page-floating-header) body #root .dashboard .das
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .notifications-page,
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .goals-page {
   box-sizing: border-box !important;
-  padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
-  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-top: calc(100px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
 }
 html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
   box-sizing: border-box !important;
-  padding-top: calc(190px + env(safe-area-inset-top, 0px)) !important;
-  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-top: calc(1100px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
 }
 @media (max-width: 700px) {
   html:has(body #root .dashboard .page-floating-header) body #root .dashboard .daily-routine-page {
-    padding-top: calc(180px + env(safe-area-inset-top, 0px)) !important;
+    padding-top: calc(190px + env(safe-area-inset-top, 0px)) !important;
   }
 }
 
