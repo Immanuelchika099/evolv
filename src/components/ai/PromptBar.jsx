@@ -162,6 +162,40 @@ export default function PromptBar({
   const latest = useRef({});
   latest.current = { onSend, onStop, onAttach, onDictate, onEffortChange, onInputChange };
 
+
+  // Keep the fixed composer above the software keyboard on mobile.
+  // VisualViewport reports the actually visible area when the keyboard opens.
+  useEffect(() => {
+    const shell = rootRef.current?.closest('.ai-page')?.querySelector('.ai-promptbar-shell');
+    if (!shell) return undefined;
+    const viewport = window.visualViewport;
+    const updateKeyboardInset = () => {
+      const focused = document.activeElement === inputRef.current;
+      const inset = focused && viewport
+        ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+        : 0;
+      shell.style.setProperty('--ai-keyboard-inset', `${inset}px`);
+    };
+    const onFocusIn = event => {
+      if (event.target === inputRef.current) requestAnimationFrame(updateKeyboardInset);
+    };
+    const onFocusOut = () => requestAnimationFrame(updateKeyboardInset);
+    viewport?.addEventListener('resize', updateKeyboardInset);
+    viewport?.addEventListener('scroll', updateKeyboardInset);
+    window.addEventListener('resize', updateKeyboardInset);
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    updateKeyboardInset();
+    return () => {
+      viewport?.removeEventListener('resize', updateKeyboardInset);
+      viewport?.removeEventListener('scroll', updateKeyboardInset);
+      window.removeEventListener('resize', updateKeyboardInset);
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+      shell.style.removeProperty('--ai-keyboard-inset');
+    };
+  }, []);
+
   const [draft, setDraft] = useState('');
 
   useEffect(() => {
