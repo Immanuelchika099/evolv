@@ -441,7 +441,7 @@ export default function DailyRoutinePage({ pageProps }) {
       </section>
 
       <section className="routine-schedule-section">
-        <div className="routine-section-heading"><div><span className="routine-label">YOUR SCHEDULE</span><h2>Set your rhythm.</h2></div><div className="routine-schedule-actions"><span className="routine-saved-state">{saved ? <><Check size={13}/> Saved</> : null}</span><button type="button" className="routine-add-button" onClick={() => setShowAddRoutine(value => !value)}><span>{showAddRoutine ? 'Cancel' : 'Add routine'}</span>{showAddRoutine ? null : <span aria-hidden="true">+</span>}</button></div></div>
+        <div className="routine-section-heading"><div><h2>Your schedule</h2></div><div className="routine-schedule-actions"><span className="routine-saved-state">{saved ? <><Check size={13}/> Saved</> : null}</span><button type="button" className="routine-add-button" onClick={() => setShowAddRoutine(value => !value)}><span>{showAddRoutine ? 'Cancel' : 'Add routine'}</span>{showAddRoutine ? null : <span aria-hidden="true">+</span>}</button></div></div>
         {showAddRoutine && <form className="routine-add-form" onSubmit={addRoutine}>
           <label><span>What do you want to add?</span><input autoFocus value={newLabel} onChange={event => setNewLabel(event.target.value)} placeholder="e.g. Read for 20 minutes" maxLength={60} required /></label>
           <div className="routine-add-form-row"><label><span>Time</span><input type="time" value={newTime} onChange={event => setNewTime(event.target.value)} required /></label><label><span>Part of day</span><select value={newGroup} onChange={event => setNewGroup(event.target.value)}><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
@@ -491,11 +491,6 @@ export default function DailyRoutinePage({ pageProps }) {
         <div><span className="routine-label">NEXT UP</span><h2>{nextItem ? nextItem.label : 'Your schedule is clear.'}</h2><p>{nextItem ? new Date('2000-01-01T' + nextItem.time).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Enable a routine to get started.'}</p></div>
       </section>
 
-      <section className="routine-reminder-note">
-        <div className="routine-reminder-icon routine-float" aria-hidden="true">✨</div>
-        <div><strong>{notificationsEnabled ? 'Notifications are on' : 'Enable phone notifications'}</strong><p>{notificationsEnabled ? (Number(leadMinutes) === 0 ? 'You’ll be reminded at each scheduled routine time.' : `You’ll be reminded ${leadMinutes} ${Number(leadMinutes) === 1 ? 'minute' : 'minutes'} before enabled routines.`) : 'Turn them on in settings to receive routine reminders.'}</p></div>
-        <button type="button" onClick={() => goTo('profile')}>Settings <ChevronRight size={15}/></button>
-      </section>
     </div>
   )
 }
