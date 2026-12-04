@@ -578,3 +578,10 @@ html.ai-lock body {
     padding: .5rem .35rem;
   }
 }
+
+.evolv-ai-v2 .ai-history-sheet,
+.evolv-ai-v2 .ai-uploaded-files-list,
+.evolv-ai-v2 .ai-prompt-menu {
+  color: var(--ev-ink, #17171b);
+  background: #fff;
+}
