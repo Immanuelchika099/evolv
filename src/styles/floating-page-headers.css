@@ -329,7 +329,7 @@ html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-
   color: #17171B !important;
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-summary {
-  margin-top: 100px !important;
+  margin-top: 0 !important;
 }
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-summary,
 html:has(body > .profile-floating-header-portal) body #root .dashboard .profile-v2-stats,
