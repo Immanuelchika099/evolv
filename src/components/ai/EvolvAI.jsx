@@ -1523,7 +1523,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           onAdded={() => setPendingCalendarEvent(null)}
         />
       )}
-      </div>
       {error && <p className="auth-error" role="alert">{error}</p>}
       {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
@@ -1541,6 +1540,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
       </footer>}
+      </div>
     </section>
   ), document.body)
 
