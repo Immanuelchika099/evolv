@@ -326,7 +326,7 @@ html.ai-lock body {
   display: block;
   width: 12px;
   height: 12px;
-  margin: 14px 0 0;
+  margin: 0;
   border-radius: 50%;
   background: #111;
   animation: evolv-ai-v2-pulse 1s ease-in-out infinite;
