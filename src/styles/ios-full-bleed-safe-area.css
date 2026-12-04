@@ -80,7 +80,7 @@ body:has(#root .dashboard) #root {
   background: transparent !important;
 }
 
-body:has(#root .dashboard) .dashboard {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) {
   position: relative;
   min-height: 100vh !important;
   min-height: 100dvh !important;
@@ -101,7 +101,7 @@ body:has(#root .dashboard) .dashboard .dash-main::after {
   backdrop-filter: none !important;
 }
 
-body:has(#root .dashboard) .dashboard > .dash-main {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) > .dash-main {
   position: relative;
   z-index: 1;
   min-height: 100vh !important;
