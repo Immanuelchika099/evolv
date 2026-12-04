@@ -383,7 +383,34 @@ function useKeyboardViewport(pageRef) {
 
 function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentum = 0, logs = [], meals = [], definitions = [] }) {
   const pageRef = useRef(null)
+  const composerRef = useRef(null)
   const keyboardOpen = useKeyboardViewport(pageRef)
+
+  useEffect(() => {
+    const page = pageRef.current
+    const composer = composerRef.current
+    if (!page) return undefined
+
+    if (!composer) {
+      page.style.setProperty('--ai-composer-height', '0px')
+      return () => page.style.removeProperty('--ai-composer-height')
+    }
+
+    const measureComposer = () => {
+      page.style.setProperty('--ai-composer-height', `${Math.ceil(composer.getBoundingClientRect().height)}px`)
+    }
+
+    measureComposer()
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureComposer) : null
+    observer?.observe(composer)
+    window.addEventListener('resize', measureComposer)
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measureComposer)
+      page.style.removeProperty('--ai-composer-height')
+    }
+  }, [historyOpen])
   const firstName = String(profile?.first_name || profile?.full_name || profile?.name || '').trim().split(/\s+/)[0] || 'there'
   const [chatId, setChatId] = useState(() => {
     try {
@@ -1524,7 +1551,8 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         />
       )}
       {error && <p className="auth-error" role="alert">{error}</p>}
-      {!historyOpen && <footer className="evolv-ai-v2__composer">
+      </div>
+      {!historyOpen && <footer ref={composerRef} className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
           sources={[
@@ -1540,7 +1568,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
       </footer>}
-      </div>
     </section>
   ), document.body)
 
