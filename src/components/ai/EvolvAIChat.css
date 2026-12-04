@@ -558,7 +558,7 @@ html.ai-lock body {
 }
 
 @media (max-width: 480px) {
-  .panel-page.evolv-ai-v2 {
+  .evolv-ai-v2 {
     --ai-gutter: 20px;
   }
 
