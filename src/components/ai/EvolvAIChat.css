@@ -391,7 +391,7 @@ html.ai-lock body {
   pointer-events: auto;
 }
 
-.evolv-ai-v2__composer .ai-input-card .prompt-bar__field {
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card {
   padding: 12px 14px 10px !important;
   border: 1px solid rgba(17,17,20,.09) !important;
   border-radius: 24px !important;
@@ -399,9 +399,9 @@ html.ai-lock body {
   box-shadow: 0 7px 24px rgba(17,17,20,.085), 0 0 0 .5px rgba(17,17,20,.035) !important;
 }
 
-.evolv-ai-v2__composer .ai-input-card .prompt-bar__input,
-.evolv-ai-v2__composer .ai-input-card .prompt-bar__input:focus,
-.evolv-ai-v2__composer .ai-input-card .prompt-bar__input:focus-visible {
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input,
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input:focus,
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input:focus-visible {
   min-height: 24px !important;
   padding: 0 !important;
   border: 0 !important;
@@ -415,7 +415,7 @@ html.ai-lock body {
   line-height: 1.4 !important;
 }
 
-.evolv-ai-v2__composer .ai-input-card .prompt-bar__input::placeholder {
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input::placeholder {
   color: #8e8e93 !important;
   -webkit-text-fill-color: #8e8e93 !important;
   opacity: 1 !important;
