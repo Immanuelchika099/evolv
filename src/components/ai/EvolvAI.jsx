@@ -335,12 +335,13 @@ function useKeyboardViewport(pageRef) {
       if (!viewport) return
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
-        const nextHeight = `${viewport.height}px`
-        if (page.style.getPropertyValue('--ai-vh') !== nextHeight) {
-          page.style.setProperty('--ai-vh', nextHeight)
+        const keyboardInset = Math.max(0, window.innerHeight - viewport.height)
+        const nextInset = `${keyboardInset}px`
+        if (page.style.getPropertyValue('--ai-keyboard-inset') !== nextInset) {
+          page.style.setProperty('--ai-keyboard-inset', nextInset)
         }
 
-        const nextKeyboardState = window.innerHeight - viewport.height > 120
+        const nextKeyboardState = keyboardInset > 120
         setKeyboardOpen(current => current === nextKeyboardState ? current : nextKeyboardState)
       })
     }
@@ -349,8 +350,7 @@ function useKeyboardViewport(pageRef) {
       applyViewportHeight()
       viewport.addEventListener('resize', applyViewportHeight)
     } else {
-      const fallbackHeight = `${window.innerHeight}px`
-      page.style.setProperty('--ai-vh', fallbackHeight)
+      page.style.setProperty('--ai-keyboard-inset', '0px')
     }
 
     return () => {
@@ -358,7 +358,7 @@ function useKeyboardViewport(pageRef) {
       if (viewport) {
         viewport.removeEventListener('resize', applyViewportHeight)
       }
-      page.style.removeProperty('--ai-vh')
+      page.style.removeProperty('--ai-keyboard-inset')
       page.style.removeProperty('--ai-page-bottom-color')
     }
   }, [pageRef])
