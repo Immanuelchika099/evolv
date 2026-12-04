@@ -1609,10 +1609,6 @@ body,
   box-shadow: none !important;
 }
 
-/* Profile page top clearance. Safe-area is included once; keep the first card closer to the top. */
-.dashboard:not(.dashboard-ai-active) .panel-page.settings-page {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 80px) !important;
-}
 
 
 /* EVOLV dashboard accent unification: use the auth screen's exact signature lime. */
