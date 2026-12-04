@@ -138,7 +138,10 @@
 
 .evolv-ai-v2__scroll {
   position: absolute;
-  inset: calc(env(safe-area-inset-top, 0px) + var(--ai-topbar-h)) 0 var(--ai-composer-height, 0px);
+  top: calc(env(safe-area-inset-top, 0px) + 54px);
+  right: 0;
+  bottom: var(--ai-composer-height, 0px);
+  left: 0;
   min-width: 0;
   min-height: 0;
   width: 100%;
@@ -452,26 +455,14 @@
   width: 100%;
   padding: 6px var(--ai-gutter) calc(env(safe-area-inset-bottom, 0px) + 10px);
   box-sizing: border-box;
-  background: var(--ai-page-bottom-color, var(--evolv-page-canvas, var(--app-bg, #f2f2f7)));
+  background: transparent;
+  background-image: none;
   box-shadow: none;
 }
 
 .evolv-ai-v2__composer::before {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  z-index: 0;
-  height: var(--ai-composer-fade);
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    var(--ai-page-bottom-color, var(--evolv-page-canvas, var(--app-bg, #f2f2f7))) 0%,
-    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 85%, transparent) 30%,
-    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 40%, transparent) 68%,
-    transparent 100%
-  );
+  content: none;
+  display: none;
 }
 
 .evolv-ai-v2__composer .prompt-bar {
