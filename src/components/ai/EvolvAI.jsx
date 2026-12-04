@@ -185,7 +185,7 @@ function AssistantMessageContent({ content, typing = false }) {
 }
 
 import {
-  History, Plus, MoreHorizontal, X, Copy, Volume2, VolumeX, Share2, ArrowDown, Pencil, PanelLeftOpen,
+  History, Plus, MoreHorizontal, X, Copy, Volume2, VolumeX, Share2, ArrowDown, ArrowLeft, Pencil,
   Check, Search, Files, Dumbbell, ArrowRight
 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
@@ -300,36 +300,60 @@ function WorkoutLoggedCard({ workout }) {
   )
 }
 
-function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentum = 0, logs = [], meals = [], definitions = [] }) {
-  // Match the app canvas to the *visible* viewport. On phones, the visual viewport
-  // shrinks when the keyboard opens. Keep one source of truth for that height and
-  // position the composer inside this canvas instead of adding a second keyboard offset.
+function useKeyboardViewport(pageRef) {
+  const [keyboardOpen, setKeyboardOpen] = useState(false)
+
   useEffect(() => {
+    const viewport = window.visualViewport
+    const page = pageRef.current
+    if (!viewport || !page) return undefined
+
     const root = document.documentElement
+    root.classList.add('ai-lock')
+    let frame = 0
+
     const updateViewport = () => {
-      const viewport = window.visualViewport
-      const height = viewport?.height || window.innerHeight || document.documentElement.clientHeight
-      const top = viewport?.offsetTop || 0
-      if (height > 0) root.style.setProperty('--evolv-ai-viewport-height', `${Math.round(height)}px`)
-      root.style.setProperty('--evolv-ai-viewport-top', `${Math.round(top)}px`)
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        page.style.setProperty('--ai-page-height', `${viewport.height}px`)
+        page.style.setProperty('--ai-page-top', `${viewport.offsetTop}px`)
+        setKeyboardOpen(window.innerHeight - viewport.height > 120)
+
+        const dashboard = page.closest('.dashboard')
+        const surface = dashboard ? window.getComputedStyle(dashboard).backgroundColor : ''
+        if (surface && surface !== 'rgba(0, 0, 0, 0)' && surface !== 'transparent') {
+          page.style.setProperty('--ai-page-bottom-color', surface)
+        }
+
+        if (window.scrollY !== 0) window.scrollTo(0, 0)
+      })
     }
 
     updateViewport()
+    viewport.addEventListener('resize', updateViewport)
+    viewport.addEventListener('scroll', updateViewport)
     window.addEventListener('resize', updateViewport)
     window.addEventListener('orientationchange', updateViewport)
-    window.visualViewport?.addEventListener('resize', updateViewport)
-    window.visualViewport?.addEventListener('scroll', updateViewport)
 
     return () => {
+      window.cancelAnimationFrame(frame)
+      viewport.removeEventListener('resize', updateViewport)
+      viewport.removeEventListener('scroll', updateViewport)
       window.removeEventListener('resize', updateViewport)
       window.removeEventListener('orientationchange', updateViewport)
-      window.visualViewport?.removeEventListener('resize', updateViewport)
-      window.visualViewport?.removeEventListener('scroll', updateViewport)
-      root.style.removeProperty('--evolv-ai-viewport-height')
-      root.style.removeProperty('--evolv-ai-viewport-top')
+      root.classList.remove('ai-lock')
+      page.style.removeProperty('--ai-page-height')
+      page.style.removeProperty('--ai-page-top')
+      page.style.removeProperty('--ai-page-bottom-color')
     }
-  }, [])
+  }, [pageRef])
 
+  return keyboardOpen
+}
+
+function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentum = 0, logs = [], meals = [], definitions = [] }) {
+  const pageRef = useRef(null)
+  const keyboardOpen = useKeyboardViewport(pageRef)
   const firstName = String(profile?.first_name || profile?.full_name || profile?.name || '').trim().split(/\s+/)[0] || 'there'
   const [chatId, setChatId] = useState(() => {
     try {
@@ -1299,10 +1323,10 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   }
 
   return (
-    <section className="panel-page evolv-ai-v2">
+    <section ref={pageRef} className={`panel-page evolv-ai-v2${keyboardOpen ? " is-keyboard" : ""}`}>
       <header className="evolv-ai-v2__topbar">
         <div className="evolv-ai-v2__control">
-          <button type="button" className="evolv-ai-v2__control-button" onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))} aria-label="Open menu" title="Open menu"><PanelLeftOpen size={21} strokeWidth={1.8}/></button>
+          <button type="button" className="evolv-ai-v2__control-button" onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))} aria-label="Back to dashboard" title="Back to dashboard"><ArrowLeft size={21} strokeWidth={1.8}/></button>
         </div>
         <div className="evolv-ai-v2__control">
           <button type="button" className="evolv-ai-v2__control-button" onClick={startNewChat} aria-label="New chat" title="New chat"><Plus size={21} strokeWidth={1.8}/></button>
@@ -1443,9 +1467,9 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
               {message.role === 'assistant' && message.workout && <WorkoutLoggedCard workout={message.workout}/>}
               {message.role === 'user' && message.content && <button type="button" className="ai-user-message-menu-trigger" aria-label="More options for your message" title="More options" onClick={event => openPromptMenu(event,message,index)}><MoreHorizontal size={19}/></button>}
               {message.role === 'assistant' && !isTypingMessage && message.content && <div className="ai-message-actions" aria-label="Message actions">
-                <button type="button" onClick={() => copyMessage(message.content,messageKey)} aria-label={copiedMessage === messageKey ? 'Copied' : 'Copy message'} title="Copy">{copiedMessage === messageKey ? <Check size={13}/> : <Copy size={13}/>}</button>
-                <button type="button" onClick={() => speakMessage(message.content,messageKey)} aria-label={speakingMessage === messageKey ? 'Stop speaking' : 'Read aloud'} title="Listen">{speakingMessage === messageKey ? <VolumeX size={13}/> : <Volume2 size={13}/>}</button>
-                <button type="button" onClick={() => shareMessage(message.content,messageKey)} aria-label="Share message" title="Share"><Share2 size={13}/></button>
+                <button type="button" onClick={() => copyMessage(message.content,messageKey)} aria-label={copiedMessage === messageKey ? 'Copied' : 'Copy message'} title="Copy">{copiedMessage === messageKey ? <Check size={13}/> : <Copy size={19}/>}</button>
+                <button type="button" onClick={() => speakMessage(message.content,messageKey)} aria-label={speakingMessage === messageKey ? 'Stop speaking' : 'Read aloud'} title="Listen">{speakingMessage === messageKey ? <VolumeX size={19}/> : <Volume2 size={19}/>}</button>
+                <button type="button" onClick={() => shareMessage(message.content,messageKey)} aria-label="Share message" title="Share"><Share2 size={19}/></button>
               </div>}
             </article>
           })}
@@ -1456,7 +1480,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
               <button type="button" role="menuitem" onClick={() => runPromptAction('share')}><Share2 size={16}/><span>Share prompt</span></button>
             </div>
           </div>}
-          {sending && !typing && <article className="evolv-ai-v2__message evolv-ai-v2__message--assistant"><span className="evolv-ai-v2__typing" role="status" aria-label="EVOLV is thinking"/></article>}
+          {sending && !typing && <article className="evolv-ai-v2__message evolv-ai-v2__message--assistant evolv-ai-v2__message--thinking"><span className="evolv-ai-v2__typing" role="status" aria-label="EVOLV is thinking"/></article>}
           <div ref={bottomRef}/>
         </div>
         {showScrollToBottom && messages.length > 0 && <button type="button" className="evolv-ai-v2__scroll-latest" aria-label="Scroll to latest messages" title="Latest messages" onClick={() => {const node=messagesRef.current;if(!node)return;shouldAutoScrollRef.current=true;node.scrollTo({top:node.scrollHeight,behavior:'smooth'})}}><ArrowDown size={19} strokeWidth={2.2}/></button>}
@@ -1479,6 +1503,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           models={[{ key: 'nova-3', name: 'Nova 3', tag: 'Flagship' },{ key: 'nova-mini', name: 'Nova Mini', tag: 'Fast' }]}
           efforts={['Low','Medium','High']} busy={sending} onSend={sendMessage} onStop={stopSending} onAttach={pickFiles}
           onInputChange={value => setHasStartedTyping(Boolean(String(value || '').length))} onDictate={transcribe}
+          fieldClassName="ai-input-card"
           background="#ffffff" color="#24242a" menuBackground="#ffffff" sparkColor="var(--color-accent-blue)"
           sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
