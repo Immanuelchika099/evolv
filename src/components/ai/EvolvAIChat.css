@@ -456,13 +456,28 @@
   padding: 6px var(--ai-gutter) calc(env(safe-area-inset-bottom, 0px) + 10px);
   box-sizing: border-box;
   background: transparent;
-  background-image: none;
   box-shadow: none;
 }
 
 .evolv-ai-v2__composer::before {
-  content: none;
-  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 124px;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 242, 247, 0) 0%,
+    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 76%, transparent) 54%,
+    var(--ai-page-bottom-color, #f2f2f7) 100%
+  );
+}
+
+.evolv-ai-v2.is-keyboard .evolv-ai-v2__composer {
+  padding-bottom: 8px;
 }
 
 .evolv-ai-v2__composer .prompt-bar {
