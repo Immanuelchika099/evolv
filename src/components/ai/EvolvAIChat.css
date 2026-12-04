@@ -616,3 +616,9 @@ html.ai-lock body {
   color: var(--ev-ink, #17171b);
   background: #fff;
 }
+
+
+/* The AI view is portaled to body; keep it hidden unless the AI route owns the viewport lock. */
+html:not(.ai-lock) body > .evolv-ai-v2 {
+  display: none;
+}
