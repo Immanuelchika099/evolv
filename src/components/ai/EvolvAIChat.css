@@ -67,6 +67,15 @@ html.ai-lock body {
   background: none !important;
   background-color: transparent !important;
   background-image: none !important;
+  border-radius: 0;
+  transform: none;
+  filter: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  will-change: auto;
+  contain: none;
+  perspective: none;
+  overflow: visible;
 }
 
 .evolv-ai-v2__topbar {
