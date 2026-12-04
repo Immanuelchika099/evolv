@@ -324,7 +324,6 @@ html body #root .dashboard-profile-active .profile-v2 {
   width: 100% !important;
   max-width: 720px !important;
   margin: 0 auto !important;
-  padding-top: calc(90px + env(safe-area-inset-top, 0px)) !important;
   padding-left: 18px !important;
   padding-right: 18px !important;
   color: #111114 !important;
