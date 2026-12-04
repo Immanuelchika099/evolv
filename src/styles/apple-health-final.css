@@ -312,7 +312,6 @@ body { overflow-x: clip; }
 .dashboard .daily-routine-page .routine-insight-icon { background: #f2f2f7 !important; border: 0 !important; color: #55555d !important; }
 
 /* Profile */
-.dashboard .profile-v2 { padding-top: 16px !important; }
 .dashboard .profile-v2 .profile-v2-top-scrim { display: none !important; }
 .dashboard .profile-v2 .profile-v2-topbar { padding: 4px 0 18px; }
 .dashboard .profile-v2 .profile-v2-title { color: #111114 !important; font-size: 28px; font-weight: 850; }
@@ -696,10 +695,6 @@ html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .hs-hom
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) :is(.panel-page,.goals-page,.progress-page,.settings-page,.profile-page,.notifications-page,.area-page) {
   padding-top: calc(env(safe-area-inset-top, 0px) + 34px) !important;
-}
-/* Profile page: one source of truth for the first card's top spacing. */
-html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .profile-v2 {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 100px) !important;
 }
 html[data-theme="light"] body #root .dashboard:not(.dashboard-ai-active) .daily-routine-page {
   padding-top: calc(env(safe-area-inset-top, 0px) + 90px) !important;
