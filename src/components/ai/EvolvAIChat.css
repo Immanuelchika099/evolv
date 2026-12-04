@@ -57,15 +57,15 @@ html.ai-lock body {
    to body. display:contents adds no containing block or painted surface. */
 .evolv-ai-v2__dashboard-scope.dashboard.dashboard-ai-active {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   margin: 0;
   padding: 0;
-  position: static;
+  position: relative;
   isolation: auto;
   background: none !important;
   background-color: transparent !important;
@@ -78,7 +78,7 @@ html.ai-lock body {
   will-change: auto;
   contain: none;
   perspective: none;
-  overflow: visible;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
@@ -165,7 +165,7 @@ html.ai-lock body {
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: calc(env(safe-area-inset-top, 0px) + var(--ai-topbar-h) + 10px) var(--ai-gutter) 20px;
+  padding: calc(env(safe-area-inset-top, 0px) + 54px) var(--ai-gutter) calc(var(--ai-composer-height, 0px) + 20px);
   box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -462,10 +462,12 @@ html.ai-lock body {
 }
 
 .evolv-ai-v2__composer {
-  position: relative;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 30;
-  flex: 0 0 auto;
-  margin: auto 0 0;
+  margin: 0;
   width: 100%;
   padding: 6px var(--ai-gutter) calc(env(safe-area-inset-bottom, 0px) + 10px);
   box-sizing: border-box;
