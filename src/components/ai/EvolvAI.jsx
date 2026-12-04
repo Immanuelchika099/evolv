@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 
 function renderInlineMarkdown(text, keyPrefix = 'inline') {
   const parts = String(text || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*|\`[^\`]+\`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<]+)/g)
@@ -308,9 +307,7 @@ function useKeyboardViewport(pageRef) {
     const page = pageRef.current
     if (!page) return undefined
 
-    const root = document.documentElement
     const viewport = window.visualViewport
-    root.classList.add('ai-lock')
 
     // Read the existing dashboard canvas without painting a new page background.
     const dashboard = document.querySelector('#root .dashboard.dashboard-ai-active')
@@ -361,7 +358,6 @@ function useKeyboardViewport(pageRef) {
       if (viewport) {
         viewport.removeEventListener('resize', applyViewportHeight)
       }
-      root.classList.remove('ai-lock')
       page.style.removeProperty('--ai-vh')
       page.style.removeProperty('--ai-page-bottom-color')
     }
@@ -1368,7 +1364,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
     setTyping(false)
   }
 
-  return createPortal((
+  return (
     <section ref={pageRef} className={`evolv-ai-v2${keyboardOpen ? " is-keyboard" : ""}`}>
       <div className="dashboard dashboard-ai-active evolv-ai-v2__dashboard-scope">
       <header className="evolv-ai-v2__topbar">
@@ -1558,7 +1554,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         />
       </footer>}
     </section>
-  ), document.body)
+  )
 
 }
 
