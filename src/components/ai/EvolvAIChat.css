@@ -1,4 +1,24 @@
 /* EVOLV AI v2 — contained dashboard layout. Only the conversation pane scrolls. */
+/* The AI route owns the full viewport; the outer dashboard and body do not scroll. */
+.dashboard.dashboard-ai-active {
+  display: flex;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dashboard.dashboard-ai-active > .dash-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+}
+
 .evolv-ai-v2 {
   z-index: 1;
   isolation: isolate;
