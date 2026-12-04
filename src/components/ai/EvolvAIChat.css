@@ -56,14 +56,17 @@ html.ai-lock body {
 /* Keep dashboard-scoped AI overlays styled after the fixed page is portaled
    to body. display:contents adds no containing block or painted surface. */
 .evolv-ai-v2__dashboard-scope.dashboard.dashboard-ai-active {
-  display: contents;
-  position: static;
-  isolation: auto;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
   min-height: 0;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   margin: 0;
   padding: 0;
+  position: static;
+  isolation: auto;
   background: none !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -76,6 +79,7 @@ html.ai-lock body {
   contain: none;
   perspective: none;
   overflow: visible;
+  box-sizing: border-box;
 }
 
 .evolv-ai-v2__topbar {
@@ -460,7 +464,8 @@ html.ai-lock body {
 .evolv-ai-v2__composer {
   position: relative;
   z-index: 30;
-  flex: none;
+  flex: 0 0 auto;
+  margin-top: auto;
   width: 100%;
   margin: 0;
   padding: 6px var(--ai-gutter) calc(env(safe-area-inset-bottom, 0px) + 10px);
