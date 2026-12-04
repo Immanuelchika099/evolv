@@ -1366,7 +1366,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
 
   return (
     <section ref={pageRef} className={`evolv-ai-v2${keyboardOpen ? " is-keyboard" : ""}`}>
-      <div className="dashboard dashboard-ai-active evolv-ai-v2__dashboard-scope">
       <header className="evolv-ai-v2__topbar">
         <div className="evolv-ai-v2__control">
           <button type="button" className="evolv-ai-v2__control-button" onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))} aria-label="Back to dashboard" title="Back to dashboard"><ArrowLeft size={21} strokeWidth={1.8}/></button>
@@ -1536,7 +1535,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         />
       )}
       {error && <p className="auth-error" role="alert">{error}</p>}
-      </div>
       {!historyOpen && <footer ref={composerRef} className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
