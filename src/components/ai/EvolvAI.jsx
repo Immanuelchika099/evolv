@@ -1524,6 +1524,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         />
       )}
       </div>
+      {error && <p className="auth-error" role="alert">{error}</p>}
       {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
@@ -1540,7 +1541,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
       </footer>}
-      {error && <p className="auth-error" role="alert">{error}</p>}
     </section>
   ), document.body)
 
