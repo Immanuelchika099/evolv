@@ -143,7 +143,8 @@ export default function PromptBar({
   squash = 0.12,
   tilt = 8,
   pressScale = 0.96,
-  className = ''
+  className = '',
+  fieldClassName = ''
 }) {
   const reduce = useReducedMotion();
   const rootRef = useRef(null);
@@ -715,7 +716,7 @@ export default function PromptBar({
       ) : null}
 
       <div
-        className="prompt-bar__field"
+        className={`prompt-bar__field${fieldClassName ? ` ${fieldClassName}` : ""}`}
         role="presentation"
         data-max={maxed ? '' : undefined}
         onPointerDown={e => {
