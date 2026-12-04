@@ -335,7 +335,7 @@ function useKeyboardViewport(pageRef) {
       if (!viewport) return
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
-        const keyboardInset = Math.max(0, window.innerHeight - viewport.height)
+        const keyboardInset = Math.max(0, window.innerHeight - (viewport.offsetTop + viewport.height))
         const nextInset = `${keyboardInset}px`
         if (page.style.getPropertyValue('--ai-keyboard-inset') !== nextInset) {
           page.style.setProperty('--ai-keyboard-inset', nextInset)
