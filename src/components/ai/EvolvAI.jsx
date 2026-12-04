@@ -1468,7 +1468,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
               {message.role === 'assistant' && message.workout && <WorkoutLoggedCard workout={message.workout}/>}
               {message.role === 'user' && message.content && <button type="button" className="ai-user-message-menu-trigger" aria-label="More options for your message" title="More options" onClick={event => openPromptMenu(event,message,index)}><MoreHorizontal size={19}/></button>}
               {message.role === 'assistant' && !isTypingMessage && message.content && <div className="ai-message-actions" aria-label="Message actions">
-                <button type="button" onClick={() => copyMessage(message.content,messageKey)} aria-label={copiedMessage === messageKey ? 'Copied' : 'Copy message'} title="Copy">{copiedMessage === messageKey ? <Check size={13}/> : <Copy size={19}/>}</button>
+                <button type="button" onClick={() => copyMessage(message.content,messageKey)} aria-label={copiedMessage === messageKey ? 'Copied' : 'Copy message'} title="Copy">{copiedMessage === messageKey ? <Check size={19}/> : <Copy size={19}/>}</button>
                 <button type="button" onClick={() => speakMessage(message.content,messageKey)} aria-label={speakingMessage === messageKey ? 'Stop speaking' : 'Read aloud'} title="Listen">{speakingMessage === messageKey ? <VolumeX size={19}/> : <Volume2 size={19}/>}</button>
                 <button type="button" onClick={() => shareMessage(message.content,messageKey)} aria-label="Share message" title="Share"><Share2 size={19}/></button>
               </div>}
