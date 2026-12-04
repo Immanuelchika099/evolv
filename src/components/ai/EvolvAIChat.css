@@ -51,6 +51,23 @@ html.ai-lock body {
   -webkit-text-size-adjust: 100%;
 }
 
+
+/* Keep dashboard-scoped AI overlays styled after the fixed page is portaled
+   to body. display:contents adds no containing block or painted surface. */
+.evolv-ai-v2__dashboard-scope.dashboard.dashboard-ai-active {
+  display: contents;
+  position: static;
+  isolation: auto;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
 .evolv-ai-v2__topbar {
   position: absolute;
   inset: 0 0 auto;
