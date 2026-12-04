@@ -333,7 +333,6 @@ function useKeyboardViewport(pageRef) {
     if (sampledSurface) page.style.setProperty('--ai-page-bottom-color', sampledSurface)
 
     let frame = 0
-    let scrollTimer = 0
 
     const applyViewportHeight = () => {
       if (!viewport) return
@@ -349,17 +348,9 @@ function useKeyboardViewport(pageRef) {
       })
     }
 
-    const correctViewportScroll = () => {
-      window.clearTimeout(scrollTimer)
-      scrollTimer = window.setTimeout(() => {
-        if (viewport.offsetTop > 1) window.scrollTo(0, 0)
-      }, 150)
-    }
-
     if (viewport) {
       applyViewportHeight()
       viewport.addEventListener('resize', applyViewportHeight)
-      viewport.addEventListener('scroll', correctViewportScroll)
     } else {
       const fallbackHeight = `${window.innerHeight}px`
       page.style.setProperty('--ai-vh', fallbackHeight)
@@ -367,10 +358,8 @@ function useKeyboardViewport(pageRef) {
 
     return () => {
       window.cancelAnimationFrame(frame)
-      window.clearTimeout(scrollTimer)
       if (viewport) {
         viewport.removeEventListener('resize', applyViewportHeight)
-        viewport.removeEventListener('scroll', correctViewportScroll)
       }
       root.classList.remove('ai-lock')
       page.style.removeProperty('--ai-vh')
