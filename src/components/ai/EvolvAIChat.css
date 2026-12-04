@@ -62,7 +62,7 @@ html.ai-lock body {
   min-width: 0;
   min-height: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
   margin: 0;
   padding: 0;
   position: static;
@@ -465,9 +465,8 @@ html.ai-lock body {
   position: relative;
   z-index: 30;
   flex: 0 0 auto;
-  margin-top: auto;
+  margin: auto 0 0;
   width: 100%;
-  margin: 0;
   padding: 6px var(--ai-gutter) calc(env(safe-area-inset-bottom, 0px) + 10px);
   box-sizing: border-box;
   background: var(--ai-page-bottom-color, var(--evolv-page-canvas, var(--app-bg, #f2f2f7)));
@@ -616,4 +615,10 @@ html.ai-lock body {
 .evolv-ai-v2 .ai-prompt-menu {
   color: var(--ev-ink, #17171b);
   background: #fff;
+}
+
+
+/* The AI view is portaled to body; keep it hidden unless the AI route owns the viewport lock. */
+html:not(.ai-lock) body > .evolv-ai-v2 {
+  display: none;
 }
