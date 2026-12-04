@@ -16,6 +16,7 @@ html.ai-lock body {
 }
 
 .evolv-ai-v2 {
+  z-index: 100001;
   --ai-text: #111111;
   --ai-muted: #6b6b70;
   --ai-bubble: #ececec;
