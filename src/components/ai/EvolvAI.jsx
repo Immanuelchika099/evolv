@@ -190,7 +190,7 @@ import {
 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import PromptBar from './PromptBar'
-import './EvolvAIFixes.css'
+import './EvolvAIChat.css'
 import { Attachment01Icon, Globe02Icon } from '@hugeicons/core-free-icons'
 
 function EvolvCalendarBridge({ event, onCancel, onAdded }) {
@@ -634,7 +634,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   function findMatchingMessage() {
     const query = chatSearch.trim().toLowerCase()
     if (!query) return
-    const nodes = Array.from(messagesRef.current?.querySelectorAll('.ai-message') || [])
+    const nodes = Array.from(messagesRef.current?.querySelectorAll('.evolv-ai-v2__message') || [])
     const match = nodes.find(node => node.textContent?.toLowerCase().includes(query))
     if (match) {
       match.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -1299,85 +1299,39 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   }
 
   return (
-    <section className="panel-page ai-page">
-      <div className="ai-topbar">
-        <button
-          className="ai-mobile-navigation-button"
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))}
-          aria-label="Open dashboard navigation"
-          title="Dashboard navigation"
-        >
-          <PanelLeftOpen size={20} />
-        </button>
-        <button
-          className="ai-history-button"
-          type="button"
-          onClick={openChatHistory}
-          aria-label={historyOpen ? "Close chat history" : "Open chat history"}
-          title="Chat history"
-        >
-          <History size={20} />
-        </button>
-
-        <div className="ai-topbar-actions">
-          <button className="ai-new-chat" type="button" onClick={startNewChat} aria-label="Start a new chat">
-            <Plus size={17} />
-            <span>New chat</span>
-          </button>
-          <div className="ai-more-native-wrap">
-            <button
-              className="ai-more-button"
-              type="button"
-              aria-label="More chat options"
-              onClick={() => {
-                const select = chatOptionsSelectRef.current
-                if (!select) return
-                try {
-                  if (typeof select.showPicker === 'function') select.showPicker()
-                  else { select.focus(); select.click() }
-                } catch {
-                  select.focus()
-                  select.click()
-                }
-              }}
-            >
-              <MoreHorizontal size={20} aria-hidden="true" />
-            </button>
-            <select
-              ref={chatOptionsSelectRef}
-              className="ai-more-native-select"
-              aria-label="Chat options"
-              value=""
-              onChange={event => {
-                const action = event.target.value
-                if (action === 'share') void shareCurrentChat()
-                if (action === 'pin') togglePinCurrentChat()
-                if (action === 'project') addCurrentChatToProject()
-                if (action === 'files') setUploadedFilesOpen(true)
-                if (action === 'find') { setFindInChat(true); setChatSearch('') }
-                if (action === 'archive') archiveCurrentChat()
-                if (action === 'delete') void deleteCurrentChat()
-                event.target.value = ''
-              }}
-            >
-              <option value="" disabled>More options</option>
-              <option value="share">Share chat</option>
-              <option value="pin">{pinnedChat.includes(chatId) ? 'Unpin chat' : 'Pin chat'}</option>
-              <option value="project">Add to project</option>
-              <option value="files">Uploaded files</option>
-              <option value="find">Find in chat</option>
-              <option value="archive">Archive chat</option>
-              <option value="delete">Delete chat</option>
+    <section className="panel-page evolv-ai-v2">
+      <header className="evolv-ai-v2__topbar">
+        <div className="evolv-ai-v2__control">
+          <button type="button" className="evolv-ai-v2__control-button" onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))} aria-label="Open menu" title="Open menu"><PanelLeftOpen size={21} strokeWidth={1.8}/></button>
+        </div>
+        <div className="evolv-ai-v2__control">
+          <button type="button" className="evolv-ai-v2__control-button" onClick={startNewChat} aria-label="New chat" title="New chat"><Plus size={21} strokeWidth={1.8}/></button>
+          <div className="evolv-ai-v2__more-wrap">
+            <button type="button" className="evolv-ai-v2__control-button" aria-label="More options" title="More options" onClick={() => {
+              const select = chatOptionsSelectRef.current
+              if (!select) return
+              try { if (typeof select.showPicker === 'function') select.showPicker(); else { select.focus(); select.click() } }
+              catch { select.focus(); select.click() }
+            }}><MoreHorizontal size={21}/></button>
+            <select ref={chatOptionsSelectRef} className="ai-more-native-select" aria-label="Chat options" value="" onChange={event => {
+              const action = event.target.value
+              if (action === 'history') openChatHistory()
+              if (action === 'share') void shareCurrentChat()
+              if (action === 'pin') togglePinCurrentChat()
+              if (action === 'project') addCurrentChatToProject()
+              if (action === 'files') setUploadedFilesOpen(true)
+              if (action === 'find') { setFindInChat(true); setChatSearch('') }
+              if (action === 'archive') archiveCurrentChat()
+              if (action === 'delete') void deleteCurrentChat()
+              event.target.value = ''
+            }}>
+              <option value="" disabled>More options</option><option value="history">Chat history</option><option value="share">Share chat</option>
+              <option value="pin">{pinnedChat.includes(chatId) ? 'Unpin chat' : 'Pin chat'}</option><option value="project">Add to project</option>
+              <option value="files">Uploaded files</option><option value="find">Find in chat</option><option value="archive">Archive chat</option><option value="delete">Delete chat</option>
             </select>
-          </div>        </div>
-      </div>
-      <div className="ai-top-progressive-blur" aria-hidden="true">
-        <span className="ai-top-blur-layer ai-top-blur-layer-1" />
-        <span className="ai-top-blur-layer ai-top-blur-layer-2" />
-        <span className="ai-top-blur-layer ai-top-blur-layer-3" />
-        <span className="ai-top-blur-layer ai-top-blur-layer-4" />
-      </div>
+          </div>
+        </div>
+      </header>
       {findInChat && (<form className="ai-chat-find-panel" onSubmit={event => { event.preventDefault(); findMatchingMessage(); }}><input autoFocus value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Find in this chat…" aria-label="Find in this chat" /><button type="submit" aria-label="Find next"><Search size={15} /></button><button type="button" aria-label="Close find in chat" onClick={() => { setFindInChat(false); setChatSearch(""); }}><X size={15} /></button></form>)}
       {uploadedFilesOpen && (
         <div className="ai-uploaded-files-overlay" role="dialog" aria-modal="true" aria-label="Uploaded files" onMouseDown={event => { if (event.target === event.currentTarget) setUploadedFilesOpen(false) }}>
@@ -1477,118 +1431,36 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           </section>
         </div>
       )}
-      <div className={`ai-chat ${messages.length ? 'has-messages' : 'is-empty'}`}>
-        {!messages.length && !hasStartedTyping && (
-          <div className="ai-empty ai-welcome" aria-label={`Welcome, ${firstName}`}>
-            <h3>
-              <span>Welcome</span><strong>{firstName}</strong>
-            </h3>
-          </div>
-        )}
-        <div className="ai-messages" ref={messagesRef} tabIndex="-1">
+      <main className="evolv-ai-v2__scroll" ref={messagesRef} tabIndex="-1">
+        <div className="evolv-ai-v2__thread">
+          {!messages.length && !hasStartedTyping && <div className="evolv-ai-v2__welcome" aria-label={`Welcome, ${firstName}`}><h3><span>Welcome</span><strong>{firstName}</strong></h3></div>}
           {messages.filter(message => !message.hidden).map((message, index, visibleMessages) => {
             const messageKey = String(message.id || index)
             const isTypingMessage = message.role === 'assistant' && typing && index === visibleMessages.length - 1
-            return (
-              <div
-                className={`ai-message ${message.role}`}
-                key={messageKey}
-              >
-                <span className="ai-message-role">{message.role === 'assistant' ? 'EVOLV' : 'YOU'}</span>
-                {message.role === 'user' && message.attachments?.length ? (
-                  <div className="ai-message-attachments">
-                    {message.attachments.map((attachment, attachmentIndex) => (
-                      <div className="ai-message-image" key={`${attachment.name || 'image'}-${attachmentIndex}`}>
-                        <img src={attachment.data} alt={attachment.name || 'Attached image'} />
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-                {message.content ? (message.role === 'assistant' ? <AssistantMessageContent content={message.content} typing={isTypingMessage} /> : <p>{message.content}</p>) : null}
-                {message.role === 'assistant' && message.workout && <WorkoutLoggedCard workout={message.workout} />}
-                {message.role === 'user' && message.content && (
-                  <button
-                    type="button"
-                    className="ai-user-message-menu-trigger"
-                    aria-label="More options for your message"
-                    title="More options"
-                    onClick={event => openPromptMenu(event, message, index)}
-                  >
-                    <MoreHorizontal size={19} aria-hidden="true" />
-                  </button>
-                )}
-                {message.role === 'assistant' && !isTypingMessage && message.content && (
-                  <div className="ai-message-actions" aria-label="Message actions">
-                    <button type="button" onClick={() => copyMessage(message.content, messageKey)} aria-label={copiedMessage === messageKey ? 'Copied' : 'Copy message'} title={copiedMessage === messageKey ? 'Copied' : 'Copy'}>
-                      {copiedMessage === messageKey ? <Check size={13} /> : <Copy size={13} />}
-                    </button>
-                    <button type="button" onClick={() => speakMessage(message.content, messageKey)} aria-label={speakingMessage === messageKey ? 'Stop speaking' : 'Read aloud'} title={speakingMessage === messageKey ? 'Stop' : 'Listen'}>
-                      {speakingMessage === messageKey ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                    </button>
-                    <button type="button" onClick={() => shareMessage(message.content, messageKey)} aria-label="Share message" title="Share">
-                      <Share2 size={13} />
-                    </button>
-                  </div>
-                )}
-              </div>
-            )
+            return <article className={`evolv-ai-v2__message evolv-ai-v2__message--${message.role}`} key={messageKey}>
+              {message.role === 'user' && message.attachments?.length ? <div className="evolv-ai-v2__attachments">{message.attachments.map((attachment, attachmentIndex) => <div className="evolv-ai-v2__attachment" key={`${attachment.name || 'image'}-${attachmentIndex}`}><img src={attachment.data} alt={attachment.name || 'Attached image'}/></div>)}</div> : null}
+              {message.content ? message.role === 'assistant' ? <div className="evolv-ai-v2__prose"><AssistantMessageContent content={message.content} typing={isTypingMessage}/></div> : <div className="evolv-ai-v2__bubble">{message.content}</div> : null}
+              {message.role === 'assistant' && message.workout && <WorkoutLoggedCard workout={message.workout}/>}
+              {message.role === 'user' && message.content && <button type="button" className="ai-user-message-menu-trigger" aria-label="More options for your message" title="More options" onClick={event => openPromptMenu(event,message,index)}><MoreHorizontal size={19}/></button>}
+              {message.role === 'assistant' && !isTypingMessage && message.content && <div className="ai-message-actions" aria-label="Message actions">
+                <button type="button" onClick={() => copyMessage(message.content,messageKey)} aria-label={copiedMessage === messageKey ? 'Copied' : 'Copy message'} title="Copy">{copiedMessage === messageKey ? <Check size={13}/> : <Copy size={13}/>}</button>
+                <button type="button" onClick={() => speakMessage(message.content,messageKey)} aria-label={speakingMessage === messageKey ? 'Stop speaking' : 'Read aloud'} title="Listen">{speakingMessage === messageKey ? <VolumeX size={13}/> : <Volume2 size={13}/>}</button>
+                <button type="button" onClick={() => shareMessage(message.content,messageKey)} aria-label="Share message" title="Share"><Share2 size={13}/></button>
+              </div>}
+            </article>
           })}
-          {promptMenu && (
-            <div
-              className="ai-prompt-menu-backdrop"
-              onMouseDown={event => {
-                if (event.target === event.currentTarget) closePromptMenu()
-              }}
-              onTouchStart={event => {
-                if (event.target === event.currentTarget) closePromptMenu()
-              }}
-            >
-              <div
-                className="ai-prompt-menu"
-                role="menu"
-                aria-label="Prompt options"
-                style={{
-                  top: promptMenu.y,
-                  left: promptMenu.x,
-                }}
-              >
-                <button type="button" role="menuitem" onClick={() => runPromptAction('copy')}>
-                  <Copy size={16} aria-hidden="true" /><span>Copy</span>
-                </button>
-                <button type="button" role="menuitem" onClick={() => runPromptAction('edit')}>
-                  <Pencil size={16} aria-hidden="true" /><span>Edit prompt</span>
-                </button>
-                <button type="button" role="menuitem" onClick={() => runPromptAction('share')}>
-                  <Share2 size={16} aria-hidden="true" /><span>Share prompt</span>
-                </button>
-              </div>
+          {promptMenu && <div className="ai-prompt-menu-backdrop" onMouseDown={event => {if(event.target===event.currentTarget)closePromptMenu()}} onTouchStart={event => {if(event.target===event.currentTarget)closePromptMenu()}}>
+            <div className="ai-prompt-menu" role="menu" aria-label="Prompt options" style={{top:promptMenu.y,left:promptMenu.x}}>
+              <button type="button" role="menuitem" onClick={() => runPromptAction('copy')}><Copy size={16}/><span>Copy</span></button>
+              <button type="button" role="menuitem" onClick={() => runPromptAction('edit')}><Pencil size={16}/><span>Edit prompt</span></button>
+              <button type="button" role="menuitem" onClick={() => runPromptAction('share')}><Share2 size={16}/><span>Share prompt</span></button>
             </div>
-          )}
-          {sending && !typing && (
-            <div className="ai-message assistant">
-              <span className="ai-message-role">EVOLV</span>
-              <span className="ai-thinking" aria-label="EVOLV AI is thinking" />
-            </div>
-          )}
-          <div ref={bottomRef} />
+          </div>}
+          {sending && !typing && <article className="evolv-ai-v2__message evolv-ai-v2__message--assistant"><span className="evolv-ai-v2__typing" role="status" aria-label="EVOLV is thinking"/></article>}
+          <div ref={bottomRef}/>
         </div>
-        {showScrollToBottom && messages.length > 0 && (
-          <button
-            type="button"
-            className="ai-scroll-to-bottom"
-            aria-label="Scroll to latest messages"
-            title="Latest messages"
-            onClick={() => {
-              const node = messagesRef.current
-              if (!node) return
-              shouldAutoScrollRef.current = true
-              node.scrollTo({ top: node.scrollHeight, behavior: 'smooth' })
-            }}
-          >
-            <ArrowDown size={19} strokeWidth={2.2} />
-          </button>
-        )}
-      </div>
+        {showScrollToBottom && messages.length > 0 && <button type="button" className="evolv-ai-v2__scroll-latest" aria-label="Scroll to latest messages" title="Latest messages" onClick={() => {const node=messagesRef.current;if(!node)return;shouldAutoScrollRef.current=true;node.scrollTo({top:node.scrollHeight,behavior:'smooth'})}}><ArrowDown size={19} strokeWidth={2.2}/></button>}
+      </main>
       {pendingCalendarEvent && (
         <EvolvCalendarBridge
           event={pendingCalendarEvent}
@@ -1596,7 +1468,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           onAdded={() => setPendingCalendarEvent(null)}
         />
       )}
-      {!historyOpen && <div className="ai-promptbar-shell">
+      {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
           sources={[
@@ -1604,34 +1476,17 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
             { key: 'web', name: 'Web search', description: 'Live results', icon: Globe02Icon }
           ]}
           commands={[{ key: 'summarize', name: '/summarize', description: 'Digest the thread so far' }]}
-          models={[
-            { key: 'nova-3', name: 'Nova 3', tag: 'Flagship' },
-            { key: 'nova-mini', name: 'Nova Mini', tag: 'Fast' }
-          ]}
-          efforts={['Low', 'Medium', 'High']}
-          busy={sending}
-          onSend={sendMessage}
-          onStop={stopSending}
-          onAttach={pickFiles}
-          onInputChange={value => setHasStartedTyping(Boolean(String(value || '').length))}
-          onDictate={transcribe}
-          background="#ffffff"
-          color="#24242a"
-          menuBackground="#ffffff"
-          sparkColor="var(--color-accent-blue)"
-          sparkBoost={1}
-          width={400}
-          radius={16}
-          maxRows={5}
-          morphDuration={240}
-          squash={0.12}
-          tilt={8}
-          pressScale={0.96}
+          models={[{ key: 'nova-3', name: 'Nova 3', tag: 'Flagship' },{ key: 'nova-mini', name: 'Nova Mini', tag: 'Fast' }]}
+          efforts={['Low','Medium','High']} busy={sending} onSend={sendMessage} onStop={stopSending} onAttach={pickFiles}
+          onInputChange={value => setHasStartedTyping(Boolean(String(value || '').length))} onDictate={transcribe}
+          background="#ffffff" color="#24242a" menuBackground="#ffffff" sparkColor="var(--color-accent-blue)"
+          sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
-      </div>}
+      </footer>}
       {error && <p className="auth-error" role="alert">{error}</p>}
     </section>
   )
+
 }
 
 export default EvolvAI
