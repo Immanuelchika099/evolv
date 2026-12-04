@@ -17,7 +17,7 @@ body { overflow-x: clip; }
   color: #111114 !important;
   isolation: isolate;
 }
-.dashboard .dash-main {
+.dashboard:not(.dashboard-ai-active) .dash-main {
   min-height: calc(100dvh - env(safe-area-inset-top, 0px)) !important;
   padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
   background: transparent !important;
