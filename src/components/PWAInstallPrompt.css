@@ -1,3 +1,4 @@
+/* EVOLV — calm, light install welcome card */
 .pwa-install-wrap {
   position: fixed;
   inset: 0;
@@ -5,133 +6,172 @@
   display: grid;
   place-items: center;
   overflow-y: auto;
-  padding: max(2.4rem, env(safe-area-inset-top)) 2rem max(2.4rem, env(safe-area-inset-bottom));
-  background: #000;
-  color: #fff;
-  animation: pwa-install-in .28s ease both;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  background: rgba(244, 244, 242, .96);
+  color: #171717;
+  animation: pwa-install-in .24s ease both;
 }
+
 .pwa-install-card {
-  width: min(100%, 42rem);
+  width: min(100%, 30rem);
   margin: auto;
-  background: #000;
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  border: 1px solid #e8e8e6;
+  border-radius: 1.65rem;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(20, 20, 20, .09), 0 3px 12px rgba(20, 20, 20, .035);
 }
+
 .pwa-install-copy {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   width: 100%;
 }
+
 .pwa-install-copy h1 {
-  margin: 0 0 1.4rem;
-  color: #fff;
-  font-size: clamp(2.8rem, 7vw, 3.5rem);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -.055em;
+  margin: 0 0 .75rem;
+  color: #171717;
+  font-size: clamp(1.8rem, 6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
   line-height: 1.12;
 }
+
 .pwa-install-copy > p {
-  margin: 0 0 2.8rem;
-  color: rgba(255, 255, 255, .72);
-  font-size: 1.6rem;
-  line-height: 1.65;
+  margin: 0 0 1.65rem;
+  color: #737373;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
 }
+
 .pwa-install-steps {
   display: grid;
-  gap: 1.7rem;
-  margin: 0 0 2.8rem;
+  gap: .85rem;
+  margin: 0 0 1.65rem;
 }
+
 .pwa-install-step {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  color: rgba(255, 255, 255, .88);
-  font-size: 1.55rem;
-  line-height: 1.55;
+  gap: .85rem;
+  padding: .95rem 1rem;
+  border: 1px solid #ededeb;
+  border-radius: 1rem;
+  background: #f8f8f7;
+  color: #3c3c3c;
+  font-size: .98rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
+
 .pwa-install-step-number {
-  flex: 0 0 auto;
-  color: #202020;
-  font-weight: var(--font-weight-semibold);
+  display: inline-grid;
+  flex: 0 0 1.55rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8e8e6;
+  color: #555;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
 }
+
 .pwa-install-step-content {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .6rem;
+  gap: .45rem;
 }
+
 .pwa-install-step-content strong {
-  color: #fff;
-  font-weight: var(--font-weight-semibold);
+  color: #171717;
+  font-weight: 650;
 }
+
 .pwa-share-symbol {
   display: inline-grid;
   place-items: center;
-  width: 3.2rem;
-  height: 3.2rem;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: .9rem;
-  color: #fff;
-  background: rgba(255, 255, 255, .08);
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #e3e3e1;
+  border-radius: .65rem;
+  color: #555;
+  background: #fff;
 }
+
 .pwa-install-hint {
-  margin: .2rem 0 0;
-  color: rgba(255, 255, 255, .58);
-  font-size: 1.3rem;
-  line-height: 1.55;
+  margin: .1rem .1rem 0;
+  color: #858585;
+  font-size: .82rem;
+  line-height: 1.5;
 }
+
 .pwa-install-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 5.4rem;
-  padding: 0 2rem;
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
   border: 0;
-  border-radius: 1.2rem;
-  background: var(--color-accent-blue);
-  color: #fff;
+  border-radius: .95rem;
+  background: #e7e7e5;
+  color: #202020;
   font: inherit;
-  font-size: 1.6rem;
-  font-weight: var(--font-weight-semibold);
+  font-size: .98rem;
+  font-weight: 650;
   cursor: pointer;
   transition: background .18s ease, transform .18s ease;
 }
+
 .pwa-install-button:hover {
-  background: var(--color-accent-blue);
+  background: #dcdcd9;
 }
+
 .pwa-install-button:active {
   transform: scale(.99);
 }
+
 .pwa-install-button:disabled {
   opacity: .7;
   cursor: wait;
 }
+
 .pwa-install-later {
   display: block;
-  margin: 1.4rem auto 0;
-  padding: .8rem 1.2rem;
+  margin: .65rem auto 0;
+  padding: .65rem 1rem;
   border: 0;
   background: transparent;
-  color: var(--color-text-muted);
+  color: #858585;
   font: inherit;
-  font-size: 1.35rem;
+  font-size: .88rem;
+  font-weight: 500;
   cursor: pointer;
 }
+
 .pwa-install-later:hover {
-  color: #fff;
+  color: #333;
 }
+
 @keyframes pwa-install-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
 @media (min-width: 50rem) {
   .pwa-install-wrap {
-    padding: 4rem;
+    padding: 2.5rem;
   }
   .pwa-install-card {
-    width: min(100%, 44rem);
+    width: min(100%, 31rem);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .pwa-install-wrap { animation: none; }
   .pwa-install-button { transition: none; }
