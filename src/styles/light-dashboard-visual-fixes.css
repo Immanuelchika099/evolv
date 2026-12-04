@@ -10,7 +10,8 @@
   --ev-orange-ink: #9A4B24;
 }
 
-/* The authenticated app is one continuous, full-height light canvas. */
+/* The normal dashboard scrolls as a page. The AI route is deliberately excluded:
+   its viewport is fixed and its conversation pane owns the only scrolling. */
 html, body, #root,
 body:has(.dashboard), #root:has(.dashboard),
 .dashboard, .dashboard .dash-main, .dashboard .dashboard-pages {
@@ -19,12 +20,12 @@ body:has(.dashboard), #root:has(.dashboard),
   background-color: var(--ev-canvas) !important;
   background-image: none !important;
 }
-.dashboard {
+.dashboard:not(.dashboard-ai-active) {
   min-height: 100dvh !important;
   height: auto !important;
   overflow: visible !important;
 }
-.dashboard .dash-main {
+.dashboard:not(.dashboard-ai-active) .dash-main {
   min-height: calc(100dvh - env(safe-area-inset-top, 0px)) !important;
   height: auto !important;
   padding-top: 0 !important;
@@ -147,10 +148,9 @@ body:has(.dashboard), #root:has(.dashboard),
   background-color: var(--ev-canvas) !important;
   background-image: none !important;
 }
-.dashboard.dashboard-ai-active .ai-page {
-  min-height: 100dvh !important;
-  padding-top: 7rem !important;
-  padding-bottom: 11rem !important;
+.dashboard.dashboard-ai-active .evolv-ai-v2 {
+  min-height: 0 !important;
+  padding: 0 !important;
 }
 .dashboard.dashboard-ai-active .ai-page .ai-topbar {
   background: rgba(255,255,255,.96) !important;
@@ -196,8 +196,10 @@ body:has(.dashboard), #root:has(.dashboard),
   color: var(--ev-orange-ink) !important;
   -webkit-text-fill-color: var(--ev-orange-ink) !important;
 }
-.dashboard.dashboard-ai-active .ai-page .ai-promptbar-shell {
-  background: linear-gradient(to top, rgba(242,242,247,.98), rgba(242,242,247,.86) 65%, transparent) !important;
+.dashboard.dashboard-ai-active .evolv-ai-v2__composer,
+.dashboard.dashboard.dashboard-ai-active .evolv-ai-v2__composer::before {
+  background: transparent !important;
+  background-image: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
