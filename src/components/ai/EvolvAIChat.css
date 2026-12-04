@@ -78,7 +78,7 @@ html.ai-lock body {
   will-change: auto;
   contain: none;
   perspective: none;
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
 }
 
