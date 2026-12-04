@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 function renderInlineMarkdown(text, keyPrefix = 'inline') {
   const parts = String(text || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*|\`[^\`]+\`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<]+)/g)
@@ -304,47 +305,75 @@ function useKeyboardViewport(pageRef) {
   const [keyboardOpen, setKeyboardOpen] = useState(false)
 
   useEffect(() => {
-    const viewport = window.visualViewport
     const page = pageRef.current
-    if (!viewport || !page) return undefined
+    if (!page) return undefined
 
     const root = document.documentElement
+    const viewport = window.visualViewport
     root.classList.add('ai-lock')
-    let frame = 0
 
-    const updateViewport = () => {
+    // Read the existing dashboard canvas without painting a new page background.
+    const dashboard = document.querySelector('#root .dashboard.dashboard-ai-active')
+    const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
+    const surfaceStyle = surfaceNode ? window.getComputedStyle(surfaceNode) : null
+    const dashboardStyle = dashboard ? window.getComputedStyle(dashboard) : null
+    const bodyStyle = window.getComputedStyle(document.body)
+    const candidates = [
+      surfaceStyle?.getPropertyValue('--evolv-page-canvas').trim(),
+      surfaceStyle?.getPropertyValue('--app-bg').trim(),
+      dashboardStyle?.getPropertyValue('--evolv-page-canvas').trim(),
+      dashboardStyle?.getPropertyValue('--app-bg').trim(),
+      surfaceStyle?.backgroundColor,
+      dashboardStyle?.backgroundColor,
+      bodyStyle.backgroundColor
+    ]
+    const sampledSurface = candidates.find(value =>
+      value && value !== 'transparent' && value !== 'rgba(0, 0, 0, 0)'
+    )
+    if (sampledSurface) page.style.setProperty('--ai-page-bottom-color', sampledSurface)
+
+    let frame = 0
+    let scrollTimer = 0
+
+    const applyViewportHeight = () => {
+      if (!viewport) return
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
-        page.style.setProperty('--ai-page-height', `${viewport.height}px`)
-        page.style.setProperty('--ai-page-top', `${viewport.offsetTop}px`)
-        setKeyboardOpen(window.innerHeight - viewport.height > 120)
-
-        const dashboard = page.closest('.dashboard')
-        const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
-        const surface = surfaceNode ? window.getComputedStyle(surfaceNode).backgroundColor : ''
-        if (surface && surface !== 'rgba(0, 0, 0, 0)' && surface !== 'transparent') {
-          page.style.setProperty('--ai-page-bottom-color', surface)
+        const nextHeight = `${viewport.height}px`
+        if (page.style.getPropertyValue('--ai-vh') !== nextHeight) {
+          page.style.setProperty('--ai-vh', nextHeight)
         }
 
-        if (window.scrollY !== 0) window.scrollTo(0, 0)
+        const nextKeyboardState = window.innerHeight - viewport.height > 120
+        setKeyboardOpen(current => current === nextKeyboardState ? current : nextKeyboardState)
       })
     }
 
-    updateViewport()
-    viewport.addEventListener('resize', updateViewport)
-    viewport.addEventListener('scroll', updateViewport)
-    window.addEventListener('resize', updateViewport)
-    window.addEventListener('orientationchange', updateViewport)
+    const correctViewportScroll = () => {
+      window.clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(() => {
+        if (viewport.offsetTop > 1) window.scrollTo(0, 0)
+      }, 150)
+    }
+
+    if (viewport) {
+      applyViewportHeight()
+      viewport.addEventListener('resize', applyViewportHeight)
+      viewport.addEventListener('scroll', correctViewportScroll)
+    } else {
+      const fallbackHeight = `${window.innerHeight}px`
+      page.style.setProperty('--ai-vh', fallbackHeight)
+    }
 
     return () => {
       window.cancelAnimationFrame(frame)
-      viewport.removeEventListener('resize', updateViewport)
-      viewport.removeEventListener('scroll', updateViewport)
-      window.removeEventListener('resize', updateViewport)
-      window.removeEventListener('orientationchange', updateViewport)
+      window.clearTimeout(scrollTimer)
+      if (viewport) {
+        viewport.removeEventListener('resize', applyViewportHeight)
+        viewport.removeEventListener('scroll', correctViewportScroll)
+      }
       root.classList.remove('ai-lock')
-      page.style.removeProperty('--ai-page-height')
-      page.style.removeProperty('--ai-page-top')
+      page.style.removeProperty('--ai-vh')
       page.style.removeProperty('--ai-page-bottom-color')
     }
   }, [pageRef])
@@ -1323,8 +1352,9 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
     setTyping(false)
   }
 
-  return (
-    <section ref={pageRef} className={`panel-page evolv-ai-v2${keyboardOpen ? " is-keyboard" : ""}`}>
+  return createPortal((
+    <section ref={pageRef} className={`evolv-ai-v2${keyboardOpen ? " is-keyboard" : ""}`}>
+      <div className="dashboard dashboard-ai-active evolv-ai-v2__dashboard-scope">
       <header className="evolv-ai-v2__topbar">
         <div className="evolv-ai-v2__control">
           <button type="button" className="evolv-ai-v2__control-button" onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))} aria-label="Back to dashboard" title="Back to dashboard"><ArrowLeft size={21} strokeWidth={1.8}/></button>
@@ -1493,6 +1523,8 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           onAdded={() => setPendingCalendarEvent(null)}
         />
       )}
+      </div>
+      {error && <p className="auth-error" role="alert">{error}</p>}
       {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
@@ -1509,9 +1541,8 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
       </footer>}
-      {error && <p className="auth-error" role="alert">{error}</p>}
     </section>
-  )
+  ), document.body)
 
 }
 
