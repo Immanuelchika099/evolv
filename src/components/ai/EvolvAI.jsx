@@ -310,20 +310,27 @@ function useKeyboardViewport(pageRef) {
 
     const root = document.documentElement
     const viewport = window.visualViewport
-    const alreadyLocked = root.classList.contains('ai-lock')
     root.classList.add('ai-lock')
 
-    // The AI page is portaled to body, so sample the dashboard canvas directly.
+    // Read the existing dashboard canvas without painting a new page background.
     const dashboard = document.querySelector('.dashboard.dashboard-ai-active')
     const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
-    const surface = surfaceNode ? window.getComputedStyle(surfaceNode).backgroundColor : ''
-    const bodySurface = window.getComputedStyle(document.body).backgroundColor
-    const sampledSurface = surface && surface !== 'rgba(0, 0, 0, 0)' && surface !== 'transparent'
-      ? surface
-      : bodySurface
-    if (sampledSurface && sampledSurface !== 'rgba(0, 0, 0, 0)') {
-      page.style.setProperty('--ai-page-bottom-color', sampledSurface)
-    }
+    const surfaceStyle = surfaceNode ? window.getComputedStyle(surfaceNode) : null
+    const dashboardStyle = dashboard ? window.getComputedStyle(dashboard) : null
+    const bodyStyle = window.getComputedStyle(document.body)
+    const candidates = [
+      surfaceStyle?.getPropertyValue('--evolv-page-canvas').trim(),
+      surfaceStyle?.getPropertyValue('--app-bg').trim(),
+      dashboardStyle?.getPropertyValue('--evolv-page-canvas').trim(),
+      dashboardStyle?.getPropertyValue('--app-bg').trim(),
+      surfaceStyle?.backgroundColor,
+      dashboardStyle?.backgroundColor,
+      bodyStyle.backgroundColor
+    ]
+    const sampledSurface = candidates.find(value =>
+      value && value !== 'transparent' && value !== 'rgba(0, 0, 0, 0)'
+    )
+    if (sampledSurface) page.style.setProperty('--ai-page-bottom-color', sampledSurface)
 
     let frame = 0
     let scrollTimer = 0
@@ -365,7 +372,7 @@ function useKeyboardViewport(pageRef) {
         viewport.removeEventListener('resize', applyViewportHeight)
         viewport.removeEventListener('scroll', correctViewportScroll)
       }
-      if (!alreadyLocked) root.classList.remove('ai-lock')
+      root.classList.remove('ai-lock')
       page.style.removeProperty('--ai-vh')
       page.style.removeProperty('--ai-page-bottom-color')
     }
@@ -1347,6 +1354,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
 
   return createPortal((
     <section ref={pageRef} className={`evolv-ai-v2${keyboardOpen ? " is-keyboard" : ""}`}>
+      <div className="dashboard dashboard-ai-active evolv-ai-v2__dashboard-scope">
       <header className="evolv-ai-v2__topbar">
         <div className="evolv-ai-v2__control">
           <button type="button" className="evolv-ai-v2__control-button" onClick={() => window.dispatchEvent(new CustomEvent('evolv-open-dashboard-navigation'))} aria-label="Back to dashboard" title="Back to dashboard"><ArrowLeft size={21} strokeWidth={1.8}/></button>
@@ -1515,6 +1523,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           onAdded={() => setPendingCalendarEvent(null)}
         />
       )}
+      </div>
       {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
