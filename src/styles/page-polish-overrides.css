@@ -984,7 +984,6 @@ html body #root .dashboard-ai-active {
   background: #fff !important;
   color: #111114 !important;
 }
-html body #root .dashboard-ai-active .dash-main,
 html body #root .dashboard-ai-active .ai-page,
 html body #root .dashboard-goals-active .goals-page {
   position: absolute !important;
@@ -996,6 +995,25 @@ html body #root .dashboard-goals-active .goals-page {
   overflow: hidden !important;
   padding: env(safe-area-inset-top, 0px) 0 0 !important;
   background: #fff !important;
+  color: #111114 !important;
+}
+
+/* The current AI implementation lives inside dash-main. Do not apply the
+   legacy absolute-positioned .ai-page layout to its dashboard container. */
+html body #root .dashboard-ai-active > .dash-main {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #f2f2f7 !important;
   color: #111114 !important;
 }
 html body #root .dashboard-ai-active .ai-page,
