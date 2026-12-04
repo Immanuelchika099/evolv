@@ -1,33 +1,490 @@
-/* EVOLV AI conversation layout. PromptBar retains ownership of all input styles. */
-.evolv-ai-v2{--ai-v2-bg:#fff;--ai-v2-text:#111;--ai-v2-ash:#ececec;position:relative;display:flex;flex-direction:column;width:100%;height:var(--evolv-ai-viewport-height,100dvh);min-height:0;overflow:hidden;background:var(--ai-v2-bg);color:var(--ai-v2-text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.evolv-ai-v2__topbar{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:flex-start;justify-content:space-between;height:calc(env(safe-area-inset-top,0px) + 102px);padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 0;pointer-events:none}
-.evolv-ai-v2__topbar:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.97) 30%,rgba(255,255,255,.82) 52%,rgba(255,255,255,.45) 76%,transparent 100%)}
-.evolv-ai-v2__topbar:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);mask-image:linear-gradient(to bottom,#000 35%,transparent 100%)}
-.evolv-ai-v2__control{display:flex;align-items:center;pointer-events:auto;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 18px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06)}
-.evolv-ai-v2__control-button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:transparent;color:#111;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.evolv-ai-v2__control-button:active{background:rgba(0,0,0,.06)}
-.evolv-ai-v2__more-wrap{position:relative}.evolv-ai-v2__more-wrap .ai-more-native-select{position:absolute;inset:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.evolv-ai-v2__scroll{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 78px) 18px 28px;scrollbar-width:none}
-.evolv-ai-v2__scroll::-webkit-scrollbar{display:none}
-.evolv-ai-v2__thread{display:flex;flex-direction:column;gap:24px;width:100%;max-width:720px;min-height:100%;margin:0 auto}
-.evolv-ai-v2__welcome{display:flex;flex:1;align-items:center;justify-content:center;min-height:45vh}
-.evolv-ai-v2__welcome h3{display:flex;flex-direction:column;gap:4px;margin:0;color:#858585;font-size:19px;font-weight:500;line-height:1.2}
-.evolv-ai-v2__welcome strong{color:#111;font-size:30px;font-weight:650;letter-spacing:-.04em}
-.evolv-ai-v2__message{display:flex;flex-direction:column;min-width:0}.evolv-ai-v2__message--user{align-self:flex-end;align-items:flex-end;max-width:82%}.evolv-ai-v2__message--assistant{align-self:stretch;align-items:flex-start}
-.evolv-ai-v2__bubble{max-width:100%;padding:10px 16px;border-radius:22px;background:var(--ai-v2-ash);color:var(--ai-v2-text);font-size:17px;font-weight:400;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
-.evolv-ai-v2__prose{width:100%;color:var(--ai-v2-text);font-size:17px;font-weight:400;line-height:1.6;overflow-wrap:anywhere}
-.evolv-ai-v2__prose .ai-response-content>:first-child{margin-top:0}.evolv-ai-v2__prose .ai-response-content>:last-child{margin-bottom:0}.evolv-ai-v2__prose p{margin:0 0 14px}
-.evolv-ai-v2__prose h2,.evolv-ai-v2__prose h3{margin:26px 0 10px;color:#111;font-weight:600;line-height:1.25;letter-spacing:-.01em}.evolv-ai-v2__prose h2{font-size:21px}.evolv-ai-v2__prose h3{font-size:18.5px}.evolv-ai-v2__prose strong{font-weight:650}
-.evolv-ai-v2__prose ul,.evolv-ai-v2__prose ol{margin:0 0 14px;padding-left:1.45em}.evolv-ai-v2__prose li{margin:6px 0;padding-left:2px}.evolv-ai-v2__prose a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.evolv-ai-v2__prose code{padding:2px 6px;border-radius:6px;background:#f3f3f3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
-.evolv-ai-v2__prose pre{max-width:100%;margin:0 0 14px;padding:14px 16px;overflow-x:auto;border-radius:14px;background:#f6f6f6;font-size:14.5px;line-height:1.5}.evolv-ai-v2__prose blockquote{margin:0 0 14px;padding-left:14px;border-left:3px solid #e2e2e2;color:#444}.evolv-ai-v2__prose hr{margin:22px 0;border:0;border-top:1px solid #e8e8e8}
-.evolv-ai-v2__attachments{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.evolv-ai-v2__attachment{max-width:220px;overflow:hidden;border-radius:16px}.evolv-ai-v2__attachment img{display:block;width:100%;height:auto}
-.evolv-ai-v2__typing{display:block;width:12px;height:12px;margin:6px 0;border-radius:50%;background:#111;animation:evolv-ai-v2-pulse 1s ease-in-out infinite}
-@keyframes evolv-ai-v2-pulse{0%,100%{transform:scale(.7);opacity:.4}50%{transform:scale(1);opacity:1}}
-.evolv-ai-v2__scroll-latest{position:sticky;bottom:12px;align-self:center;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(0,0,0,.08);border-radius:50%;background:#fff;color:#111;box-shadow:0 3px 12px rgba(0,0,0,.08)}
-.evolv-ai-v2__composer{position:relative;z-index:10;flex:none;padding:4px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:#fff}
-.evolv-ai-v2__composer:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:40px;pointer-events:none;background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.85) 30%,rgba(255,255,255,.4) 68%,transparent 100%)}
-.evolv-ai-v2__composer .prompt-bar{position:relative;z-index:1}
-.evolv-ai-v2 .ai-message-actions{display:flex;gap:5px;margin-top:8px}.evolv-ai-v2 .ai-message-actions button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#777}.evolv-ai-v2 .ai-user-message-menu-trigger{align-self:flex-end;margin-top:3px;border:0;background:transparent;color:#777}
-.evolv-ai-v2 .ai-prompt-menu-backdrop{position:fixed;inset:0;z-index:1000}.evolv-ai-v2 .ai-prompt-menu{position:fixed;z-index:1001}.evolv-ai-v2 .ai-response-content{width:100%}
-@media(prefers-reduced-motion:reduce){.evolv-ai-v2__typing{animation:none}}@media(max-width:480px){.evolv-ai-v2__scroll{padding-right:16px;padding-left:16px}.evolv-ai-v2__message--user{max-width:88%}}
+/* EVOLV AI v2 — layout only. The page canvas is inherited from the existing dashboard. */
+html.ai-lock,
+html.ai-lock body {
+  height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.evolv-ai-v2 {
+  position: fixed !important;
+  top: var(--ai-page-top, 0px) !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100vw !important;
+  height: var(--ai-page-height, 100dvh) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.evolv-ai-v2__topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(env(safe-area-inset-top, 0px) + 102px);
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 14px 0;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.evolv-ai-v2__topbar::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 30%, rgba(255,255,255,.76) 58%, rgba(255,255,255,.34) 82%, transparent 100%);
+}
+
+.evolv-ai-v2__topbar::after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+}
+
+.evolv-ai-v2__control {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 4px 18px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.06);
+}
+
+.evolv-ai-v2__control-button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.evolv-ai-v2__control-button:active {
+  background: rgba(0,0,0,.06);
+}
+
+.evolv-ai-v2__more-wrap {
+  position: relative;
+}
+
+.evolv-ai-v2__more-wrap .ai-more-native-select {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.evolv-ai-v2__scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 88px) 18px 22px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.evolv-ai-v2__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.evolv-ai-v2__thread {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+.evolv-ai-v2__welcome {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  text-align: center;
+}
+
+.evolv-ai-v2__welcome h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  color: #111;
+  font-size: clamp(36px, 11vw, 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+
+.evolv-ai-v2__welcome h3 span,
+.evolv-ai-v2__welcome h3 strong {
+  color: #111;
+  font-size: clamp(36px, 11vw, 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+
+.evolv-ai-v2__message {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  opacity: 1;
+}
+
+.evolv-ai-v2__message--user {
+  align-self: flex-end;
+  align-items: flex-end;
+  max-width: 82%;
+}
+
+.evolv-ai-v2__message--assistant {
+  align-self: stretch;
+  align-items: flex-start;
+}
+
+.evolv-ai-v2__bubble {
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: var(--ai-v2-ash, #ececec);
+  color: #111;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.evolv-ai-v2__prose,
+.evolv-ai-v2__prose .ai-response-content,
+.evolv-ai-v2__prose .ai-response-content * {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.evolv-ai-v2__prose {
+  width: 100%;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.evolv-ai-v2__prose .ai-response-content {
+  width: 100%;
+}
+
+.evolv-ai-v2__prose .ai-response-content > :first-child {
+  margin-top: 0;
+}
+
+.evolv-ai-v2__prose .ai-response-content > :last-child {
+  margin-bottom: 0;
+}
+
+.evolv-ai-v2__prose p {
+  margin: 0 0 14px;
+}
+
+.evolv-ai-v2__prose h2,
+.evolv-ai-v2__prose h3 {
+  margin: 26px 0 10px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+
+.evolv-ai-v2__prose h2 {
+  font-size: 21px;
+}
+
+.evolv-ai-v2__prose h3 {
+  font-size: 18.5px;
+}
+
+.evolv-ai-v2__prose strong {
+  font-weight: 650;
+}
+
+.evolv-ai-v2__prose ul,
+.evolv-ai-v2__prose ol {
+  margin: 0 0 14px;
+  padding-left: 1.45em;
+}
+
+.evolv-ai-v2__prose li {
+  margin: 6px 0;
+  padding-left: 2px;
+}
+
+.evolv-ai-v2__prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.evolv-ai-v2__prose code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(17,17,20,.06);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+
+.evolv-ai-v2__prose pre {
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: rgba(17,17,20,.045);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.evolv-ai-v2__prose blockquote {
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid rgba(17,17,20,.12);
+}
+
+.evolv-ai-v2__prose hr {
+  margin: 22px 0;
+  border: 0;
+  border-top: 1px solid rgba(17,17,20,.1);
+}
+
+.evolv-ai-v2__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.evolv-ai-v2__attachment {
+  max-width: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.evolv-ai-v2__attachment img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.evolv-ai-v2__message--thinking {
+  margin-top: -8px;
+}
+
+.evolv-ai-v2__typing {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 50%;
+  background: #111;
+  animation: evolv-ai-v2-pulse 1s ease-in-out infinite;
+}
+
+@keyframes evolv-ai-v2-pulse {
+  0%, 100% { transform: scale(.7); opacity: .4; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+.evolv-ai-v2__scroll-latest {
+  position: sticky;
+  bottom: 12px;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.evolv-ai-v2__composer {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  padding: 0 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  box-sizing: border-box;
+  background: transparent;
+  box-shadow: none;
+}
+
+.evolv-ai-v2__composer::before {
+  position: absolute;
+  top: -36px;
+  right: -14px;
+  bottom: 0;
+  left: -14px;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--ai-page-bottom-color, var(--evolv-page-canvas, var(--app-bg))) 0%,
+    var(--ai-page-bottom-color, var(--evolv-page-canvas, var(--app-bg))) calc(100% - 36px),
+    transparent 100%
+  );
+}
+
+.evolv-ai-v2__composer .prompt-bar {
+  position: relative;
+  z-index: 1;
+  width: min(60rem, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card {
+  padding: 12px 14px 10px !important;
+  border: 1px solid rgba(17,17,20,.09) !important;
+  border-radius: 24px !important;
+  background: rgba(255,255,255,.98) !important;
+  box-shadow: 0 7px 24px rgba(17,17,20,.085), 0 0 0 .5px rgba(17,17,20,.035) !important;
+}
+
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input,
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input:focus,
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input:focus-visible {
+  min-height: 24px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+}
+
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input::placeholder {
+  color: #8e8e93 !important;
+  -webkit-text-fill-color: #8e8e93 !important;
+  opacity: 1 !important;
+}
+
+.evolv-ai-v2.is-keyboard .evolv-ai-v2__composer {
+  padding-bottom: 8px;
+}
+
+.evolv-ai-v2 .ai-message-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0 0 -9px;
+}
+
+.evolv-ai-v2 .ai-message-actions button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b6b70;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.evolv-ai-v2 .ai-message-actions button svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+
+.evolv-ai-v2 .ai-user-message-menu-trigger {
+  align-self: flex-end;
+  margin-top: 3px;
+  border: 0;
+  background: transparent;
+  color: #777;
+}
+
+.evolv-ai-v2 .ai-prompt-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.evolv-ai-v2 .ai-prompt-menu {
+  position: fixed;
+  z-index: 1001;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evolv-ai-v2__typing {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .evolv-ai-v2__scroll {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .evolv-ai-v2__message--user {
+    max-width: 88%;
+  }
+}
