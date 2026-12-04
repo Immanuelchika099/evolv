@@ -53,8 +53,8 @@ html.ai-lock body {
 }
 
 
-/* Keep dashboard-scoped AI overlays styled after the fixed page is portaled
-   to body. display:contents adds no containing block or painted surface. */
+/* Keep dashboard-scoped AI overlays inside a full-height layout scope.
+   The composer is a separate viewport-anchored sibling of this scope. */
 .evolv-ai-v2__dashboard-scope.dashboard.dashboard-ai-active {
   display: flex;
   flex: 1 1 0%;
