@@ -320,7 +320,8 @@ function useKeyboardViewport(pageRef) {
         setKeyboardOpen(window.innerHeight - viewport.height > 120)
 
         const dashboard = page.closest('.dashboard')
-        const surface = dashboard ? window.getComputedStyle(dashboard).backgroundColor : ''
+        const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
+        const surface = surfaceNode ? window.getComputedStyle(surfaceNode).backgroundColor : ''
         if (surface && surface !== 'rgba(0, 0, 0, 0)' && surface !== 'transparent') {
           page.style.setProperty('--ai-page-bottom-color', surface)
         }
@@ -1456,7 +1457,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         </div>
       )}
       <main className="evolv-ai-v2__scroll" ref={messagesRef} tabIndex="-1">
-        <div className="evolv-ai-v2__thread">
+        <div className={`evolv-ai-v2__thread${!messages.length && !hasStartedTyping ? " evolv-ai-v2__thread--empty" : ""}`}>
           {!messages.length && !hasStartedTyping && <div className="evolv-ai-v2__welcome" aria-label={`Welcome, ${firstName}`}><h3><span>Welcome</span><strong>{firstName}</strong></h3></div>}
           {messages.filter(message => !message.hidden).map((message, index, visibleMessages) => {
             const messageKey = String(message.id || index)
