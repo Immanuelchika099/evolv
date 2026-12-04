@@ -523,14 +523,19 @@
 
 
 .dashboard-ai-active{
-  height:100vh !important;
-  min-height:100vh !important;
+  height:100dvh !important;
+  min-height:100dvh !important;
   overflow:hidden !important;
 }
 .dashboard-ai-active .dash-main{
-  height:calc(100vh - 68px) !important;
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  width:100% !important;
+  height:100dvh !important;
   min-height:0 !important;
-  padding:0 24px !important;
+  max-height:100dvh !important;
+  padding:0 !important;
   overflow:hidden !important;
 }
 .dashboard-ai-active .ai-page{
@@ -591,8 +596,9 @@
 }
 @media(max-width:800px){
   .dashboard-ai-active .dash-main{
-    height:calc(100vh - 68px) !important;
-    padding:0 18px !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    padding:0 !important;
   }
   .dashboard-ai-active .ai-page .ai-messages{
     padding:20px 0 120px !important;
