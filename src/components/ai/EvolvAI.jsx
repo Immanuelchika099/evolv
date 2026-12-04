@@ -313,7 +313,7 @@ function useKeyboardViewport(pageRef) {
     root.classList.add('ai-lock')
 
     // Read the existing dashboard canvas without painting a new page background.
-    const dashboard = document.querySelector('.dashboard.dashboard-ai-active')
+    const dashboard = document.querySelector('#root .dashboard.dashboard-ai-active')
     const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
     const surfaceStyle = surfaceNode ? window.getComputedStyle(surfaceNode) : null
     const dashboardStyle = dashboard ? window.getComputedStyle(dashboard) : null
