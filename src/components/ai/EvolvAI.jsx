@@ -349,6 +349,7 @@ function useKeyboardViewport(pageRef) {
     if (viewport) {
       applyViewportHeight()
       viewport.addEventListener('resize', applyViewportHeight)
+      viewport.addEventListener('scroll', applyViewportHeight)
     } else {
       page.style.setProperty('--ai-keyboard-inset', '0px')
     }
@@ -357,6 +358,7 @@ function useKeyboardViewport(pageRef) {
       window.cancelAnimationFrame(frame)
       if (viewport) {
         viewport.removeEventListener('resize', applyViewportHeight)
+        viewport.removeEventListener('scroll', applyViewportHeight)
       }
       page.style.removeProperty('--ai-keyboard-inset')
       page.style.removeProperty('--ai-page-bottom-color')
