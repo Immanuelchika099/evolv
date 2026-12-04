@@ -1,20 +1,23 @@
-/* EVOLV AI v2 — contained dashboard layout. Only the conversation pane scrolls. */
-/* The AI route owns the full viewport; the outer dashboard and body do not scroll. */
+/* EVOLV AI v2 — full-height dashboard route. Only the conversation pane scrolls. */
 .dashboard.dashboard-ai-active {
   display: flex;
+  width: 100%;
   height: 100dvh;
   min-height: 0;
+  max-height: 100dvh;
   overflow: hidden;
 }
 
 .dashboard.dashboard-ai-active > .dash-main {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   flex-direction: column;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
+  min-width: 0;
   min-height: 0;
-  max-height: 100dvh;
+  max-height: 100%;
+  margin: 0;
   padding: 0;
   overflow: hidden;
 }
@@ -33,13 +36,13 @@
 
   position: relative;
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   flex-direction: column;
   width: 100%;
-  height: var(--ai-vh, 100dvh);
+  height: 100%;
   min-width: 0;
   min-height: 0;
-  max-height: 100dvh;
+  max-height: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -54,12 +57,6 @@
   -webkit-text-size-adjust: 100%;
 }
 
-
-/* This wrapper exists only to scope legacy dashboard overlay styles.
-   It must not create a second viewport box or clip the conversation scroll area. */
-.evolv-ai-v2__dashboard-scope.dashboard.dashboard-ai-active {
-  display: contents;
-}
 
 .evolv-ai-v2__topbar {
   position: absolute;
@@ -138,17 +135,20 @@
 
 .evolv-ai-v2__scroll {
   position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 54px);
+  top: calc(env(safe-area-inset-top, 0px) + var(--ai-topbar-h));
   right: 0;
   bottom: var(--ai-composer-height, 0px);
   left: 0;
+  display: block;
   min-width: 0;
   min-height: 0;
   width: 100%;
+  height: auto;
+  max-height: none;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: scroll;
   z-index: 1;
-  padding: 0 var(--ai-gutter) 24px;
+  padding: 16px var(--ai-gutter) 28px;
   box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
@@ -476,8 +476,18 @@
 
 .evolv-ai-v2__composer .prompt-bar__field.ai-input-card {
   padding: 12px 14px 10px;
+  border: 0;
   background: #fff;
   box-shadow: 0 4px 20px rgba(0,0,0,.07), 0 0 0 .5px rgba(0,0,0,.06);
+}
+
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input,
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input:focus,
+.evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
 }
 
 .evolv-ai-v2__composer .prompt-bar__field.ai-input-card .prompt-bar__input,
