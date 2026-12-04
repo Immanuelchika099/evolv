@@ -386,31 +386,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   const composerRef = useRef(null)
   const keyboardOpen = useKeyboardViewport(pageRef)
 
-  useEffect(() => {
-    const page = pageRef.current
-    const composer = composerRef.current
-    if (!page) return undefined
-
-    if (!composer) {
-      page.style.setProperty('--ai-composer-height', '0px')
-      return () => page.style.removeProperty('--ai-composer-height')
-    }
-
-    const measureComposer = () => {
-      page.style.setProperty('--ai-composer-height', `${Math.ceil(composer.getBoundingClientRect().height)}px`)
-    }
-
-    measureComposer()
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureComposer) : null
-    observer?.observe(composer)
-    window.addEventListener('resize', measureComposer)
-
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('resize', measureComposer)
-      page.style.removeProperty('--ai-composer-height')
-    }
-  }, [historyOpen])
   const firstName = String(profile?.first_name || profile?.full_name || profile?.name || '').trim().split(/\s+/)[0] || 'there'
   const [chatId, setChatId] = useState(() => {
     try {
@@ -452,6 +427,31 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   const [pendingCalendarEvent, setPendingCalendarEvent] = useState(null)
   const [chatHistory, setChatHistory] = useState([])
   const [historyOpen, setHistoryOpen] = useState(false)
+  useEffect(() => {
+    const page = pageRef.current
+    const composer = composerRef.current
+    if (!page) return undefined
+
+    if (!composer) {
+      page.style.setProperty('--ai-composer-height', '0px')
+      return () => page.style.removeProperty('--ai-composer-height')
+    }
+
+    const measureComposer = () => {
+      page.style.setProperty('--ai-composer-height', `${Math.ceil(composer.getBoundingClientRect().height)}px`)
+    }
+
+    measureComposer()
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureComposer) : null
+    observer?.observe(composer)
+    window.addEventListener('resize', measureComposer)
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measureComposer)
+      page.style.removeProperty('--ai-composer-height')
+    }
+  }, [historyOpen])
   const [historyLoading, setHistoryLoading] = useState(false)
   const [pressedChatId, setPressedChatId] = useState('')
   const [historySelectionMode, setHistorySelectionMode] = useState(false)
