@@ -117,7 +117,7 @@ html[data-theme="light"] body #root .dashboard .profile-v2 .profile-setting-row 
 html[data-theme="light"] body #root .dashboard .profile-v2 .settings-quiet-control input,
 html[data-theme="light"] body #root .dashboard .ai-input input,
 html[data-theme="light"] body #root .dashboard input,
-html[data-theme="light"] body #root .dashboard textarea,
+html[data-theme="light"] body #root .dashboard textarea:not(.prompt-bar__input),
 html[data-theme="light"] body #root .dashboard select {
   color: #17171B !important;
   background: #f7f5f1 !important;
