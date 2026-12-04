@@ -17,6 +17,7 @@ html.ai-lock body {
 
 .evolv-ai-v2 {
   z-index: 100001;
+  isolation: isolate;
   --ai-text: #111111;
   --ai-muted: #6b6b70;
   --ai-bubble: #ececec;
@@ -53,32 +54,10 @@ html.ai-lock body {
 }
 
 
-/* Keep dashboard-scoped AI overlays inside a full-height layout scope.
-   The composer is a separate viewport-anchored sibling of this scope. */
+/* This wrapper exists only to scope legacy dashboard overlay styles.
+   It must not create a second viewport box or clip the conversation scroll area. */
 .evolv-ai-v2__dashboard-scope.dashboard.dashboard-ai-active {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  isolation: auto;
-  background: none !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border-radius: 0;
-  transform: none;
-  filter: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  will-change: auto;
-  contain: none;
-  perspective: none;
-  overflow: visible;
-  box-sizing: border-box;
+  display: contents;
 }
 
 .evolv-ai-v2__topbar {
@@ -158,12 +137,13 @@ html.ai-lock body {
 
 .evolv-ai-v2__scroll {
   position: absolute;
-  inset: calc(env(safe-area-inset-top, 0px) + 58px) 0 var(--ai-composer-height, 0px);
+  inset: calc(env(safe-area-inset-top, 0px) + 54px) 0 var(--ai-composer-height, 0px);
   min-width: 0;
   min-height: 0;
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
+  z-index: 1;
   padding: 0 var(--ai-gutter) 24px;
   box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
@@ -620,7 +600,10 @@ html.ai-lock body {
 }
 
 
-/* The AI view is portaled to body; keep it hidden unless the AI route owns the viewport lock. */
-html:not(.ai-lock) body > .evolv-ai-v2 {
-  display: none;
+/* A portaled AI surface must never leak over the public welcome screen. */
+html:not(.ai-lock) body > .evolv-ai-v2,
+html.evolv-public-welcome body > .evolv-ai-v2 {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
