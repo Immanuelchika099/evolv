@@ -1617,7 +1617,6 @@ function getAvatarPreset(style = 'androgynous') {
 function WelcomeScreen({ onGetStarted, onSignIn, onExplore }) {
   useEffect(() => {
     const root = document.documentElement
-    root.classList.remove('ai-lock')
     root.classList.add('evolv-public-welcome')
     return () => root.classList.remove('evolv-public-welcome')
   }, [])
