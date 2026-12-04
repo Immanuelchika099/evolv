@@ -249,12 +249,19 @@ html.ai-lock body {
   margin: 0 0 14px;
 }
 
+.evolv-ai-v2__prose h1,
 .evolv-ai-v2__prose h2,
-.evolv-ai-v2__prose h3 {
+.evolv-ai-v2__prose h3,
+.evolv-ai-v2__prose h4 {
   margin: 26px 0 10px;
+  color: var(--ai-text);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -.01em;
+}
+
+.evolv-ai-v2__prose h1 {
+  font-size: 24px;
 }
 
 .evolv-ai-v2__prose h2 {
@@ -263,6 +270,10 @@ html.ai-lock body {
 
 .evolv-ai-v2__prose h3 {
   font-size: 18.5px;
+}
+
+.evolv-ai-v2__prose h4 {
+  font-size: 17px;
 }
 
 .evolv-ai-v2__prose strong {
@@ -280,8 +291,23 @@ html.ai-lock body {
   padding-left: 2px;
 }
 
+.evolv-ai-v2__prose li::marker {
+  color: var(--ai-text);
+}
+
+.evolv-ai-v2__prose li > p {
+  margin: 0;
+}
+
+.evolv-ai-v2__prose li > ul,
+.evolv-ai-v2__prose li > ol {
+  margin: 6px 0 0;
+}
+
 .evolv-ai-v2__prose a {
+  color: var(--ai-text);
   text-decoration: underline;
+  text-decoration-color: rgba(0,0,0,.3);
   text-underline-offset: 3px;
 }
 
@@ -299,9 +325,34 @@ html.ai-lock body {
   padding: 14px 16px;
   overflow-x: auto;
   border-radius: 14px;
-  background: rgba(17,17,20,.045);
+  background: rgba(17,17,20,.05);
   font-size: 14.5px;
   line-height: 1.5;
+}
+
+.evolv-ai-v2__prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.evolv-ai-v2__prose table {
+  display: block;
+  margin: 0 0 14px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+
+.evolv-ai-v2__prose th,
+.evolv-ai-v2__prose td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0,0,0,.1);
+  text-align: left;
+}
+
+.evolv-ai-v2__prose th {
+  font-weight: 600;
 }
 
 .evolv-ai-v2__prose blockquote {
