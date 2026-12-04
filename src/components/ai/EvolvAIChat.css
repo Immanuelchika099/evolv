@@ -571,3 +571,10 @@ html.ai-lock body {
     max-width: 88%;
   }
 }
+
+@media (max-width: 800px) {
+  .evolv-ai-v2 .ai-history-row {
+    min-height: 4.9rem;
+    padding: .5rem .35rem;
+  }
+}
