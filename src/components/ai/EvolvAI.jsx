@@ -1503,7 +1503,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           models={[{ key: 'nova-3', name: 'Nova 3', tag: 'Flagship' },{ key: 'nova-mini', name: 'Nova Mini', tag: 'Fast' }]}
           efforts={['Low','Medium','High']} busy={sending} onSend={sendMessage} onStop={stopSending} onAttach={pickFiles}
           onInputChange={value => setHasStartedTyping(Boolean(String(value || '').length))} onDictate={transcribe}
-          className="ai-input-card"
+          fieldClassName="ai-input-card"
           background="#ffffff" color="#24242a" menuBackground="#ffffff" sparkColor="var(--color-accent-blue)"
           sparkBoost={1} width={400} radius={16} maxRows={5} morphDuration={240} squash={0.12} tilt={8} pressScale={0.96}
         />
