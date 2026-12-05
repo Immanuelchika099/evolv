@@ -1456,3 +1456,21 @@ html body #root .daily-routine-page .routine-reminder-note > button * {
   color: #17171b !important;
   -webkit-text-fill-color: #17171b !important;
 }
+
+
+/* Full-width time control for the add-routine form. */
+.daily-routine-page .routine-add-form > .routine-add-time-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.daily-routine-page .routine-add-form > .routine-add-time-field input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
