@@ -454,6 +454,13 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   useKeyboardViewport(pageRef)
 
   const firstName = String(profile?.first_name || profile?.full_name || profile?.name || '').trim().split(/\s+/)[0] || 'there'
+  const [chatWasStartedFresh, setChatWasStartedFresh] = useState(() => {
+    try {
+      return localStorage.getItem('evolv-ai-start-new-chat') === 'true' || !localStorage.getItem('evolv-ai-chat-id')
+    } catch {
+      return false
+    }
+  })
   const [chatId, setChatId] = useState(() => {
     try {
       const startNewChat = localStorage.getItem('evolv-ai-start-new-chat') === 'true'
@@ -871,6 +878,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
     setHistoryOpen(false)
     setPressedChatId('')
     setError('')
+    setChatWasStartedFresh(false)
     setChatId(id)
   }
 
@@ -976,6 +984,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
 
 
   function startNewChat() {
+    setChatWasStartedFresh(true)
     setHistoryOpen(false)
     controller.current?.abort()
     controller.current = null
@@ -1542,7 +1551,8 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           {messages.filter(message => !message.hidden).map((message, index, visibleMessages) => {
             const messageKey = String(message.id || index)
             const isTypingMessage = message.role === 'assistant' && typing && index === visibleMessages.length - 1
-            return <article className={`evolv-ai-v2__message evolv-ai-v2__message--${message.role}`} key={messageKey}>
+            const isFirstAssistantMessage = chatWasStartedFresh && message.role === 'assistant' && visibleMessages.findIndex(item => item.role === 'assistant') === index
+            return <article className={`evolv-ai-v2__message evolv-ai-v2__message--${message.role}${isFirstAssistantMessage ? ' evolv-ai-v2__message--first-response' : ''}`} key={messageKey}>
               {message.role === 'user' && message.attachments?.length ? <div className="evolv-ai-v2__attachments">{message.attachments.map((attachment, attachmentIndex) => <div className="evolv-ai-v2__attachment" key={`${attachment.name || 'image'}-${attachmentIndex}`}><img src={attachment.data} alt={attachment.name || 'Attached image'}/></div>)}</div> : null}
               {message.content ? message.role === 'assistant' ? <div className="evolv-ai-v2__prose"><AssistantMessageContent content={message.content} typing={isTypingMessage}/></div> : <div className="evolv-ai-v2__bubble">{message.content}</div> : null}
               {message.role === 'assistant' && message.workout && <WorkoutLoggedCard workout={message.workout}/>}
@@ -1561,7 +1571,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
               <button type="button" role="menuitem" onClick={() => runPromptAction('share')}><Share2 size={16}/><span>Share prompt</span></button>
             </div>
           </div>}
-          {sending && !typing && <article className="evolv-ai-v2__message evolv-ai-v2__message--assistant evolv-ai-v2__message--thinking"><span className="evolv-ai-v2__typing" role="status" aria-label="EVOLV is thinking"/></article>}
+          {sending && !typing && <article className={`evolv-ai-v2__message evolv-ai-v2__message--assistant evolv-ai-v2__message--thinking${chatWasStartedFresh && messagesLoaded && !messages.some(message => message.role === 'assistant') ? ' evolv-ai-v2__message--first-response' : ''}`}><span className="evolv-ai-v2__typing" role="status" aria-label="EVOLV is thinking"/></article>}
           <div ref={bottomRef}/>
         </div>
         {showScrollToBottom && messages.length > 0 && <button type="button" className="evolv-ai-v2__scroll-latest" aria-label="Scroll to latest messages" title="Latest messages" onClick={() => {const node=messagesRef.current;if(!node)return;shouldAutoScrollRef.current=true;node.scrollTo({top:node.scrollHeight,behavior:'smooth'})}}><ArrowDown size={19} strokeWidth={2.2}/></button>}
