@@ -1462,16 +1462,12 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
               if (action === 'history') openChatHistory()
               if (action === 'share') void shareCurrentChat()
               if (action === 'pin') togglePinCurrentChat()
-              if (action === 'project') addCurrentChatToProject()
-              if (action === 'files') setUploadedFilesOpen(true)
-              if (action === 'find') { setFindInChat(true); setChatSearch('') }
               if (action === 'archive') archiveCurrentChat()
               if (action === 'delete') void deleteCurrentChat()
               event.target.value = ''
             }}>
               <option value="" disabled>More options</option><option value="history">Chat history</option><option value="share">Share chat</option>
-              <option value="pin">{pinnedChat.includes(chatId) ? 'Unpin chat' : 'Pin chat'}</option><option value="project">Add to project</option>
-              <option value="files">Uploaded files</option><option value="find">Find in chat</option><option value="archive">Archive chat</option><option value="delete">Delete chat</option>
+              <option value="pin">{pinnedChat.includes(chatId) ? 'Unpin chat' : 'Pin chat'}</option><option value="archive">Archive chat</option><option value="delete">Delete chat</option>
             </select>
           </div>
         </div>
