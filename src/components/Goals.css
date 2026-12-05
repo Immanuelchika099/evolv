@@ -56,7 +56,7 @@
 .gl-new {
   display:inline-flex; flex:none; align-items:center; justify-content:center; gap:7px; min-height:43px;
   padding:0 15px; border:0; border-radius:999px; background:#17171b; color:#fff;
-  font:650 13px inherit; font-family:inherit; font-size:13px; font-weight:750; white-space:nowrap;
+  font-family:inherit; font-size:13px; font-weight:750; white-space:nowrap;
   cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .15s ease;
 }
 .gl-new:active { transform:scale(.97); }
@@ -116,8 +116,10 @@
 }
 .gl-checkin-done { margin-top:10px; }
 .gl-ms { display:grid; margin:0; padding:0; list-style:none; }
+.gl-ms__item { display:flex; align-items:center; gap:8px; border-top:1px solid var(--gl-line); }
+.gl-ms__item:first-child { border-top:0; }
 .gl-ms__row { display:flex; align-items:center; gap:10px; width:100%; padding:11px 0; border:0; border-top:1px solid var(--gl-line); background:none; color:#24242a; text-align:left; font:inherit; font-size:13px; cursor:pointer; }
-.gl-ms li:first-child .gl-ms__row { border-top:0; }
+.gl-ms__delete { display:grid; place-items:center; flex:none; width:30px; height:30px; border:0; border-radius:10px; color:#a0a0a8; background:transparent; }
 .gl-tick { display:grid; place-items:center; flex:none; width:22px; height:22px; box-sizing:border-box; border:1.7px solid rgba(60,60,67,.28); border-radius:50%; color:transparent; transition:background .2s ease,border-color .2s ease; }
 .gl-ms__row.is-done .gl-tick { color:#fff; border-color:var(--c); background:var(--c); }
 .gl-ms__row.is-done .gl-ms__label { color:#92929a; text-decoration:line-through; }
