@@ -20,7 +20,7 @@ const defaults = [
   { id: 'lunch', label: 'Lunch', time: '13:00', group: 'Afternoon', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'dinner', label: 'Dinner', time: '19:00', group: 'Evening', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'winddown', label: 'Wind down', time: '21:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
-  { id: 'bedtime', label: 'Bedtime', time: '22:30', group: 'Night', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
+  { id: 'bedtime', label: 'Bedtime', time: '22:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
 ]
 
 const routineVisuals = {
