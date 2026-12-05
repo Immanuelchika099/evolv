@@ -715,20 +715,26 @@ function NotificationsPage({ pageProps }) {
     { id: 'all', label: 'All' },
     { id: 'daily', label: 'Daily check-ins' },
     { id: 'hydration', label: 'Hydration' },
-    { id: 'reflection', label: 'Reflections' }
+    { id: 'reflection', label: 'Reflections' },
+    { id: 'routine', label: 'Routine' }
   ]
-  const filterKinds = { all: () => true, daily: item => item.kind === 'morning', hydration: item => item.kind === 'hydration', reflection: item => item.kind === 'reflection' }
+  const filterKinds = { all: () => true, daily: item => item.kind === 'morning', hydration: item => item.kind === 'hydration', reflection: item => item.kind === 'reflection', routine: item => String(item.kind || '').startsWith('routine_') }
   const filteredItems = notifications.filter(filterKinds[filter] || filterKinds.all).slice()
     .sort((a, b) => (getDate(b)?.getTime() || 0) - (getDate(a)?.getTime() || 0))
   const groupOrder = ['Today', 'Yesterday', 'This week', 'Earlier']
   const grouped = groupOrder.map(label => ({ label, items: filteredItems.filter(item => groupLabel(item) === label) })).filter(group => group.items.length)
   const selectedVisible = filteredItems.filter(item => selectedIds.includes(item.id))
   const allVisibleSelected = filteredItems.length > 0 && selectedVisible.length === filteredItems.length
-  const notificationCopy = item => ({
-    morning: { title: 'A fresh start', detail: 'Your daily check-in is ready.', Icon: Sunrise },
-    hydration: { title: 'Time for a water break', detail: 'Take a moment to hydrate.', Icon: Droplets },
-    reflection: { title: 'Your day in review', detail: 'A little time to reflect.', Icon: NotebookPen }
-  }[item.kind] || { title: 'A note from EVOLV', detail: 'You have a new reminder.', Icon: Bell })
+  const notificationCopy = item => {
+    const fallback = ({
+      morning: { title: 'A fresh start', detail: 'Your daily check-in is ready.', Icon: Sunrise },
+      hydration: { title: 'Time for a water break', detail: 'Take a moment to hydrate.', Icon: Droplets },
+      reflection: { title: 'Your day in review', detail: 'A little time to reflect.', Icon: NotebookPen }
+    })[item.kind] || (String(item.kind || '').startsWith('routine_')
+      ? { title: String(item.kind).replace(/^routine_/, '').replace(/[-_]/g, ' '), detail: 'A reminder from your daily routine.', Icon: Bell }
+      : { title: 'A note from EVOLV', detail: 'You have a new reminder.', Icon: Bell })
+    return { ...fallback, title: item.title || fallback.title, detail: item.body || fallback.detail }
+  }
   const timeLabel = item => {
     const date = getDate(item)
     if (!date) return ''
