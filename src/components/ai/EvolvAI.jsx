@@ -305,6 +305,7 @@ function useKeyboardViewport(pageRef) {
   useEffect(() => {
     const page = pageRef.current
     if (!page) return undefined
+
     const viewport = window.visualViewport
     const root = document.documentElement
     const body = document.body
@@ -324,40 +325,74 @@ function useKeyboardViewport(pageRef) {
     body.style.left = '0'
     body.style.right = '0'
     body.style.width = '100%'
+
     let frame = 0
-    let lastHeight = NaN
-    let lastTop = NaN
+    let followupTimers = []
+    let lastHeight = ''
+    let lastTop = ''
     let lastBottom = ''
-    const update = () => {
+
+    const measure = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        const height = viewport?.height || window.innerHeight
-        const top = viewport?.offsetTop || 0
-        const keyboardOpen = Boolean(viewport && Math.max(window.innerHeight, root.clientHeight) - height > 120)
-        if (!Number.isFinite(lastHeight) || Math.abs(height - lastHeight) > 1) {
-          page.style.setProperty('--ai-visible-height', height + 'px')
+        const input = page.querySelector('.prompt-bar__input')
+        const inputFocused = Boolean(input && document.activeElement === input)
+        const layoutHeight = Math.max(window.innerHeight, root.clientHeight)
+        const viewportHeight = viewport?.height || window.innerHeight
+        const keyboardOpen = inputFocused && Boolean(viewport && layoutHeight - viewportHeight > 120)
+
+        // Never carry a keyboard-sized measurement into the closed state.
+        const height = keyboardOpen ? viewportHeight + 'px' : '100dvh'
+        const top = keyboardOpen ? (viewport?.offsetTop || 0) + 'px' : '0px'
+        const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 10px)'
+
+        const messages = page.querySelector('.evolv-ai-v2__scroll')
+        const wasNearBottom = messages
+          ? messages.scrollHeight - messages.scrollTop - messages.clientHeight < 56
+          : false
+
+        if (height !== lastHeight) {
+          page.style.setProperty('--ai-visible-height', height)
           lastHeight = height
         }
-        if (!Number.isFinite(lastTop) || Math.abs(top - lastTop) > 1) {
-          page.style.setProperty('--ai-visible-top', top + 'px')
+        if (top !== lastTop) {
+          page.style.setProperty('--ai-visible-top', top)
           lastTop = top
         }
-        const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 10px)'
         if (bottom !== lastBottom) {
           page.style.setProperty('--ai-composer-bottom-space', bottom)
           lastBottom = bottom
         }
+
+        if (messages && wasNearBottom) {
+          messages.scrollTop = messages.scrollHeight
+        }
       })
     }
-    update()
-    viewport?.addEventListener('resize', update)
-    viewport?.addEventListener('scroll', update)
-    window.addEventListener('resize', update)
+
+    const onFocusOut = () => {
+      measure()
+      followupTimers.forEach(clearTimeout)
+      followupTimers = [100, 300, 600].map(delay => window.setTimeout(measure, delay))
+    }
+
+    measure()
+    viewport?.addEventListener('resize', measure)
+    viewport?.addEventListener('scroll', measure)
+    window.addEventListener('resize', measure)
+    window.addEventListener('orientationchange', measure)
+    document.addEventListener('focusin', measure)
+    document.addEventListener('focusout', onFocusOut)
+
     return () => {
       cancelAnimationFrame(frame)
-      viewport?.removeEventListener('resize', update)
-      viewport?.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      followupTimers.forEach(clearTimeout)
+      viewport?.removeEventListener('resize', measure)
+      viewport?.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('orientationchange', measure)
+      document.removeEventListener('focusin', measure)
+      document.removeEventListener('focusout', onFocusOut)
       page.style.removeProperty('--ai-visible-height')
       page.style.removeProperty('--ai-visible-top')
       page.style.removeProperty('--ai-composer-bottom-space')
