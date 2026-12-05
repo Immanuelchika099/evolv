@@ -189,7 +189,7 @@ async function generatePersonalNotification(admin, userId, profile, date, slot) 
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: { temperature: 0.7, responseMimeType: "application/json", maxOutputTokens: 160 }
           }),
-          signal: AbortSignal.timeout(20000)
+          signal: AbortSignal.timeout(7000)
         })
         if (!response.ok) {
           const detail = (await response.text()).slice(0, 300)
@@ -312,6 +312,9 @@ Deno.serve(async (req) => {
   let sent = 0
   let skippedDuplicate = 0
   let removed = 0
+  let routineChecked = 0
+  let routineSent = 0
+  let routineFailed = 0
   const now = new Date()
 
   // A user can have several active devices (e.g. iPhone Home Screen + another browser).
@@ -350,6 +353,46 @@ Deno.serve(async (req) => {
     const lastSent = row.last_sent || {}
 
     if (inQuietHours(clock, preferences)) continue
+
+    const routineReminders = Array.isArray(preferences.routineReminders) ? preferences.routineReminders : []
+    for (const reminder of routineReminders) {
+      if (!reminder || reminder.enabled === false || !reminder.id || !reminder.time) continue
+      const kind = "routine_" + String(reminder.id).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32)
+      const leadMinutes = Math.min(720, Math.max(0, Number(preferences.routineReminderLeadMinutes ?? reminder.leadMinutes ?? 10)))
+      const target = minutesBefore(String(reminder.time), leadMinutes)
+      if (inQuietHours(clock, preferences) || !isDue(clock, target)) continue
+      const { error: claimError } = await admin.from("notification_delivery_log").insert({
+        user_id: row.user_id, delivery_date: clock.date, kind
+      })
+      if (claimError) {
+        if (claimError.code === "23505") { skippedDuplicate += 1; continue }
+        console.error("EVOLV routine reminder claim failed", claimError.message)
+        continue
+      }
+      routineChecked += 1
+      const label = String(reminder.label || "Your next routine").slice(0, 80)
+      const payload = {
+        title: leadMinutes === 0 ? "It’s time for " + label.toLowerCase() : label + " in " + leadMinutes + (leadMinutes === 1 ? " minute" : " minutes"),
+        body: leadMinutes === 0 ? "Your planned routine is scheduled for now." : "A gentle heads-up from EVOLV. Get ready when you can.",
+        icon: "/evolv-mark.svg", badge: "/evolv-mark.svg",
+        tag: "evolv-" + kind, url: "/dashboard",
+        data: { reminder: kind, routineId: reminder.id },
+        actions: [{ action: "open", title: "Open EVOLV" }]
+      }
+      try {
+        const deliveredToDevices = await sendToAllDevices(row.user_id, payload, kind)
+        if (!deliveredToDevices) throw new Error("No active device accepted the routine reminder.")
+        routineSent += deliveredToDevices
+        lastSent[kind] = clock.date
+      } catch (pushError) {
+        routineFailed += 1
+        console.error("EVOLV routine push failed for all devices", JSON.stringify({
+          userId: row.user_id, kind, error: String(pushError?.message || pushError)
+        }))
+        await admin.from("notification_delivery_log").delete()
+          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
+      }
+    }
 
     for (const [kind, message] of Object.entries(DEFAULTS)) {
       const frequency = Math.max(1, Math.min(6, Number(preferences.aiNotificationFrequency) || 1))
@@ -430,42 +473,7 @@ Deno.serve(async (req) => {
           .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
       }
     }
-    const routineReminders = Array.isArray(preferences.routineReminders) ? preferences.routineReminders : []
-    for (const reminder of routineReminders) {
-      if (!reminder || reminder.enabled === false || !reminder.id || !reminder.time) continue
-      const kind = "routine_" + String(reminder.id).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32)
-      const leadMinutes = Math.min(720, Math.max(0, Number(preferences.routineReminderLeadMinutes ?? reminder.leadMinutes ?? 10)))
-      const target = minutesBefore(String(reminder.time), leadMinutes)
-      if (inQuietHours(clock, preferences) || !isDue(clock, target)) continue
-      const { error: claimError } = await admin.from("notification_delivery_log").insert({
-        user_id: row.user_id, delivery_date: clock.date, kind
-      })
-      if (claimError) {
-        if (claimError.code === "23505") { skippedDuplicate += 1; continue }
-        console.error("EVOLV routine reminder claim failed", claimError.message)
-        continue
-      }
-      const label = String(reminder.label || "Your next routine").slice(0, 80)
-      const payload = {
-        title: leadMinutes === 0 ? "It’s time for " + label.toLowerCase() : label + " in " + leadMinutes + (leadMinutes === 1 ? " minute" : " minutes"),
-        body: leadMinutes === 0 ? "Your planned routine is scheduled for now." : "A gentle heads-up from EVOLV. Get ready when you can.",
-        icon: "/evolv-mark.svg", badge: "/evolv-mark.svg",
-        tag: "evolv-" + kind, url: "/dashboard",
-        data: { reminder: kind, routineId: reminder.id },
-        actions: [{ action: "open", title: "Open EVOLV" }]
-      }
-      try {
-        const deliveredToDevices = await sendToAllDevices(row.user_id, payload, kind)
-        if (!deliveredToDevices) throw new Error("No active device accepted the routine reminder.")
-        lastSent[kind] = clock.date
-      } catch (pushError) {
-        console.error("EVOLV routine push failed for all devices", JSON.stringify({
-          userId: row.user_id, kind, error: String(pushError?.message || pushError)
-        }))
-        await admin.from("notification_delivery_log").delete()
-          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
-      }
-    }
+
 
 
     await admin
@@ -557,6 +565,9 @@ Deno.serve(async (req) => {
     checked: rows?.length || 0,
     sent,
     skippedDuplicate,
+    routineChecked,
+    routineSent,
+    routineFailed,
     alarmsChecked: alarms?.length || 0,
     alarmsSent,
     alarmsSkipped,
