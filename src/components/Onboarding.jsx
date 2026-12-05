@@ -272,7 +272,7 @@ export default function Onboarding({ initialScreen = "account", initialAuthMode 
         </button>
         <p className="ev-fine">By continuing you agree to the <a href="/terms" onClick={(event) => { event.preventDefault(); onLegal?.("terms") }}>Terms of Service</a> and <a href="/privacy" onClick={(event) => { event.preventDefault(); onLegal?.("privacy") }}>Privacy Policy</a>.</p>
       </> : <>
-        <div className="ev-account-heading"><h1 className="ev-h">{accountMode === "login" ? "Sign in with email." : "Your email, your Evolv."}</h1><p className="ev-sub">{accountMode === "login" ? "Enter your details to continue." : "Create your account and take it one day at a time."}</p></div>
+        <div className="ev-account-heading"><h1 className="ev-h">{accountMode === "login" ? "Sign in with email." : <>Your journey<br />starts here.</>}</h1><p className="ev-sub">{accountMode === "login" ? "Enter your details to continue." : "Create your account and take it one day at a time."}</p></div>
         <label className="ev-field"><Mail /><input type="email" inputMode="email" autoComplete="email" placeholder="Email address" value={d.email} onChange={(e) => { set("email", e.target.value); setAuthMessage(""); }} /></label>
         <label className="ev-field ev-password-field"><Svg width="18" height="18"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></Svg><input type="password" autoComplete={accountMode === "login" ? "current-password" : "new-password"} placeholder={accountMode === "login" ? "Password" : "Create password"} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {err && <p className="ev-err" role="alert">{err}</p>}
