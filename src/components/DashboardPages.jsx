@@ -428,9 +428,12 @@ function GoalsPage({ pageProps }) {
     const wasEditing = !!editingGoal
     runRoadmapAnimation(async () => {
       const savedGoal = await (wasEditing ? saveGoalEdit(event) : createGoal(event))
-      if (!wasEditing && savedGoal?.id) {
-        await generateGoalPlan(savedGoal)
-        setExpandedGoalId(savedGoal.id)
+      if (savedGoal?.id) {
+        if (!wasEditing) {
+          await generateGoalPlan(savedGoal)
+          setExpandedGoalId(savedGoal.id)
+        }
+        setIsCreating(false)
       }
     })
   }
