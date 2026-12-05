@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Share } from 'lucide-react'
+import { Share, Smartphone } from 'lucide-react'
 import './PWAInstallPrompt.css'
 
 function isIOS() {
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  return /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 }
 
@@ -19,73 +19,57 @@ function isAndroid() {
   return /Android/i.test(navigator.userAgent)
 }
 
-function isMobile() {
-  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-}
-
 export default function PWAInstallPrompt() {
-  const [installEvent, setInstallEvent] = useState(null)
+  const [installEvent, setInstallEvent] = useState(() => window.__evolvDeferredInstallPrompt || null)
   const [visible, setVisible] = useState(false)
-  const [ios, setIos] = useState(false)
   const [showInstructions, setShowInstructions] = useState(false)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    if (!isMobile() || isStandalone()) return
+    // This card is a first-signup moment for Android only, not a recurring
+    // install advertisement for people who already use EVOLV.
+    if (!isAndroid() || isStandalone()) return
 
-    const iosDevice = isIOS()
-    const androidDevice = isAndroid()
-    setIos(iosDevice)
+    const newUserId = localStorage.getItem('evolv-install-after-signup')
+    if (!newUserId) return
 
-    const dismissedUntil = Number(localStorage.getItem('evolv-install-dismissed-until') || 0)
-    if (dismissedUntil > Date.now()) return
-
-    function handleBeforeInstallPrompt(event) {
-      event.preventDefault()
-      setInstallEvent(event)
-      setVisible(true)
+    const seenKey = `evolv-install-prompted:${newUserId}`
+    if (localStorage.getItem(seenKey) || window.__evolvInstallPromptShownThisSession) {
+      localStorage.removeItem('evolv-install-after-signup')
+      return
     }
 
-    function handleInstalled() {
-      setVisible(false)
+    window.__evolvInstallPromptShownThisSession = true
+    localStorage.setItem(seenKey, 'true')
+    localStorage.removeItem('evolv-install-after-signup')
+
+    if (window.__evolvDeferredInstallPrompt) {
+      setInstallEvent(window.__evolvDeferredInstallPrompt)
+    }
+    setVisible(true)
+
+    const handleInstallAvailable = () => {
+      if (window.__evolvDeferredInstallPrompt) {
+        setInstallEvent(window.__evolvDeferredInstallPrompt)
+      }
+    }
+    const handleInstalled = () => {
+      window.__evolvDeferredInstallPrompt = null
       setInstallEvent(null)
-      localStorage.removeItem('evolv-install-dismissed-until')
+      setVisible(false)
     }
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+    window.addEventListener('evolv-install-available', handleInstallAvailable)
     window.addEventListener('appinstalled', handleInstalled)
 
-    // iOS does not expose a native install prompt, so explain its
-    // Share → Add to Home Screen flow directly in the welcome screen.
-    if (iosDevice) {
-      const timer = window.setTimeout(() => setVisible(true), 700)
-      return () => {
-        window.clearTimeout(timer)
-        window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-        window.removeEventListener('appinstalled', handleInstalled)
-      }
-    }
-
-    // Some Android browsers do not expose beforeinstallprompt.
-    if (androidDevice) {
-      const timer = window.setTimeout(() => setVisible(true), 1200)
-      return () => {
-        window.clearTimeout(timer)
-        window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-        window.removeEventListener('appinstalled', handleInstalled)
-      }
-    }
-
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      window.removeEventListener('evolv-install-available', handleInstallAvailable)
       window.removeEventListener('appinstalled', handleInstalled)
     }
   }, [])
 
   useEffect(() => {
     if (!visible) return
-
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
@@ -96,35 +80,27 @@ export default function PWAInstallPrompt() {
   if (!visible) return null
 
   function dismiss() {
-    localStorage.setItem(
-      'evolv-install-dismissed-until',
-      String(Date.now() + 1000 * 60 * 60 * 24 * 7)
-    )
     setVisible(false)
     setShowInstructions(false)
   }
 
   async function continueInstall() {
-    if (ios) {
-      // iOS requires the user to use Safari's Share menu; a website
-      // cannot open Add to Home Screen or install itself automatically.
-      dismiss()
-      return
-    }
-
+    // Calling prompt() directly from this button click preserves the browser's
+    // required user gesture. Supported Android browsers open their native flow.
     if (installEvent) {
+      const deferredPrompt = installEvent
       setBusy(true)
       try {
-        installEvent.prompt()
-        const result = await installEvent.userChoice
+        await deferredPrompt.prompt()
+        const result = await deferredPrompt.userChoice
         if (result?.outcome === 'accepted') {
-          setVisible(false)
+          window.__evolvDeferredInstallPrompt = null
           setInstallEvent(null)
-          setShowInstructions(false)
+          setVisible(false)
           return
         }
       } catch {
-        // Fall back to browser-menu instructions below.
+        // If the browser rejects the native prompt, show its manual install path.
       } finally {
         setBusy(false)
       }
@@ -133,50 +109,39 @@ export default function PWAInstallPrompt() {
     setShowInstructions(true)
   }
 
+  const ios = isIOS()
+
   return createPortal(
     <div className="pwa-install-wrap" role="dialog" aria-modal="true" aria-labelledby="pwa-install-title">
       <section className="pwa-install-card">
+        <div className="pwa-install-icon" aria-hidden="true"><Smartphone size={25} strokeWidth={1.8} /></div>
         <div className="pwa-install-copy">
-          <h1 id="pwa-install-title">Welcome to Evolv</h1>
-          <p>For the best experience we strongly recommend installing the web app:</p>
+          <span className="pwa-install-eyebrow">YOUR SPACE, ONE TAP AWAY</span>
+          <h1 id="pwa-install-title">Install EVOLV as an app</h1>
+          <p>Get the full-screen experience. Keep EVOLV on your home screen and open it just like any other app.</p>
 
-          {ios ? (
+          {showInstructions ? (
             <div className="pwa-install-steps">
               <div className="pwa-install-step">
-                <span className="pwa-install-step-number">1.</span>
-                <span className="pwa-install-step-content">Tap <span className="pwa-share-symbol" aria-label="Share"><Share size={19} strokeWidth={2.1} /></span></span>
-              </div>
-              <div className="pwa-install-step">
-                <span className="pwa-install-step-number">2.</span>
-                <span className="pwa-install-step-content">Tap <strong>Add to Home Screen</strong></span>
-              </div>
-              <p className="pwa-install-hint">Use Safari's Share button, then choose Add to Home Screen.</p>
-            </div>
-          ) : showInstructions ? (
-            <div className="pwa-install-steps">
-              <div className="pwa-install-step">
-                <span className="pwa-install-step-number">1.</span>
+                <span className="pwa-install-step-number">1</span>
                 <span className="pwa-install-step-content">Open your browser menu.</span>
               </div>
               <div className="pwa-install-step">
-                <span className="pwa-install-step-number">2.</span>
-                <span className="pwa-install-step-content">Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</span>
+                <span className="pwa-install-step-number">2</span>
+                <span className="pwa-install-step-content">Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</span>
               </div>
+              <p className="pwa-install-hint">This browser does not provide a one-tap install prompt, so use its menu to finish adding EVOLV.</p>
             </div>
           ) : (
-            <div className="pwa-install-steps">
-              <div className="pwa-install-step">
-                <span className="pwa-install-step-number">1.</span>
-                <span className="pwa-install-step-content">Tap Continue to open your browser's install prompt.</span>
-              </div>
+            <div className="pwa-install-benefit">
+              <span className="pwa-install-benefit-mark"><Share size={17} strokeWidth={2} /></span>
+              <span>{installEvent ? 'Continue to confirm installation in your browser.' : 'Tap Continue to check for your browser’s install option.'}</span>
             </div>
           )}
 
-          <button className="pwa-install-button" type="button" onClick={continueInstall} disabled={busy}>
-            {busy ? 'Opening…' : 'Continue'}
+          <button className="pwa-install-button" type="button" onClick={showInstructions ? dismiss : continueInstall} disabled={busy}>
+            {busy ? 'Opening install…' : showInstructions ? 'Got it' : 'Continue'}
           </button>
-
-          <button className="pwa-install-later" type="button" onClick={dismiss}>Maybe later</button>
         </div>
       </section>
     </div>,
