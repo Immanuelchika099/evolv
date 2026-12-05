@@ -486,6 +486,18 @@
   );
 }
 
+.evolv-ai-v2__bottom-fade::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+}
+
 .evolv-ai-v2__composer .prompt-bar {
   position: relative;
   z-index: 1;
