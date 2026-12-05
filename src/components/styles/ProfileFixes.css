@@ -1424,82 +1424,105 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 
-/* Confirmation dialog: calm blue surround, refined dark surface, and clean white logout mark. */
-.confirmation-backdrop {
-  background: rgba(0, 0, 0, .82) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(115%) !important;
-  backdrop-filter: blur(18px) saturate(115%) !important;
+/* Logout confirmation: native iOS-style light sheet. */
+.confirmation-backdrop.is-logout-backdrop {
+  background: rgba(20, 22, 26, .28) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
 }
-.confirmation-backdrop .confirmation-modal {
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation {
   box-sizing: border-box !important;
-  width: min(100%, 42rem) !important;
-  padding: 2.8rem !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
-  border-radius: 2.4rem !important;
-  background: linear-gradient(160deg, #151515 0%, #0d0d0d 58%, #080808 100%) !important;
-  box-shadow: 0 2.8rem 8rem rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.055) !important;
-  color: #f4eee8 !important;
+  width: min( calc(100% - 40px), 360px ) !important;
+  padding: 28px 24px 22px !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 28px !important;
+  background: rgba(250,250,252,.96) !important;
+  box-shadow: 0 24px 80px rgba(20,24,32,.2), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  color: #1c1c1e !important;
+  text-align: center !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
-.confirmation-backdrop .confirmation-modal .confirmation-icon:not(.is-destructive) {
-  width: 4.8rem !important;
-  height: 4.8rem !important;
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .confirmation-icon {
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 auto 18px !important;
   display: grid !important;
   place-items: center !important;
-  border: 1px solid rgba(255,255,255,.2) !important;
-  border-radius: 1.5rem !important;
-  background: rgba(255,255,255,.075) !important;
-  color: #fff !important;
+  border: 0 !important;
+  border-radius: 17px !important;
+  background: #e9edf3 !important;
+  color: #303b4b !important;
   box-shadow: none !important;
 }
-.confirmation-backdrop .confirmation-modal .confirmation-icon:not(.is-destructive) svg {
-  width: 2rem !important;
-  height: 2rem !important;
-  color: #fff !important;
-  stroke: #fff !important;
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .confirmation-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: #303b4b !important;
+  stroke: #303b4b !important;
 }
-.confirmation-backdrop .confirmation-modal .section-label {
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .section-label {
   display: block !important;
-  margin-top: 1.8rem !important;
-  color: rgba(244,238,232,.48) !important;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  font-size: 1.1rem !important;
-  font-weight: 500 !important;
-  letter-spacing: .12em !important;
+  margin: 0 0 8px !important;
+  color: #8e8e93 !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: .11em !important;
 }
-.confirmation-backdrop .confirmation-modal h3 {
-  margin: .9rem 0 1rem !important;
-  color: #fff !important;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  font-size: 2.25rem !important;
-  font-weight: 550 !important;
-  letter-spacing: -.025em !important;
-  line-height: 1.25 !important;
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation #profile-confirm-title {
+  margin: 0 0 9px !important;
+  color: #1c1c1e !important;
+  font-size: 22px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.2 !important;
 }
-.confirmation-backdrop .confirmation-modal #profile-confirm-copy {
-  color: rgba(244,238,232,.68) !important;
-  font-size: 1.45rem !important;
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation #profile-confirm-copy {
+  margin: 0 !important;
+  color: #63636a !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
-  line-height: 1.6 !important;
+  line-height: 1.5 !important;
 }
-.confirmation-backdrop .confirmation-modal .profile-modal-actions {
-  gap: 1rem !important;
-  margin-top: 2.4rem !important;
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .profile-modal-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  margin-top: 24px !important;
 }
-.confirmation-backdrop .confirmation-modal .profile-modal-actions button {
-  min-height: 4.8rem !important;
-  border-radius: 1.35rem !important;
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .profile-modal-actions button {
+  min-height: 46px !important;
+  border-radius: 14px !important;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-  font-size: 1.4rem !important;
-  font-weight: 500 !important;
-}
-.confirmation-backdrop .confirmation-modal .settings-cancel-button {
-  border: 1px solid rgba(255,255,255,.12) !important;
-  background: rgba(255,255,255,.045) !important;
-  color: rgba(255,255,255,.86) !important;
-}
-.confirmation-backdrop .confirmation-modal .settings-danger-button:not(:disabled) {
+  font-size: 14px !important;
+  font-weight: 600 !important;
   box-shadow: none !important;
 }
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .settings-cancel-button {
+  border: 1px solid #e4e4e8 !important;
+  background: #f1f1f4 !important;
+  color: #303036 !important;
+}
+.confirmation-backdrop .confirmation-modal.is-logout-confirmation .settings-danger-button {
+  border: 1px solid #d92d36 !important;
+  background: #e53943 !important;
+  color: #fff !important;
+}
+.dashboard .settings-page.profile-v2 .profile-v2-action-icon.is-logout {
+  color: #343b46 !important;
+  background: #e9edf3 !important;
+  border: 0 !important;
+}
+.dashboard .settings-page.profile-v2 .profile-v2-action-icon.is-logout svg {
+  color: #343b46 !important;
+  stroke: #343b46 !important;
+}
+@media (max-width: 520px) {
+  .confirmation-backdrop .confirmation-modal.is-logout-confirmation {
+    padding: 26px 22px 20px !important;
+    border-radius: 26px !important;
+  }
+}
+
 .dashboard .settings-page.profile-v2 .profile-v2-action-row {
   width: 100% !important;
   text-align: left !important;
