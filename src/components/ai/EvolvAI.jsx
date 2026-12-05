@@ -302,92 +302,82 @@ function WorkoutLoggedCard({ workout }) {
 }
 
 function useKeyboardViewport(pageRef) {
-  const [keyboardOpen, setKeyboardOpen] = useState(false)
-
   useEffect(() => {
     const page = pageRef.current
     if (!page) return undefined
-
     const viewport = window.visualViewport
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-
-    // Read the existing dashboard canvas without painting a new page background.
-    const dashboard = document.querySelector('#root .dashboard.dashboard-ai-active')
-    const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
-    const surfaceStyle = surfaceNode ? window.getComputedStyle(surfaceNode) : null
-    const dashboardStyle = dashboard ? window.getComputedStyle(dashboard) : null
-    const bodyStyle = window.getComputedStyle(document.body)
-    const candidates = [
-      surfaceStyle?.getPropertyValue('--evolv-page-canvas').trim(),
-      surfaceStyle?.getPropertyValue('--app-bg').trim(),
-      dashboardStyle?.getPropertyValue('--evolv-page-canvas').trim(),
-      dashboardStyle?.getPropertyValue('--app-bg').trim(),
-      surfaceStyle?.backgroundColor,
-      dashboardStyle?.backgroundColor,
-      bodyStyle.backgroundColor
-    ]
-    const sampledSurface = candidates.find(value =>
-      value && value !== 'transparent' && value !== 'rgba(0, 0, 0, 0)'
-    )
-    if (sampledSurface) page.style.setProperty('--ai-page-bottom-color', sampledSurface)
-
+    const root = document.documentElement
+    const body = document.body
+    const previous = {
+      rootOverflow: root.style.overflow, rootOverscroll: root.style.overscrollBehavior,
+      bodyOverflow: body.style.overflow, bodyOverscroll: body.style.overscrollBehavior,
+      bodyPosition: body.style.position, bodyTop: body.style.top,
+      bodyLeft: body.style.left, bodyRight: body.style.right, bodyWidth: body.style.width,
+    }
+    const scrollY = window.scrollY
+    root.style.overflow = 'hidden'
+    root.style.overscrollBehavior = 'none'
+    body.style.overflow = 'hidden'
+    body.style.overscrollBehavior = 'none'
+    body.style.position = 'fixed'
+    body.style.top = '-' + scrollY + 'px'
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
     let frame = 0
-
-    const applyViewportHeight = () => {
-      if (!viewport) return
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        // On iOS, measure from the AI page's own bottom edge to the
-        // visible viewport bottom. This avoids the layout-viewport/safe-area
-        // mismatch that can leave the composer floating above the keyboard.
-        // Keep Android's existing calculation unchanged.
-        const viewportBottom = viewport.offsetTop + viewport.height
-        const layoutViewportInset = Math.max(0, window.innerHeight - viewportBottom)
-
-        // iOS can keep the app's layout container shorter than the visual
-        // viewport while the keyboard is open. Preserve the signed difference:
-        // a negative bottom value moves the composer down to the keyboard edge
-        // instead of clamping it above the empty gap.
-        const keyboardInset = isIOS
-          ? page.getBoundingClientRect().bottom - viewportBottom
-          : layoutViewportInset
-        const nextInset = `${Math.round(keyboardInset)}px`
-        if (page.style.getPropertyValue('--ai-keyboard-inset') !== nextInset) {
-          page.style.setProperty('--ai-keyboard-inset', nextInset)
+    let lastHeight = NaN
+    let lastTop = NaN
+    let lastBottom = ''
+    const update = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const height = viewport?.height || window.innerHeight
+        const top = viewport?.offsetTop || 0
+        const keyboardOpen = Boolean(viewport && Math.max(window.innerHeight, root.clientHeight) - height > 120)
+        if (window.scrollY !== 0) window.scrollTo(0, 0)
+        if (!Number.isFinite(lastHeight) || Math.abs(height - lastHeight) > 1) {
+          page.style.setProperty('--ai-visible-height', height + 'px')
+          lastHeight = height
         }
-
-        const nextKeyboardState = layoutViewportInset > 120
-        setKeyboardOpen(current => current === nextKeyboardState ? current : nextKeyboardState)
+        if (!Number.isFinite(lastTop) || Math.abs(top - lastTop) > 1) {
+          page.style.setProperty('--ai-visible-top', top + 'px')
+          lastTop = top
+        }
+        const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 10px)'
+        if (bottom !== lastBottom) {
+          page.style.setProperty('--ai-composer-bottom-space', bottom)
+          lastBottom = bottom
+        }
       })
     }
-
-    if (viewport) {
-      applyViewportHeight()
-      viewport.addEventListener('resize', applyViewportHeight)
-      viewport.addEventListener('scroll', applyViewportHeight)
-    } else {
-      page.style.setProperty('--ai-keyboard-inset', '0px')
-    }
-
+    update()
+    viewport?.addEventListener('resize', update)
+    viewport?.addEventListener('scroll', update)
+    window.addEventListener('resize', update)
     return () => {
-      window.cancelAnimationFrame(frame)
-      if (viewport) {
-        viewport.removeEventListener('resize', applyViewportHeight)
-        viewport.removeEventListener('scroll', applyViewportHeight)
-      }
-      page.style.removeProperty('--ai-keyboard-inset')
-      page.style.removeProperty('--ai-page-bottom-color')
+      cancelAnimationFrame(frame)
+      viewport?.removeEventListener('resize', update)
+      viewport?.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      page.style.removeProperty('--ai-visible-height')
+      page.style.removeProperty('--ai-visible-top')
+      page.style.removeProperty('--ai-composer-bottom-space')
+      root.style.overflow = previous.rootOverflow
+      root.style.overscrollBehavior = previous.rootOverscroll
+      body.style.overflow = previous.bodyOverflow
+      body.style.overscrollBehavior = previous.bodyOverscroll
+      body.style.position = previous.bodyPosition
+      body.style.top = previous.bodyTop
+      body.style.left = previous.bodyLeft
+      body.style.right = previous.bodyRight
+      body.style.width = previous.bodyWidth
+      window.scrollTo(0, scrollY)
     }
   }, [pageRef])
-
-  return keyboardOpen
 }
-
 function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentum = 0, logs = [], meals = [], definitions = [] }) {
   const pageRef = useRef(null)
-  const composerRef = useRef(null)
-  const keyboardOpen = useKeyboardViewport(pageRef)
+  useKeyboardViewport(pageRef)
 
   const firstName = String(profile?.first_name || profile?.full_name || profile?.name || '').trim().split(/\s+/)[0] || 'there'
   const [chatId, setChatId] = useState(() => {
@@ -430,31 +420,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   const [pendingCalendarEvent, setPendingCalendarEvent] = useState(null)
   const [chatHistory, setChatHistory] = useState([])
   const [historyOpen, setHistoryOpen] = useState(false)
-  useEffect(() => {
-    const page = pageRef.current
-    const composer = composerRef.current
-    if (!page) return undefined
-
-    if (!composer) {
-      page.style.setProperty('--ai-composer-height', '0px')
-      return () => page.style.removeProperty('--ai-composer-height')
-    }
-
-    const measureComposer = () => {
-      page.style.setProperty('--ai-composer-height', `${Math.ceil(composer.getBoundingClientRect().height)}px`)
-    }
-
-    measureComposer()
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureComposer) : null
-    observer?.observe(composer)
-    window.addEventListener('resize', measureComposer)
-
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('resize', measureComposer)
-      page.style.removeProperty('--ai-composer-height')
-    }
-  }, [historyOpen])
   const [historyLoading, setHistoryLoading] = useState(false)
   const [pressedChatId, setPressedChatId] = useState('')
   const [historySelectionMode, setHistorySelectionMode] = useState(false)
@@ -721,7 +686,12 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
     const nodes = Array.from(messagesRef.current?.querySelectorAll('.evolv-ai-v2__message') || [])
     const match = nodes.find(node => node.textContent?.toLowerCase().includes(query))
     if (match) {
-      match.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      const box = messagesRef.current
+      if (box) {
+        const outer = box.getBoundingClientRect()
+        const inner = match.getBoundingClientRect()
+        box.scrollTo({ top: box.scrollTop + inner.top - outer.top - (box.clientHeight - inner.height) / 2, behavior: 'smooth' })
+      }
       
     } else {
       setError('No matching message found in this chat.')
@@ -1416,7 +1386,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           </div>
         </div>
       </header>
-      {findInChat && (<form className="ai-chat-find-panel" onSubmit={event => { event.preventDefault(); findMatchingMessage(); }}><input autoFocus value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Find in this chat…" aria-label="Find in this chat" /><button type="submit" aria-label="Find next"><Search size={15} /></button><button type="button" aria-label="Close find in chat" onClick={() => { setFindInChat(false); setChatSearch(""); }}><X size={15} /></button></form>)}
+      {findInChat && (<form className="ai-chat-find-panel" onSubmit={event => { event.preventDefault(); findMatchingMessage(); }}><input value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Find in this chat…" aria-label="Find in this chat" /><button type="submit" aria-label="Find next"><Search size={15} /></button><button type="button" aria-label="Close find in chat" onClick={() => { setFindInChat(false); setChatSearch(""); }}><X size={15} /></button></form>)}
       {uploadedFilesOpen && (
         <div className="ai-uploaded-files-overlay" role="dialog" aria-modal="true" aria-label="Uploaded files" onMouseDown={event => { if (event.target === event.currentTarget) setUploadedFilesOpen(false) }}>
           <section className="ai-uploaded-files-sheet">
@@ -1554,7 +1524,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         />
       )}
       {error && <p className="auth-error" role="alert">{error}</p>}
-      {!historyOpen && <footer ref={composerRef} className="evolv-ai-v2__composer">
+      {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
           sources={[
