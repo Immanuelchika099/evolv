@@ -9,6 +9,7 @@ import {
   Utensils, Sparkles, Send, Sunrise, X, LineChart, ChevronDown
 } from 'lucide-react'
 import './DashboardPages.css'
+import './styles/GoalsExperience.css'
 import './styles/Notifications.css'
 import { AvatarPortrait } from './AvatarStudio'
 import '../styles/tokens.css'
