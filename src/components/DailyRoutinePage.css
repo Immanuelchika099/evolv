@@ -1474,3 +1474,42 @@ html body #root .daily-routine-page .routine-reminder-note > button * {
   box-sizing: border-box;
   margin: 0;
 }
+
+
+/* Keep the add-routine time control inside the card on narrow screens. */
+html body #root .dashboard .daily-routine-page .routine-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+html body #root .dashboard .daily-routine-page .routine-add-form > *,
+html body #root .dashboard .daily-routine-page .routine-add-time-field {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+html body #root .dashboard .daily-routine-page .routine-add-form > .routine-add-time-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+html body #root .dashboard .daily-routine-page .routine-add-form .routine-add-time-field input[type="time"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  inline-size: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding-inline: .75rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+html body #root .dashboard .daily-routine-page .routine-add-form .routine-add-time-field input[type="time"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
