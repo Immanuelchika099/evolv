@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 function renderInlineMarkdown(text, keyPrefix = 'inline') {
   const parts = String(text || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*|\`[^\`]+\`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<]+)/g)
@@ -1429,7 +1430,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           </section>
         </div>
       )}
-      {historyOpen && (
+      {historyOpen && createPortal(
         <div
           className="ai-history-overlay"
           role="dialog"
@@ -1505,7 +1506,8 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
               </div>
             )}
           </section>
-        </div>
+        </div>,
+        document.body
       )}
       <main className="evolv-ai-v2__scroll" ref={messagesRef} tabIndex="-1">
         <div className={`evolv-ai-v2__thread${!messages.length && !hasStartedTyping ? " evolv-ai-v2__thread--empty" : ""}`}>
