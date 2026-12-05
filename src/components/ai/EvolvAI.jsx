@@ -308,6 +308,8 @@ function useKeyboardViewport(pageRef) {
     if (!page) return undefined
 
     const viewport = window.visualViewport
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
     // Read the existing dashboard canvas without painting a new page background.
     const dashboard = document.querySelector('#root .dashboard.dashboard-ai-active')
@@ -335,8 +337,14 @@ function useKeyboardViewport(pageRef) {
       if (!viewport) return
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
-        const keyboardInset = Math.max(0, window.innerHeight - (viewport.offsetTop + viewport.height))
-        const nextInset = `${keyboardInset}px`
+        // On iOS, measure from the AI page's own bottom edge to the
+        // visible viewport bottom. This avoids the layout-viewport/safe-area
+        // mismatch that can leave the composer floating above the keyboard.
+        // Keep Android's existing calculation unchanged.
+        const keyboardInset = isIOS
+          ? Math.max(0, page.getBoundingClientRect().bottom - (viewport.offsetTop + viewport.height))
+          : Math.max(0, window.innerHeight - (viewport.offsetTop + viewport.height))
+        const nextInset = `${Math.round(keyboardInset)}px`
         if (page.style.getPropertyValue('--ai-keyboard-inset') !== nextInset) {
           page.style.setProperty('--ai-keyboard-inset', nextInset)
         }
