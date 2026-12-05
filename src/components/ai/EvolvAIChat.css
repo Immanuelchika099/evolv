@@ -154,7 +154,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   z-index: 1;
-  padding: calc(var(--ai-top-controls-height, 62px) + 8px) var(--ai-gutter) calc(var(--ai-composer-height, 90px) + 8px);
+  padding: calc(var(--ai-top-controls-height, 62px) + 8px) var(--ai-gutter) calc(var(--ai-composer-height, 90px) + var(--ai-composer-bottom-space, calc(env(safe-area-inset-bottom, 0px) + 8px)) + 8px);
   box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
