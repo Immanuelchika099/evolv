@@ -1,6 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+function formatHistoryTime(value) {
+  const date = new Date(value)
+  const today = new Date()
+  const start = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.floor((start(today) - start(date)) / 86400000)
+  return days < 2
+    ? date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    : date.toLocaleDateString([], { day: 'numeric', month: 'short' })
+}
+
 function renderInlineMarkdown(text, keyPrefix = 'inline') {
   const parts = String(text || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*|\`[^\`]+\`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<]+)/g)
   return parts.map((part, index) => {
@@ -478,9 +488,25 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   const [chatHistory, setChatHistory] = useState([])
   const [historyOpen, setHistoryOpen] = useState(false)
   const [historyLoading, setHistoryLoading] = useState(false)
+  const [historyQuery, setHistoryQuery] = useState('')
   const [pressedChatId, setPressedChatId] = useState('')
   const [historySelectionMode, setHistorySelectionMode] = useState(false)
   const [selectedHistoryIds, setSelectedHistoryIds] = useState([])
+  const historyGroups = (() => {
+    const query = historyQuery.trim().toLowerCase()
+    const grouped = new Map()
+    ;[...chatHistory]
+      .filter(chat => !query || (String(chat.title || '') + ' ' + String(chat.preview || '')).toLowerCase().includes(query))
+      .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+      .forEach(chat => {
+        const date = new Date(chat.updatedAt)
+        const today = new Date()
+        const days = Math.floor((new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() - new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()) / 86400000)
+        const label = days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days < 7 ? 'Previous 7 days' : 'Earlier'
+        grouped.set(label, [...(grouped.get(label) || []), chat])
+      })
+    return [...grouped.entries()]
+  })()
   const historyPressTimerRef = useRef(null)
   const bottomRef = useRef(null)
   const messagesRef = useRef(null)
@@ -1465,80 +1491,44 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         </div>
       )}
       {historyOpen && createPortal(
-        <div
-          className="ai-history-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Previous AI chats"
-          onMouseDown={e => {
-            if (e.target === e.currentTarget) setHistoryOpen(false)
-          }}
-        >
-          <section className="ai-history-sheet">
-            <div className="ai-history-head">
-              <div><h3>{historySelectionMode ? `${selectedHistoryIds.length} selected.` : 'Previous chats.'}</h3></div>
-              <div className="ai-history-head-actions">
-                {chatHistory.length > 0 && !historySelectionMode && (
-                  <button type="button" className="ai-history-select-toggle" onClick={() => { setHistorySelectionMode(true); setSelectedHistoryIds([]) }}>Select</button>
-                )}
-                {historySelectionMode && (
-                  <>
-                    <button type="button" className="ai-history-select-toggle" onClick={selectAllHistoryChats}>Select all</button>
-                    <button type="button" className="ai-history-select-toggle" onClick={closeHistorySelection}>Cancel</button>
-                  </>
-                )}
-                <button type="button" className="ai-history-close" onClick={() => { closeHistorySelection(); setHistoryOpen(false) }} aria-label="Close chat history"><X size={18}/></button>
+        <div className="hx-overlay" role="dialog" aria-modal="true" aria-label="AI chat history" onMouseDown={event => { if (event.target === event.currentTarget) { closeHistorySelection(); setHistoryOpen(false) } }}>
+          <section className="hx">
+            <div className="hx-grabber" aria-hidden="true" />
+            <header className="hx-head">
+              <h1 className="hx-title">History</h1>
+              <div className="hx-head-actions">
+                {historySelectionMode && chatHistory.length > 0 && <button type="button" className="hx-pill" onClick={selectAllHistoryChats}>Select all</button>}
+                <button type="button" className="hx-pill" onClick={() => historySelectionMode ? closeHistorySelection() : (setHistorySelectionMode(true), setSelectedHistoryIds([]))}>{historySelectionMode ? "Done" : "Select"}</button>
+                <button type="button" className="hx-close" onClick={() => { closeHistorySelection(); setHistoryOpen(false) }} aria-label="Close history"><X size={18} /></button>
               </div>
+            </header>
+            <label className="hx-search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input value={historyQuery} onChange={event => setHistoryQuery(event.target.value)} placeholder="Search chats" aria-label="Search chats" />
+            </label>
+            <div className="hx-scroll">
+              {historyLoading ? <div className="hx-empty" role="status"><span className="hx-spinner" aria-hidden="true" />Loading chats</div> : historyGroups.length === 0 ? <p className="hx-empty">{historyQuery ? "No chats match your search." : "No chats yet. Start one below."}</p> : historyGroups.map(([label, items]) => (
+                <section className="hx-section" key={label}>
+                  <h2 className="hx-label">{label}</h2>
+                  <div className="hx-group">
+                    {items.map(chat => {
+                      const isActive = chat.chatId === chatId
+                      const isSelected = selectedHistoryIds.includes(chat.chatId)
+                      return <div className={"hx-row" + (isActive ? " is-active" : "") + (isSelected ? " is-selected" : "")} key={chat.chatId}>
+                        <button type="button" className="hx-row-open" onClick={() => historySelectionMode ? toggleHistorySelection(chat.chatId) : selectChatFromHistory(chat.chatId)}>
+                          {historySelectionMode ? <span className={"hx-check" + (isSelected ? " is-on" : "")} aria-hidden="true">{isSelected ? "✓" : ""}</span> : <span className={"hx-ic" + (isActive ? " is-on" : "")} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg></span>}
+                          <span className="hx-tx"><b>{chat.title || chat.preview || "Untitled chat"}</b><i>{chat.preview && chat.title ? chat.preview : "Your EVOLV AI conversation"}</i></span>
+                          <span className="hx-time">{formatHistoryTime(chat.updatedAt)}</span>
+                        </button>
+                        {!historySelectionMode && <button type="button" className="hx-more" aria-label="Delete chat" title="Delete chat" onClick={() => deleteChatFromHistory(chat.chatId)}><MoreHorizontal size={18} /></button>}
+                      </div>
+                    })}
+                  </div>
+                </section>
+              ))}
             </div>
-            <div className="ai-history-list">
-              {historyLoading ? (
-                <div className="ai-history-loading" role="status" aria-label="Loading chat history">
-                  <span className="ai-history-spinner" aria-hidden="true" />
-                  <span className="ai-history-loading-label">Loading chats</span>
-                </div>
-              ) : chatHistory.length ? chatHistory.map(chat => (
-                <div
-                  className={`ai-history-row${chat.chatId === chatId ? ' active' : ''}${selectedHistoryIds.includes(chat.chatId) ? ' selected' : ''}`}
-                  key={chat.chatId}
-                  onPointerDown={() => beginHistoryPress(chat.chatId)}
-                  onPointerUp={endHistoryPress}
-                  onPointerCancel={endHistoryPress}
-                  onPointerLeave={endHistoryPress}
-                  onContextMenu={e => {
-                    e.preventDefault()
-                    setPressedChatId(chat.chatId)
-                  }}
-                >
-                  <button type="button" className="ai-history-row-select" onClick={() => historySelectionMode ? toggleHistorySelection(chat.chatId) : selectChatFromHistory(chat.chatId)}>
-                    {historySelectionMode && <span className={selectedHistoryIds.includes(chat.chatId) ? 'ai-history-checkbox checked' : 'ai-history-checkbox'} aria-hidden="true">{selectedHistoryIds.includes(chat.chatId) ? <Check size={13} /> : null}</span>}
-                    <span className="ai-history-row-copy">
-                      <strong>{chat.title || chat.preview || 'Untitled chat'}</strong>
-                      <small>{new Date(chat.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · {new Date(chat.updatedAt).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</small>
-                    </span>
-                  </button>
-                  {!historySelectionMode && <button
-                    type="button"
-                    className={pressedChatId === chat.chatId ? 'ai-history-delete visible' : 'ai-history-delete'}
-                    aria-label="Delete chat"
-                    title="Delete chat"
-                    onClick={e => {
-                      e.stopPropagation()
-                      deleteChatFromHistory(chat.chatId)
-                    }}
-                  >
-                    <MoreHorizontal size={17}/>
-                  </button>}
-                </div>
-              )) : (
-                <div className="ai-history-empty"><History size={22}/><strong>No previous chats yet.</strong><p>Your AI conversations will appear here after you send a message.</p></div>
-              )}
-            </div>
-            {historySelectionMode && selectedHistoryIds.length > 0 && (
-              <div className="ai-history-bulk-actions">
-                <button type="button" className="ai-history-bulk-archive" onClick={archiveSelectedHistoryChats}>Archive</button>
-                <button type="button" className="ai-history-bulk-delete" onClick={deleteSelectedHistoryChats}>Delete</button>
-              </div>
-            )}
+            <div className="hx-fade" aria-hidden="true" />
+            {historySelectionMode ? <div className="hx-actions"><button type="button" className="hx-cta hx-archive" disabled={!selectedHistoryIds.length} onClick={archiveSelectedHistoryChats}>Archive</button><button type="button" className="hx-cta is-danger" disabled={!selectedHistoryIds.length} onClick={deleteSelectedHistoryChats}>Delete{selectedHistoryIds.length ? " (" + selectedHistoryIds.length + ")" : ""}</button></div> : <button type="button" className="hx-cta" onClick={() => { setHistoryOpen(false); startNewChat() }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>New chat</button>}
           </section>
         </div>,
         document.body
