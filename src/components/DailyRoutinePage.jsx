@@ -10,8 +10,8 @@ function groupFromTime(time) {
   const [hours] = String(time || '09:00').split(':').map(Number)
   if (hours >= 5 && hours < 12) return 'Morning'
   if (hours >= 12 && hours < 17) return 'Afternoon'
-  if (hours >= 17 && hours < 21) return 'Evening'
-  return 'Night'
+  if (hours >= 17 || hours < 5) return 'Evening'
+  return 'Evening'
 }
 
 const defaults = [
@@ -20,7 +20,7 @@ const defaults = [
   { id: 'breakfast', label: 'Breakfast', time: '08:00', group: 'Morning', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'lunch', label: 'Lunch', time: '13:00', group: 'Afternoon', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
   { id: 'dinner', label: 'Dinner', time: '19:00', group: 'Evening', enabled: false, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'meal' },
-  { id: 'winddown', label: 'Wind down', time: '21:30', group: 'Night', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
+  { id: 'winddown', label: 'Wind down', time: '21:30', group: 'Evening', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
   { id: 'bedtime', label: 'Bedtime', time: '22:30', group: 'Night', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], icon: 'moon' },
 ]
 
@@ -456,10 +456,10 @@ export default function DailyRoutinePage({ pageProps }) {
           <button type="submit" className="routine-add-submit">Add to my routine</button>
         </form>}
         <div className="routine-group-switcher" role="tablist" aria-label="Routine time of day">
-          {['Morning', 'Afternoon', 'Evening', 'Night'].map(group => <button type="button" role="tab" aria-selected={activeRoutineGroup === group} className={activeRoutineGroup === group ? 'is-active' : ''} key={group} onClick={() => setActiveRoutineGroup(group)}>{group}</button>)}
+          {['Morning', 'Afternoon', 'Evening'].map(group => <button type="button" role="tab" aria-selected={activeRoutineGroup === group} className={activeRoutineGroup === group ? 'is-active' : ''} key={group} onClick={() => setActiveRoutineGroup(group)}>{group}</button>)}
         </div>
         <div className="routine-schedule-list">
-          {['Morning', 'Afternoon', 'Evening', 'Night'].filter(group => group === activeRoutineGroup).map(group => {
+          {['Morning', 'Afternoon', 'Evening'].filter(group => group === activeRoutineGroup).map(group => {
             const groupItems = items.filter(item => item.group === group).sort((a, b) => a.time.localeCompare(b.time))
             return <div className="routine-group" key={group}>
               <h3>{group}</h3>
