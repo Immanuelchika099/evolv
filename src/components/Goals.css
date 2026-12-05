@@ -7,8 +7,8 @@
   -webkit-font-smoothing:antialiased;
 }
 .gl-page {
-  position:relative; isolation:isolate; box-sizing:border-box; width:100%; min-height:100%;
-  padding:0 20px calc(132px + env(safe-area-inset-bottom,0px));
+  position:relative; isolation:isolate; box-sizing:border-box; width:100%; min-height:100%; background:#f2f2f7;
+  padding:calc(112px + env(safe-area-inset-top,0px)) 20px calc(132px + env(safe-area-inset-bottom,0px));
   overflow-x:hidden; background:var(--gl-bg);
 }
 .gl-page::before {
@@ -35,24 +35,24 @@
   color:#151519; background:rgba(255,255,255,.9); box-shadow:0 2px 9px rgba(0,0,0,.07);
   cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
-.gl-hero { padding:24px 2px 25px; }
+.gl-hero { padding:18px 2px 34px; }
 .gl-kicker { display:block; color:#898994; font-size:10px; font-weight:850; letter-spacing:.13em; }
 .gl-hero h1 {
   margin:10px 0 9px; max-width:10ch; font-size:clamp(40px,11vw,50px);
   line-height:.98; font-weight:850; letter-spacing:-.06em;
 }
-.gl-hero p { margin:0; max-width:30ch; color:var(--gl-muted); font-size:16px; line-height:1.4; }
+
 .gl-stats {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:23px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:27px;
   border-radius:23px; background:#fff; box-shadow:0 7px 24px rgba(20,20,30,.055);
 }
 .gl-stat { padding:16px 5px 14px; text-align:center; min-width:0; }
 .gl-stat + .gl-stat { border-left:1px solid var(--gl-line); }
 .gl-stat b { display:block; font-size:27px; line-height:1.1; font-weight:850; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
 .gl-stat span { display:block; margin-top:4px; color:var(--gl-muted); font-size:12px; font-weight:600; }
-.gl-section { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:4px 0 14px; }
-.gl-section h2 { margin:5px 0 0; font-size:28px; line-height:1.05; font-weight:850; letter-spacing:-.05em; }
-.gl-section p { margin:4px 0 0; color:var(--gl-muted); font-size:13px; }
+.gl-section { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 22px; }
+.gl-section h2 { margin:0; font-size:28px; line-height:1.05; font-weight:850; letter-spacing:-.05em; }
+
 .gl-new {
   display:inline-flex; flex:none; align-items:center; justify-content:center; gap:7px; min-height:43px;
   padding:0 15px; border:0; border-radius:999px; background:#17171b; color:#fff;
@@ -60,7 +60,7 @@
   cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .15s ease;
 }
 .gl-new:active { transform:scale(.97); }
-.gl-list { display:grid; gap:13px; margin:0; padding:0; list-style:none; }
+.gl-list { display:grid; gap:18px; margin:0; padding:0; list-style:none; }
 .gl-card {
   overflow:hidden; border-radius:24px; border:1px solid rgba(60,60,67,.045);
   background:linear-gradient(135deg,var(--c-wash),transparent 68%),#fff;
@@ -68,7 +68,7 @@
 }
 .gl-card__head {
   display:grid; grid-template-columns:44px minmax(0,1fr) 54px 18px; align-items:center; gap:11px;
-  width:100%; min-height:100px; box-sizing:border-box; padding:16px; border:0;
+  width:100%; min-height:112px; box-sizing:border-box; padding:19px; border:0;
   background:transparent; color:inherit; text-align:left; font:inherit; cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
@@ -78,10 +78,10 @@
   box-shadow:0 6px 14px color-mix(in srgb,var(--c) 28%,transparent);
 }
 .gl-card__text { display:grid; min-width:0; gap:3px; }
-.gl-status { color:var(--c-ink); font-size:10px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
+.gl-status { color:var(--c-ink); font-size:9px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
 .gl-status.is-done { color:#278456; }
 .gl-card__title { overflow-wrap:anywhere; font-size:16px; line-height:1.2; font-weight:800; letter-spacing:-.02em; }
-.gl-card__meta { color:var(--gl-muted); font-size:12px; }
+.gl-card__meta { color:var(--gl-muted); font-size:11px; margin-top:2px; }
 .gl-ring { position:relative; display:grid; place-items:center; flex:none; }
 .gl-ring svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
 .gl-ring circle { fill:none; stroke-width:4; }
@@ -91,14 +91,14 @@
 .gl-chev { display:grid; color:#9999a1; transition:transform .25s ease; }
 .gl-card.is-open .gl-chev { transform:rotate(180deg); }
 .gl-panel { border-top:1px solid var(--gl-line); }
-.gl-panel__body { padding:14px 16px 17px; }
+.gl-panel__body { padding:20px 18px 21px; }
 .gl-why { margin:0 0 13px; color:var(--gl-muted); font-size:13px; line-height:1.5; }
 .gl-progress-track { height:6px; overflow:hidden; border-radius:99px; background:var(--c-track); }
 .gl-progress-track i { display:block; height:100%; border-radius:inherit; background:var(--c); transition:width .4s ease; }
 .gl-next { display:grid; gap:5px; margin-top:13px; padding:12px 13px; border-radius:15px; background:var(--c-wash); }
 .gl-next span,.gl-detail-heading span { color:var(--c-ink); font-size:9px; font-weight:850; letter-spacing:.1em; }
 .gl-next strong { color:#33333b; font-size:12px; line-height:1.4; }
-.gl-habit,.gl-milestones { margin-top:17px; }
+.gl-habit,.gl-milestones { margin-top:23px; }
 .gl-detail-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
 .gl-detail-heading strong { display:inline-flex; align-items:center; gap:6px; color:#28282e; font-size:13px; font-weight:800; }
 .gl-detail-heading span { color:#8b8b94; letter-spacing:0; }
@@ -133,13 +133,13 @@
 .gl-ai-plan p { margin:8px 0; color:#57536f; font-size:12px; line-height:1.45; }
 .gl-ai-plan ol { margin:8px 0 12px; padding-left:20px; color:#66627b; font-size:11px; line-height:1.7; }
 .gl-ai-plan > button { display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 12px; border:0; border-radius:999px; color:#fff; background:#7771bd; font-size:11px; font-weight:750; }
-.gl-card-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:16px; padding-top:13px; border-top:1px solid #efeff3; }
+.gl-card-actions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:22px; padding-top:13px; border-top:1px solid #efeff3; }
 .gl-card-actions button,.gl-card-actions select { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:35px; padding:0 11px; border:0; border-radius:999px; color:#55555f; background:#f3f3f6; font-family:inherit; font-size:10px; font-weight:750; }
 .gl-card-actions button:first-child { color:#5b5da9; background:#efefff; }
 .gl-card-actions button:disabled { opacity:.5; }
 .gl-card-actions button.is-danger { margin-left:auto; color:#c45e69; background:#fff0f1; }
 .gl-card-actions select { max-width:120px; }
-.gl-empty { display:grid; justify-items:center; gap:10px; padding:30px 22px; border:1px solid rgba(60,60,67,.05); border-radius:24px; background:#fff; text-align:center; box-shadow:0 8px 24px rgba(25,25,40,.04); }
+.gl-empty { display:grid; justify-items:center; gap:15px; padding:38px 24px; border:1px solid rgba(60,60,67,.05); border-radius:24px; background:#fff; text-align:center; box-shadow:0 8px 24px rgba(25,25,40,.04); }
 .gl-empty-art { position:relative; display:grid; place-items:center; width:88px; height:88px; margin-bottom:3px; border-radius:28px; color:#6a6bb9; background:#eeeeff; }
 .gl-empty-art::before,.gl-empty-art::after { content:""; position:absolute; inset:9px; border:1px solid #d1d2f5; border-radius:50%; }
 .gl-empty-art::after { inset:18px; border-color:#c3c5ef; }
@@ -181,12 +181,12 @@ textarea.gl-input { min-height:76px; resize:none; line-height:1.4; }
 @keyframes gl-fade { from { opacity:0; } }
 @keyframes gl-up { from { transform:translateY(100%); } }
 @media (max-width:390px) {
-  .gl-page { padding-inline:16px; }
+  .gl-page { padding-left:16px; padding-right:16px; }
   .gl-card__head { grid-template-columns:42px minmax(0,1fr) 50px 16px; gap:9px; padding:14px; }
   .gl-tile { width:42px; height:42px; }
   .gl-hero h1 { font-size:41px; }
   .gl-sheet { padding-inline:17px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .gl-top::before,.gl-ring__value,.gl-chev,.gl-seg__thumb,.gl-scrim,.gl-sheet { transition:none; animation:none; }
+  .gl-ring__value,.gl-chev,.gl-seg__thumb,.gl-scrim,.gl-sheet { transition:none; animation:none; }
 }
