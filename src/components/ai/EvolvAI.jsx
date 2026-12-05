@@ -326,22 +326,15 @@ function useKeyboardViewport(pageRef) {
     body.style.width = '100%'
     let frame = 0
     let lastHeight = NaN
-    let lastTop = NaN
     let lastBottom = ''
     const update = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         const height = viewport?.height || window.innerHeight
-        const top = viewport?.offsetTop || 0
         const keyboardOpen = Boolean(viewport && Math.max(window.innerHeight, root.clientHeight) - height > 120)
-        if (window.scrollY !== 0) window.scrollTo(0, 0)
         if (!Number.isFinite(lastHeight) || Math.abs(height - lastHeight) > 1) {
           page.style.setProperty('--ai-visible-height', height + 'px')
           lastHeight = height
-        }
-        if (!Number.isFinite(lastTop) || Math.abs(top - lastTop) > 1) {
-          page.style.setProperty('--ai-visible-top', top + 'px')
-          lastTop = top
         }
         const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 10px)'
         if (bottom !== lastBottom) {
@@ -352,15 +345,12 @@ function useKeyboardViewport(pageRef) {
     }
     update()
     viewport?.addEventListener('resize', update)
-    viewport?.addEventListener('scroll', update)
     window.addEventListener('resize', update)
     return () => {
       cancelAnimationFrame(frame)
       viewport?.removeEventListener('resize', update)
-      viewport?.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       page.style.removeProperty('--ai-visible-height')
-      page.style.removeProperty('--ai-visible-top')
       page.style.removeProperty('--ai-composer-bottom-space')
       root.style.overflow = previous.rootOverflow
       root.style.overscrollBehavior = previous.rootOverscroll
