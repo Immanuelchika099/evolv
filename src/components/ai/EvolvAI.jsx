@@ -302,68 +302,82 @@ function WorkoutLoggedCard({ workout }) {
 }
 
 function useKeyboardViewport(pageRef) {
-  const [keyboardOpen, setKeyboardOpen] = useState(false)
-
   useEffect(() => {
     const page = pageRef.current
+    if (!page) return undefined
     const viewport = window.visualViewport
-    if (!page || !viewport) return undefined
-
-    // The composer is positioned with one measured bottom offset. The offset
-    // accounts for the page/visual-viewport difference and the final 8–10px gap.
-    page.style.setProperty('--ai-safe-area-bottom', 'env(safe-area-inset-bottom, 0px)')
-
+    const root = document.documentElement
+    const body = document.body
+    const previous = {
+      rootOverflow: root.style.overflow, rootOverscroll: root.style.overscrollBehavior,
+      bodyOverflow: body.style.overflow, bodyOverscroll: body.style.overscrollBehavior,
+      bodyPosition: body.style.position, bodyTop: body.style.top,
+      bodyLeft: body.style.left, bodyRight: body.style.right, bodyWidth: body.style.width,
+    }
+    const scrollY = window.scrollY
+    root.style.overflow = 'hidden'
+    root.style.overscrollBehavior = 'none'
+    body.style.overflow = 'hidden'
+    body.style.overscrollBehavior = 'none'
+    body.style.position = 'fixed'
+    body.style.top = '-' + scrollY + 'px'
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
     let frame = 0
-    let lastOffset = Number.NaN
-    let lastKeyboardState = false
-
-    const updateComposerPosition = () => {
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        const viewportBottom = viewport.offsetTop + viewport.height
-        const pageBottom = page.getBoundingClientRect().bottom
-        const keyboardHeight = Math.max(0, window.innerHeight - viewportBottom, pageBottom - viewportBottom)
-        const nextKeyboardState = keyboardHeight > 120
-
-        const safeAreaBottom = Number.parseFloat(
-          window.getComputedStyle(page).getPropertyValue('--ai-safe-area-bottom')
-        ) || 0
-        const desiredGap = nextKeyboardState ? 8 : safeAreaBottom + 10
-        const nextOffset = pageBottom - viewportBottom + desiredGap
-
-        if (!Number.isFinite(lastOffset) || Math.abs(nextOffset - lastOffset) > 1) {
-          page.style.setProperty('--ai-composer-bottom-offset', `${nextOffset.toFixed(2)}px`)
-          lastOffset = nextOffset
+    let lastHeight = NaN
+    let lastTop = NaN
+    let lastBottom = ''
+    const update = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const height = viewport?.height || window.innerHeight
+        const top = viewport?.offsetTop || 0
+        const keyboardOpen = Boolean(viewport && Math.max(window.innerHeight, root.clientHeight) - height > 120)
+        if (window.scrollY !== 0) window.scrollTo(0, 0)
+        if (!Number.isFinite(lastHeight) || Math.abs(height - lastHeight) > 1) {
+          page.style.setProperty('--ai-visible-height', height + 'px')
+          lastHeight = height
         }
-
-        if (lastKeyboardState !== nextKeyboardState) {
-          lastKeyboardState = nextKeyboardState
-          setKeyboardOpen(nextKeyboardState)
+        if (!Number.isFinite(lastTop) || Math.abs(top - lastTop) > 1) {
+          page.style.setProperty('--ai-visible-top', top + 'px')
+          lastTop = top
+        }
+        const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 10px)'
+        if (bottom !== lastBottom) {
+          page.style.setProperty('--ai-composer-bottom-space', bottom)
+          lastBottom = bottom
         }
       })
     }
-
-    updateComposerPosition()
-    viewport.addEventListener('resize', updateComposerPosition)
-    viewport.addEventListener('scroll', updateComposerPosition)
-    window.addEventListener('resize', updateComposerPosition)
-
+    update()
+    viewport?.addEventListener('resize', update)
+    viewport?.addEventListener('scroll', update)
+    window.addEventListener('resize', update)
     return () => {
-      window.cancelAnimationFrame(frame)
-      viewport.removeEventListener('resize', updateComposerPosition)
-      viewport.removeEventListener('scroll', updateComposerPosition)
-      window.removeEventListener('resize', updateComposerPosition)
-      page.style.removeProperty('--ai-composer-bottom-offset')
-      page.style.removeProperty('--ai-safe-area-bottom')
+      cancelAnimationFrame(frame)
+      viewport?.removeEventListener('resize', update)
+      viewport?.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      page.style.removeProperty('--ai-visible-height')
+      page.style.removeProperty('--ai-visible-top')
+      page.style.removeProperty('--ai-composer-bottom-space')
+      root.style.overflow = previous.rootOverflow
+      root.style.overscrollBehavior = previous.rootOverscroll
+      body.style.overflow = previous.bodyOverflow
+      body.style.overscrollBehavior = previous.bodyOverscroll
+      body.style.position = previous.bodyPosition
+      body.style.top = previous.bodyTop
+      body.style.left = previous.bodyLeft
+      body.style.right = previous.bodyRight
+      body.style.width = previous.bodyWidth
+      window.scrollTo(0, scrollY)
     }
   }, [pageRef])
-
-  return keyboardOpen
 }
 function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentum = 0, logs = [], meals = [], definitions = [] }) {
   const pageRef = useRef(null)
-  const composerRef = useRef(null)
-  const keyboardOpen = useKeyboardViewport(pageRef)
+  useKeyboardViewport(pageRef)
 
   const firstName = String(profile?.first_name || profile?.full_name || profile?.name || '').trim().split(/\s+/)[0] || 'there'
   const [chatId, setChatId] = useState(() => {
@@ -406,31 +420,6 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
   const [pendingCalendarEvent, setPendingCalendarEvent] = useState(null)
   const [chatHistory, setChatHistory] = useState([])
   const [historyOpen, setHistoryOpen] = useState(false)
-  useEffect(() => {
-    const page = pageRef.current
-    const composer = composerRef.current
-    if (!page) return undefined
-
-    if (!composer) {
-      page.style.setProperty('--ai-composer-height', '0px')
-      return () => page.style.removeProperty('--ai-composer-height')
-    }
-
-    const measureComposer = () => {
-      page.style.setProperty('--ai-composer-height', `${Math.ceil(composer.getBoundingClientRect().height)}px`)
-    }
-
-    measureComposer()
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureComposer) : null
-    observer?.observe(composer)
-    window.addEventListener('resize', measureComposer)
-
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('resize', measureComposer)
-      page.style.removeProperty('--ai-composer-height')
-    }
-  }, [historyOpen])
   const [historyLoading, setHistoryLoading] = useState(false)
   const [pressedChatId, setPressedChatId] = useState('')
   const [historySelectionMode, setHistorySelectionMode] = useState(false)
@@ -697,7 +686,12 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
     const nodes = Array.from(messagesRef.current?.querySelectorAll('.evolv-ai-v2__message') || [])
     const match = nodes.find(node => node.textContent?.toLowerCase().includes(query))
     if (match) {
-      match.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      const box = messagesRef.current
+      if (box) {
+        const outer = box.getBoundingClientRect()
+        const inner = match.getBoundingClientRect()
+        box.scrollTo({ top: box.scrollTop + inner.top - outer.top - (box.clientHeight - inner.height) / 2, behavior: 'smooth' })
+      }
       
     } else {
       setError('No matching message found in this chat.')
@@ -1392,7 +1386,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
           </div>
         </div>
       </header>
-      {findInChat && (<form className="ai-chat-find-panel" onSubmit={event => { event.preventDefault(); findMatchingMessage(); }}><input autoFocus value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Find in this chat…" aria-label="Find in this chat" /><button type="submit" aria-label="Find next"><Search size={15} /></button><button type="button" aria-label="Close find in chat" onClick={() => { setFindInChat(false); setChatSearch(""); }}><X size={15} /></button></form>)}
+      {findInChat && (<form className="ai-chat-find-panel" onSubmit={event => { event.preventDefault(); findMatchingMessage(); }}><input value={chatSearch} onChange={event => setChatSearch(event.target.value)} placeholder="Find in this chat…" aria-label="Find in this chat" /><button type="submit" aria-label="Find next"><Search size={15} /></button><button type="button" aria-label="Close find in chat" onClick={() => { setFindInChat(false); setChatSearch(""); }}><X size={15} /></button></form>)}
       {uploadedFilesOpen && (
         <div className="ai-uploaded-files-overlay" role="dialog" aria-modal="true" aria-label="Uploaded files" onMouseDown={event => { if (event.target === event.currentTarget) setUploadedFilesOpen(false) }}>
           <section className="ai-uploaded-files-sheet">
@@ -1530,7 +1524,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         />
       )}
       {error && <p className="auth-error" role="alert">{error}</p>}
-      {!historyOpen && <footer ref={composerRef} className="evolv-ai-v2__composer">
+      {!historyOpen && <footer className="evolv-ai-v2__composer">
         <PromptBar
           placeholder="Ask anything"
           sources={[
