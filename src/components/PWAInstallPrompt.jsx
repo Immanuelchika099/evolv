@@ -3,11 +3,6 @@ import { createPortal } from 'react-dom'
 import { Share, Smartphone } from 'lucide-react'
 import './PWAInstallPrompt.css'
 
-function isIOS() {
-  return /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-}
-
 function isStandalone() {
   return Boolean(
     window.matchMedia?.('(display-mode: standalone)').matches ||
@@ -34,12 +29,11 @@ export default function PWAInstallPrompt() {
     if (!newUserId) return
 
     const seenKey = `evolv-install-prompted:${newUserId}`
-    if (localStorage.getItem(seenKey) || window.__evolvInstallPromptShownThisSession) {
+    if (localStorage.getItem(seenKey)) {
       localStorage.removeItem('evolv-install-after-signup')
       return
     }
 
-    window.__evolvInstallPromptShownThisSession = true
     localStorage.setItem(seenKey, 'true')
     localStorage.removeItem('evolv-install-after-signup')
 
@@ -108,8 +102,6 @@ export default function PWAInstallPrompt() {
 
     setShowInstructions(true)
   }
-
-  const ios = isIOS()
 
   return createPortal(
     <div className="pwa-install-wrap" role="dialog" aria-modal="true" aria-labelledby="pwa-install-title">
