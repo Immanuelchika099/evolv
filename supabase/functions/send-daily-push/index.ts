@@ -383,6 +383,10 @@ Deno.serve(async (req) => {
         const deliveredToDevices = await sendToAllDevices(row.user_id, payload, kind)
         if (!deliveredToDevices) throw new Error("No active device accepted the routine reminder.")
         routineSent += deliveredToDevices
+        const { error: historyError } = await admin.from("notification_delivery_log")
+          .update({ title: payload.title, body: payload.body })
+          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
+        if (historyError) console.error("EVOLV routine notification history update failed", historyError.message)
         lastSent[kind] = clock.date
       } catch (pushError) {
         routineFailed += 1
@@ -461,6 +465,10 @@ Deno.serve(async (req) => {
       try {
         const deliveredToDevices = await sendToAllDevices(row.user_id, payload, kind)
         if (!deliveredToDevices) throw new Error("No active device accepted the push.")
+        const { error: historyError } = await admin.from("notification_delivery_log")
+          .update({ title: notification.title, body: notification.body })
+          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
+        if (historyError) console.error("EVOLV notification history update failed", historyError.message)
         lastSent[kind] = clock.date
       } catch (pushError) {
         console.error("EVOLV push failed for all devices", JSON.stringify({
