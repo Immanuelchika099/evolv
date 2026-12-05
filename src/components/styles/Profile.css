@@ -2009,3 +2009,98 @@ html body #root .dashboard .evolv-bottom-nav button.bottom-active .bottom-profil
   color: #17171B !important;
   border-color: #17171B !important;
 }
+
+
+/* Delete-account confirmation: final light native sheet override.
+   Kept in Profile.css because this is where the legacy dark portal surface is defined. */
+.profile-modal-backdrop.is-native-confirmation-backdrop {
+  background: rgba(20, 22, 26, .28) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 40px), 360px) !important;
+  max-height: min(88dvh, 620px) !important;
+  overflow-y: auto !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 28px 24px 22px !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  border-radius: 28px !important;
+  background: rgba(250,250,252,.97) !important;
+  color: #1c1c1e !important;
+  box-shadow: 0 24px 80px rgba(20,24,32,.2), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  text-align: center !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .confirmation-icon.is-destructive {
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 auto 18px !important;
+  border: 0 !important;
+  border-radius: 17px !important;
+  background: #fce8e9 !important;
+  color: #d92d36 !important;
+  box-shadow: none !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .confirmation-icon.is-destructive svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: #d92d36 !important;
+  stroke: #d92d36 !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .section-label {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: #8e8e93 !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: .11em !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation #profile-confirm-title {
+  margin: 0 0 9px !important;
+  color: #1c1c1e !important;
+  font-size: 22px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.2 !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation #profile-confirm-copy {
+  margin: 0 !important;
+  color: #63636a !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .profile-modal-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  margin-top: 24px !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .profile-modal-actions button {
+  min-height: 46px !important;
+  padding: 0 14px !important;
+  border-radius: 14px !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .settings-cancel-button {
+  border: 1px solid #e4e4e8 !important;
+  background: #f1f1f4 !important;
+  color: #303036 !important;
+}
+.profile-modal-backdrop .confirmation-modal.is-delete-confirmation .settings-danger-button {
+  border: 1px solid #d92d36 !important;
+  background: #e53943 !important;
+  color: #fff !important;
+}
+@media (max-width: 520px) {
+  .profile-modal-backdrop .confirmation-modal.is-delete-confirmation {
+    padding: 26px 22px 20px !important;
+    border-radius: 26px !important;
+  }
+}
