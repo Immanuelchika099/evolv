@@ -4,9 +4,9 @@
   width: 100%;
   /* Keep the dashboard canvas stable while iOS presents the software keyboard.
      The composer is inset against the visual viewport separately below. */
-  height: 100svh;
+  height: 100dvh;
   min-height: 0;
-  max-height: 100svh;
+  max-height: 100dvh;
   overflow: hidden;
 }
 
@@ -139,7 +139,7 @@
   position: absolute;
   top: calc(env(safe-area-inset-top, 0px) + var(--ai-topbar-h));
   right: 0;
-  bottom: calc(var(--ai-composer-height, 0px) + var(--ai-keyboard-inset, 0px));
+  bottom: calc(var(--ai-composer-height, 0px) + var(--ai-composer-bottom-offset, 10px));
   left: 0;
   display: block;
   min-width: 0;
@@ -450,12 +450,12 @@
 .evolv-ai-v2__composer {
   position: absolute;
   right: 0;
-  bottom: var(--ai-keyboard-inset, 0px);
+  bottom: var(--ai-composer-bottom-offset, calc(env(safe-area-inset-bottom, 0px) + 10px));
   left: 0;
   z-index: 30;
   margin: 0;
   width: 100%;
-  padding: 6px var(--ai-gutter) calc(env(safe-area-inset-bottom, 0px) + 10px);
+  padding: 6px var(--ai-gutter) 0;
   box-sizing: border-box;
   background: transparent;
   box-shadow: none;
@@ -476,12 +476,6 @@
     color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 76%, transparent) 54%,
     var(--ai-page-bottom-color, #f2f2f7) 100%
   );
-}
-
-/* Keep only a small, intentional clearance above the iOS keyboard
-   accessory row while the visual viewport is reduced. */
-.evolv-ai-v2.is-keyboard .evolv-ai-v2__composer {
-  padding-bottom: 6px;
 }
 
 .evolv-ai-v2__composer .prompt-bar {
@@ -538,10 +532,6 @@
   color: #8e8e93;
   -webkit-text-fill-color: #8e8e93;
   opacity: 1;
-}
-
-.evolv-ai-v2.is-keyboard .evolv-ai-v2__composer {
-  padding-bottom: 8px;
 }
 
 .evolv-ai-v2 .ai-message-actions {
