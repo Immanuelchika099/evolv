@@ -370,53 +370,173 @@ function GoalsPage({ pageProps }) {
   const [expandedGoalId, setExpandedGoalId] = useState(null)
   const [checkinGoalId, setCheckinGoalId] = useState(null)
   const [checkinNote, setCheckinNote] = useState('')
-  const { goTo, goalTitle, setGoalTitle, goalDescription, setGoalDescription, goalDueDate, setGoalDueDate, goalType, setGoalType, goalNextAction, setGoalNextAction, createGoal, editingGoal, setEditingGoal, saving, saveGoalEdit, goals, goalCheckins = [], goalMilestones = [], goalPlans = {}, goalCoachLoading = {}, goalMilestoneDrafts = {}, setGoalMilestoneDrafts, updateGoal, beginGoalEdit, deleteGoal, addGoalMilestone, toggleGoalMilestone, deleteGoalMilestone, generateGoalPlan, applyGoalPlan, checkInGoal } = pageProps
-  const resetForm = () => { setEditingGoal(null); setGoalTitle(''); setGoalDescription(''); setGoalDueDate(''); setGoalType('project'); setGoalNextAction('') }
-  const dateKey = date => new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(date)
-  return <section className="panel-page dashboard-panel goals-page">
+  const [isCreating, setIsCreating] = useState(false)
+  const [preparingRoadmap, setPreparingRoadmap] = useState(false)
+  const [roadmapProgress, setRoadmapProgress] = useState(0)
+  const {
+    goTo, goalTitle, setGoalTitle, goalDescription, setGoalDescription,
+    goalDueDate, setGoalDueDate, goalType, setGoalType, goalNextAction,
+    setGoalNextAction, createGoal, editingGoal, setEditingGoal, saving,
+    saveGoalEdit, goals = [], goalCheckins = [], goalMilestones = [],
+    goalPlans = {}, goalCoachLoading = {}, goalMilestoneDrafts = {},
+    setGoalMilestoneDrafts, updateGoal, beginGoalEdit, deleteGoal,
+    addGoalMilestone, toggleGoalMilestone, deleteGoalMilestone,
+    generateGoalPlan, applyGoalPlan, checkInGoal
+  } = pageProps
+
+  const resetForm = () => {
+    setEditingGoal(null)
+    setGoalTitle('')
+    setGoalDescription('')
+    setGoalDueDate('')
+    setGoalType('project')
+    setGoalNextAction('')
+    setIsCreating(false)
+  }
+
+  const dateKey = date => new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(date)
+
+  const runRoadmapAnimation = async task => {
+    setPreparingRoadmap(true)
+    setRoadmapProgress(0)
+    let value = 0
+    const animation = new Promise(resolve => {
+      const timer = window.setInterval(() => {
+        value = Math.min(100, value + 2)
+        setRoadmapProgress(value)
+        if (value >= 100) {
+          window.clearInterval(timer)
+          resolve()
+        }
+      }, 48)
+    })
+    try {
+      await Promise.all([Promise.resolve().then(task), animation])
+      await new Promise(resolve => window.setTimeout(resolve, 450))
+    } catch (error) {
+      // The underlying action owns its error message; the visual transition should still close.
+    } finally {
+      setPreparingRoadmap(false)
+    }
+  }
+
+  const handleGoalSubmit = event => {
+    const action = editingGoal ? saveGoalEdit : createGoal
+    runRoadmapAnimation(() => action(event))
+  }
+
+  const handlePlanGeneration = goal => runRoadmapAnimation(() => generateGoalPlan(goal))
+
+  const activeGoals = goals.filter(goal => goal.status === 'active')
+  const completedGoals = goals.filter(goal => goal.status === 'completed')
+  const tones = ['blue', 'violet', 'mint', 'rose', 'gold']
+  const totalProgress = activeGoals.length
+    ? Math.round(activeGoals.reduce((sum, goal) => sum + Math.min(100, Math.max(0, Number(goal.progress) || 0)), 0) / activeGoals.length)
+    : 0
+
+  return <section className="panel-page dashboard-panel goals-page goals-v2-page">
     {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal">
       <button type="button" className="profile-v2-icon-button" onClick={() => goTo('overview')} aria-label="Back to home"><ChevronLeft size={21} /></button>
       <h1 className="profile-v2-title">Goals</h1>
       <span aria-hidden="true" />
     </header>, document.body)}
-    <form className="goal-create-form" onSubmit={editingGoal?saveGoalEdit:createGoal}>
-      <div className="goal-type-choice" role="group" aria-label="Goal structure">
-        <button type="button" className={goalType==='project'?'is-active':''} aria-pressed={goalType==='project'} onClick={()=>setGoalType('project')}><BriefcaseBusiness size={17}/><span><strong>Project</strong></span></button>
-        <button type="button" className={goalType==='habit'?'is-active':''} aria-pressed={goalType==='habit'} onClick={()=>setGoalType('habit')}><Sprout size={17}/><span><strong>Habit</strong></span></button>
+
+    <div className="goals-v2-intro">
+      <div className="goals-v2-intro-copy">
+        <span className="goals-v2-kicker">YOUR NEXT CHAPTER</span>
+        <h2>Make it<br/><span>happen.</span></h2>
+        <p>{activeGoals.length ? 'Keep moving. Your progress is adding up.' : 'Big things begin with one clear step.'}</p>
       </div>
-      <input value={goalTitle} onChange={e=>setGoalTitle(e.target.value)} placeholder={goalType==='habit'?'What do you want to practise?':'What do you want to accomplish?'} required/>
-      <textarea value={goalDescription} onChange={e=>setGoalDescription(e.target.value)} placeholder="Why does this matter? (optional)" rows="3"/>
-      <label className="goal-next-action-field"><span>Next action</span><input value={goalNextAction} onChange={e=>setGoalNextAction(e.target.value)} placeholder="What is the very next step?"/></label>
-      <label className="goal-date-field"><span>Target date <small>optional</small></span><input type="date" value={goalDueDate} onChange={e=>setGoalDueDate(e.target.value)}/></label>
-      <div className="goal-form-actions"><button className="button button-primary" disabled={saving} type="submit">{editingGoal?<><Check size={15}/> {saving?'Saving…':'Save changes'}</>:<><Plus size={15}/> {saving?'Saving…':'Add goal'}</>}</button>{editingGoal&&<button type="button" className="goal-cancel-button" onClick={resetForm}>Cancel</button>}</div>
-    </form>
-    <div className="goal-list">{goals.map(g=>{
-      const isHabit=(g.goal_type||'project')==='habit'
-      const milestones=goalMilestones.filter(item=>item.goal_id===g.id)
-      const completedMilestones=milestones.filter(item=>item.is_completed).length
-      const lastSevenDays=new Set(goalCheckins.filter(item=>item.goal_id===g.id&&item.checkin_date>=dateKey(new Date(Date.now()-6*86400000))).map(item=>item.checkin_date))
-      const todayCheckin=goalCheckins.find(item=>item.goal_id===g.id&&item.checkin_date===dateKey(new Date()))
-      const isExpanded = expandedGoalId === g.id
-      return <article className={`goal-item goal-accordion-item ${isExpanded ? 'is-expanded' : 'is-collapsed'}`} key={g.id}>
-        <button type="button" className="goal-accordion-trigger" aria-expanded={isExpanded} onClick={() => setExpandedGoalId(current => current === g.id ? null : g.id)}>
-          <span className="goal-accordion-heading"><span className="goal-summary-icon" aria-hidden="true">{isHabit?<Sprout size={19}/>:<BriefcaseBusiness size={19}/>}</span><span className="goal-accordion-copy"><span className="goal-accordion-status">{g.status==='completed'?'Completed':g.status==='archived'?'Archived':'In progress'} · {isHabit?'Habit':'Project'}</span><strong>{g.title}</strong></span></span>
-          <ChevronDown size={18} aria-hidden="true" className="goal-accordion-chevron" />
-        </button>
-        <div className="goal-item-content"><div className="goal-item-content-inner">
-        <div className="goal-item-top"><div>{g.description&&<p>{g.description}</p>}{g.due_date&&<small className="goal-due-copy">Target {new Date(g.due_date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</small>}</div><strong>{isHabit?lastSevenDays.size+'/7':Math.min(100,Math.max(0,Number(g.progress)||0))+'%'}</strong></div>
-        <div className="mini-progress"><i style={{width:(isHabit?lastSevenDays.size/7*100:Math.min(100,Math.max(0,Number(g.progress)||0)))+'%'}}/></div>
-        <div className="goal-next-action"><span>NEXT ACTION</span><p className={g.next_action?'':'is-empty'}>{g.next_action||'No next action yet'}</p></div>
-        {isHabit&&<div className="goal-habit-week"><div className="goal-milestone-heading"><span>LAST 7 DAYS</span><strong className="goal-week-count">{lastSevenDays.size}<i>/7</i></strong></div><div className="goal-habit-days">{Array.from({length:7},(_,index)=>{const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()-(6-index));const key=dateKey(date);return <span key={key} className={lastSevenDays.has(key)?'is-done':''} title={date.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}><i>{date.toLocaleDateString(undefined,{weekday:'narrow'})}</i><b>{date.getDate()}</b></span>})}</div>{lastSevenDays.has(dateKey(new Date()))?<div className="goal-checkin-confirmed"><Check size={16}/><span><strong>Recorded for today</strong><small>{todayCheckin?.note||'You showed up for this habit.'}</small></span></div>:<><button type="button" className="goal-checkin-button" disabled={g.status==='completed'} onClick={()=>{setCheckinGoalId(g.id);setCheckinNote('')}}><Check size={15}/>Record today's practice</button>{checkinGoalId===g.id&&<form className="goal-checkin-reflection" onSubmit={async event=>{event.preventDefault();if(await checkInGoal(g,checkinNote)){setCheckinGoalId(null);setCheckinNote('')}}}><label htmlFor={'goal-checkin-note-'+g.id}><strong>Did you make time for {g.title.toLowerCase()} today?</strong><span>Take a moment to record what you did. A note is optional.</span></label><textarea id={'goal-checkin-note-'+g.id} value={checkinNote} onChange={event=>setCheckinNote(event.target.value)} placeholder="A few words about today's practice…" rows={2} maxLength={500}/><div><button type="button" className="goal-checkin-cancel" onClick={()=>setCheckinGoalId(null)}>Cancel</button><button type="submit" className="goal-checkin-save"><Check size={15}/>Save check-in</button></div></form>}</>}</div>}
-        <div className="goal-milestone-section"><div className="goal-milestone-heading"><span>{isHabit?'ROUTINE':'MILESTONES'}</span><strong className="goal-structure-count">{milestones.length} <i>{milestones.length===1?'step':'steps'}</i></strong></div>{milestones.map(item=><div className={'goal-milestone-row'+(item.is_completed?' is-complete':'')} key={item.id}><label><input type="checkbox" checked={item.is_completed} onChange={()=>toggleGoalMilestone(item)}/><span>{item.title}</span></label><button type="button" aria-label={'Delete milestone '+item.title} onClick={()=>deleteGoalMilestone(item)}><X size={14}/></button></div>)}<form className="goal-add-milestone" onSubmit={async event=>{event.preventDefault();const title=goalMilestoneDrafts[g.id]||'';if(await addGoalMilestone(g,title))setGoalMilestoneDrafts(current=>({...current,[g.id]:''}))}}><input value={goalMilestoneDrafts[g.id]||''} onChange={event=>setGoalMilestoneDrafts(current=>({...current,[g.id]:event.target.value}))} placeholder={isHabit?'Add a routine step':'Add a milestone'} aria-label={isHabit?'New routine step':'New milestone'} maxLength={180}/><button type="submit" disabled={!(goalMilestoneDrafts[g.id]||'').trim()}><Plus size={15}/> Add</button></form></div>
-        {goalPlans[g.id]&&<div className="goal-ai-plan"><div className="goal-ai-plan-heading"><Sparkles size={16}/><strong>Proposed plan</strong></div><p className="goal-ai-next"><b>Next action</b>{goalPlans[g.id].next_action}</p><ol>{goalPlans[g.id].milestones.map((title,index)=><li key={index}>{title}</li>)}</ol><button type="button" className="goal-apply-plan" onClick={()=>applyGoalPlan(g)}><Check size={15}/> Save plan to this goal</button></div>}
-        <div className="goal-coach-row"><button type="button" onClick={()=>generateGoalPlan(g)} disabled={!!goalCoachLoading[g.id]}><Sparkles size={15}/>{goalCoachLoading[g.id]?'Building your plan…':'Plan with AI'}</button></div>
-        <div className="goal-item-actions"><select value={g.status||'active'} onChange={e=>updateGoal(g,{status:e.target.value})} aria-label="Goal status"><option value="active">In progress</option><option value="completed">Completed</option><option value="archived">Archived</option></select><button type="button" onClick={()=>beginGoalEdit(g)} aria-label={'Edit '+g.title}><Pencil size={15}/> Edit</button><button type="button" className="goal-delete-button" onClick={()=>deleteGoal(g)} aria-label={'Delete '+g.title}><Trash2 size={15}/> Delete</button></div>
-        </div></div>
-      </article>
-    })}{!goals.length&&<div className="goal-empty"><Target size={22}/><p>No goals yet. Add your first one above.</p></div>}</div>
+      <div className="goals-v2-art" aria-hidden="true">
+        <span className="goals-v2-art-orbit orbit-one"/><span className="goals-v2-art-orbit orbit-two"/>
+        <span className="goals-v2-art-sun"/><span className="goals-v2-art-blob blob-one"/>
+        <span className="goals-v2-art-blob blob-two"/><span className="goals-v2-art-star star-one">✳</span>
+        <span className="goals-v2-art-star star-two">✦</span>
+        <span className="goals-v2-art-core"><Target size={34}/></span>
+      </div>
+      <div className="goals-v2-summary">
+        <div><strong>{activeGoals.length}</strong><span>ACTIVE</span></div>
+        <i/>
+        <div><strong>{completedGoals.length}</strong><span>COMPLETED</span></div>
+        <i/>
+        <div><strong>{totalProgress}%</strong><span>AVG. PROGRESS</span></div>
+      </div>
+    </div>
+
+    <div className="goals-v2-section-head">
+      <div><span className="goals-v2-kicker">A LITTLE PROGRESS, OFTEN</span><h3>Your journey</h3></div>
+      <button type="button" className="goals-v2-add-button" onClick={() => { setEditingGoal(null); setIsCreating(value => !value) }} aria-expanded={isCreating}>
+        {isCreating ? <X size={17}/> : <Plus size={17}/>}<span>{isCreating ? 'Close' : 'New goal'}</span>
+      </button>
+    </div>
+
+    {isCreating && <form className="goals-v2-create" onSubmit={handleGoalSubmit}>
+      <div className="goals-v2-create-top"><span className="goals-v2-create-icon"><Sparkles size={20}/></span><div><strong>{editingGoal ? 'Shape your goal' : 'Start something meaningful'}</strong><small>One clear direction is enough.</small></div></div>
+      <div className="goals-v2-type-choice" role="group" aria-label="Goal type">
+        <button type="button" className={goalType === 'project' ? 'is-active' : ''} aria-pressed={goalType === 'project'} onClick={() => setGoalType('project')}><BriefcaseBusiness size={17}/>Project</button>
+        <button type="button" className={goalType === 'habit' ? 'is-active' : ''} aria-pressed={goalType === 'habit'} onClick={() => setGoalType('habit')}><Sprout size={17}/>Habit</button>
+      </div>
+      <input className="goals-v2-title-input" value={goalTitle} onChange={event => setGoalTitle(event.target.value)} placeholder={goalType === 'habit' ? 'What do you want to practise?' : 'What do you want to accomplish?'} required/>
+      <textarea value={goalDescription} onChange={event => setGoalDescription(event.target.value)} placeholder="Why does this matter? (optional)" rows="2"/>
+      <input value={goalNextAction} onChange={event => setGoalNextAction(event.target.value)} placeholder="Your first small step (optional)"/>
+      <label className="goals-v2-date"><span>Target date</span><input type="date" value={goalDueDate} onChange={event => setGoalDueDate(event.target.value)}/></label>
+      <div className="goals-v2-form-actions"><button type="submit" disabled={saving}><Sparkles size={16}/>{saving ? 'Saving…' : editingGoal ? 'Save changes' : 'Prepare my roadmap'}</button>{editingGoal && <button type="button" onClick={resetForm}>Cancel</button>}</div>
+    </form>}
+
+    {goals.length > 0 ? <div className="goals-v2-list">
+      {goals.map((goal, index) => {
+        const isHabit = (goal.goal_type || 'project') === 'habit'
+        const milestones = goalMilestones.filter(item => item.goal_id === goal.id)
+        const completedMilestones = milestones.filter(item => item.is_completed).length
+        const lastSevenDays = new Set(goalCheckins.filter(item => item.goal_id === goal.id && item.checkin_date >= dateKey(new Date(Date.now() - 6 * 86400000))).map(item => item.checkin_date))
+        const todayKey = dateKey(new Date())
+        const todayCheckin = goalCheckins.find(item => item.goal_id === goal.id && item.checkin_date === todayKey)
+        const progress = isHabit ? Math.round(lastSevenDays.size / 7 * 100) : Math.min(100, Math.max(0, Number(goal.progress) || 0))
+        const isExpanded = expandedGoalId === goal.id
+        const tone = tones[index % tones.length]
+        const Ring = 2 * Math.PI * 25
+        return <article className={'goals-v2-card tone-' + tone + (isExpanded ? ' is-expanded' : '')} key={goal.id}>
+          <button type="button" className="goals-v2-card-trigger" aria-expanded={isExpanded} onClick={() => setExpandedGoalId(current => current === goal.id ? null : goal.id)}>
+            <span className="goals-v2-card-symbol">{isHabit ? <Sprout size={22}/> : <BriefcaseBusiness size={21}/>}</span>
+            <span className="goals-v2-card-copy"><small>{goal.status === 'completed' ? 'COMPLETED' : goal.status === 'archived' ? 'ARCHIVED' : isHabit ? 'HABIT' : 'IN PROGRESS'}</small><strong>{goal.title}</strong><em>{isHabit ? lastSevenDays.size + ' of 7 days' : milestones.length ? completedMilestones + ' of ' + milestones.length + ' milestones' : goal.due_date ? 'Due ' + new Date(goal.due_date + 'T12:00:00').toLocaleDateString(undefined, {month:'short',day:'numeric'}) : 'Your next chapter'}</em></span>
+            <span className="goals-v2-ring"><svg viewBox="0 0 60 60" aria-label={progress + '% complete'}><circle className="ring-track" cx="30" cy="30" r="25"/><circle className="ring-value" cx="30" cy="30" r="25" style={{strokeDasharray: Ring, strokeDashoffset: Ring * (1 - progress / 100)}}/></svg><b>{progress}%</b></span>
+            <ChevronDown size={17} className="goals-v2-chevron"/>
+          </button>
+          {isExpanded && <div className="goals-v2-details">
+            {goal.description && <p className="goals-v2-description">{goal.description}</p>}
+            <div className="goals-v2-progress-track"><i style={{width: progress + '%'}}/></div>
+            {goal.next_action && <div className="goals-v2-next"><span>NEXT STEP</span><strong>{goal.next_action}</strong></div>}
+            {isHabit && <div className="goals-v2-habit">
+              <div className="goals-v2-detail-heading"><strong>This week</strong><span>{lastSevenDays.size}/7</span></div>
+              <div className="goals-v2-week">{Array.from({length:7}, (_, dayIndex) => { const date = new Date(); date.setHours(12,0,0,0); date.setDate(date.getDate() - (6 - dayIndex)); const key = dateKey(date); return <span key={key} className={lastSevenDays.has(key) ? 'is-done' : ''}><i>{date.toLocaleDateString(undefined,{weekday:'narrow'})}</i><b>{date.getDate()}</b></span> })}</div>
+              {todayCheckin ? <div className="goals-v2-checkin-done"><Check size={15}/>Done for today</div> : <><button type="button" className="goals-v2-checkin-button" disabled={goal.status === 'completed'} onClick={() => {setCheckinGoalId(goal.id);setCheckinNote('')}}><Check size={15}/>Check in today</button>{checkinGoalId === goal.id && <form className="goals-v2-checkin-form" onSubmit={async event => {event.preventDefault();if(await checkInGoal(goal, checkinNote)){setCheckinGoalId(null);setCheckinNote('')}}}><textarea value={checkinNote} onChange={event => setCheckinNote(event.target.value)} placeholder="Add a note (optional)" rows="2"/><button type="submit"><Check size={14}/>Save</button></form>}</>}
+            </div>}
+            <div className="goals-v2-milestones">
+              <div className="goals-v2-detail-heading"><strong>{isHabit ? 'Routine steps' : 'Milestones'}</strong><span>{completedMilestones}/{milestones.length}</span></div>
+              {milestones.map(item => <div className={'goals-v2-milestone' + (item.is_completed ? ' is-done' : '')} key={item.id}><label><input type="checkbox" checked={item.is_completed} onChange={() => toggleGoalMilestone(item)}/><span>{item.title}</span></label><button type="button" onClick={() => deleteGoalMilestone(item)} aria-label={'Delete ' + item.title}><X size={14}/></button></div>)}
+              <form className="goals-v2-add-milestone" onSubmit={async event => {event.preventDefault();const title = goalMilestoneDrafts[goal.id] || '';if(await addGoalMilestone(goal, title))setGoalMilestoneDrafts(current => ({...current,[goal.id]:''}))}}>
+                <input value={goalMilestoneDrafts[goal.id] || ''} onChange={event => setGoalMilestoneDrafts(current => ({...current,[goal.id]:event.target.value}))} placeholder={isHabit ? 'Add a routine step' : 'Add a milestone'} aria-label={isHabit ? 'New routine step' : 'New milestone'} maxLength={180}/>
+                <button type="submit" disabled={!(goalMilestoneDrafts[goal.id] || '').trim()}><Plus size={15}/></button>
+              </form>
+            </div>
+            {goalPlans[goal.id] && <div className="goals-v2-ai-plan"><div className="goals-v2-detail-heading"><strong><Sparkles size={15}/> Your roadmap</strong><span>{goalPlans[goal.id].milestones.length} steps</span></div><p>{goalPlans[goal.id].next_action}</p><ol>{goalPlans[goal.id].milestones.map((title, stepIndex) => <li key={stepIndex}>{title}</li>)}</ol><button type="button" onClick={() => applyGoalPlan(goal)}><Check size={15}/>Add to my milestones</button></div>}
+            <div className="goals-v2-card-actions"><button type="button" onClick={() => handlePlanGeneration(goal)} disabled={!!goalCoachLoading[goal.id]}><Sparkles size={15}/>{goalCoachLoading[goal.id] ? 'Preparing…' : 'Build roadmap'}</button><button type="button" onClick={() => {beginGoalEdit(goal);setIsCreating(true)}}><Pencil size={15}/>Edit</button><select value={goal.status || 'active'} onChange={event => updateGoal(goal, {status:event.target.value})} aria-label="Goal status"><option value="active">In progress</option><option value="completed">Completed</option><option value="archived">Archived</option></select><button type="button" className="is-danger" onClick={() => deleteGoal(goal)} aria-label={'Delete ' + goal.title}><Trash2 size={15}/></button></div>
+          </div>}
+        </article>
+      })}
+    </div> : <div className="goals-v2-empty"><div className="goals-v2-empty-art"><Target size={34}/><span>✦</span></div><strong>Your next chapter starts here.</strong><button type="button" onClick={() => setIsCreating(true)}><Plus size={16}/>Create your first goal</button></div>}
+
+    {preparingRoadmap && <div className="goals-v2-building" role="status" aria-live="polite">
+      <div className="goals-v2-building-orbit"><span/><span/><span/><div><Target size={31}/></div></div>
+      <strong>{roadmapProgress < 100 ? 'Preparing your' : 'Your roadmap is'}<br/><span>{roadmapProgress < 100 ? 'roadmap…' : 'taking shape.'}</span></strong>
+      <div className="goals-v2-building-meter"><i style={{width: roadmapProgress + '%'}}/></div>
+      <b>{roadmapProgress}%</b>
+      <div className="goals-v2-building-steps"><span className={roadmapProgress >= 25 ? 'is-done' : 'is-live'}>Understanding your goal</span><span className={roadmapProgress >= 50 ? 'is-done' : roadmapProgress >= 25 ? 'is-live' : ''}>Mapping milestones</span><span className={roadmapProgress >= 75 ? 'is-done' : roadmapProgress >= 50 ? 'is-live' : ''}>Finding your first step</span><span className={roadmapProgress >= 100 ? 'is-done' : ''}>Putting it together</span></div>
+    </div>}
   </section>
 }
-
 function ProfilePage({ pageProps }) {
   const [expandedProfileSection, setExpandedProfileSection] = useState('account')
   const {
