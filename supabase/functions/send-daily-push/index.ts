@@ -315,6 +315,9 @@ Deno.serve(async (req) => {
   let routineChecked = 0
   let routineSent = 0
   let routineFailed = 0
+  let routineMainChecked = 0
+  let routineMainSent = 0
+  let routineMainFailed = 0
   const now = new Date()
 
   // A user can have several active devices (e.g. iPhone Home Screen + another browser).
@@ -357,44 +360,99 @@ Deno.serve(async (req) => {
     const routineReminders = Array.isArray(preferences.routineReminders) ? preferences.routineReminders : []
     for (const reminder of routineReminders) {
       if (!reminder || reminder.enabled === false || !reminder.id || !reminder.time) continue
-      const kind = "routine_" + String(reminder.id).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32)
+
+      // Routine days govern the scheduled activity itself, not just its advance alert.
+      const scheduledDays = Array.isArray(reminder.days)
+        ? reminder.days
+        : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      const todayWeekday = new Intl.DateTimeFormat("en-US", {
+        timeZone: row.timezone || "Africa/Lagos",
+        weekday: "short"
+      }).format(new Date())
+      if (!scheduledDays.includes(todayWeekday)) continue
+
+      const routineId = String(reminder.id).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32)
+      const kind = "routine_" + routineId
+      const label = String(reminder.label || "Your next routine").slice(0, 80)
       const leadMinutes = Math.min(720, Math.max(0, Number(preferences.routineReminderLeadMinutes ?? reminder.leadMinutes ?? 10)))
+
+      // Send the advance heads-up before the scheduled time.
+      // A zero-minute lead is handled by the main notification below.
       const target = minutesBefore(String(reminder.time), leadMinutes)
-      if (inQuietHours(clock, preferences) || !isDue(clock, target)) continue
-      const { error: claimError } = await admin.from("notification_delivery_log").insert({
-        user_id: row.user_id, delivery_date: clock.date, kind
+      if (leadMinutes > 0 && !inQuietHours(clock, preferences) && isDue(clock, target)) {
+        const { error: claimError } = await admin.from("notification_delivery_log").insert({
+          user_id: row.user_id, delivery_date: clock.date, kind
+        })
+        if (claimError) {
+          if (claimError.code === "23505") skippedDuplicate += 1
+          else console.error("EVOLV routine reminder claim failed", claimError.message)
+        } else {
+          routineChecked += 1
+          const payload = {
+            title: label + " in " + leadMinutes + (leadMinutes === 1 ? " minute" : " minutes"),
+            body: "A gentle heads-up from EVOLV. Get ready when you can.",
+            icon: "/evolv-mark.svg", badge: "/evolv-mark.svg",
+            tag: "evolv-" + kind, url: "/dashboard",
+            data: { reminder: kind, routineId: reminder.id },
+            actions: [{ action: "open", title: "Open EVOLV" }]
+          }
+          try {
+            const deliveredToDevices = await sendToAllDevices(row.user_id, payload, kind)
+            if (!deliveredToDevices) throw new Error("No active device accepted the routine reminder.")
+            routineSent += deliveredToDevices
+            const { error: historyError } = await admin.from("notification_delivery_log")
+              .update({ title: payload.title, body: payload.body })
+              .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
+            if (historyError) console.error("EVOLV routine notification history update failed", historyError.message)
+            lastSent[kind] = clock.date
+          } catch (pushError) {
+            routineFailed += 1
+            console.error("EVOLV routine push failed for all devices", JSON.stringify({
+              userId: row.user_id, kind, error: String(pushError?.message || pushError)
+            }))
+            await admin.from("notification_delivery_log").delete()
+              .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
+          }
+        }
+      }
+
+      // Send the actual routine notification at its scheduled time.
+      const mainKind = "routine_main_" + routineId
+      if (!isDue(clock, String(reminder.time))) continue
+      const { error: mainClaimError } = await admin.from("notification_delivery_log").insert({
+        user_id: row.user_id, delivery_date: clock.date, kind: mainKind
       })
-      if (claimError) {
-        if (claimError.code === "23505") { skippedDuplicate += 1; continue }
-        console.error("EVOLV routine reminder claim failed", claimError.message)
+      if (mainClaimError) {
+        if (mainClaimError.code === "23505") skippedDuplicate += 1
+        else console.error("EVOLV scheduled routine claim failed", mainClaimError.message)
         continue
       }
-      routineChecked += 1
-      const label = String(reminder.label || "Your next routine").slice(0, 80)
-      const payload = {
-        title: leadMinutes === 0 ? "It’s time for " + label.toLowerCase() : label + " in " + leadMinutes + (leadMinutes === 1 ? " minute" : " minutes"),
-        body: leadMinutes === 0 ? "Your planned routine is scheduled for now." : "A gentle heads-up from EVOLV. Get ready when you can.",
+
+      routineMainChecked += 1
+      const mainPayload = {
+        title: "It’s time for " + label.toLowerCase(),
+        body: "Your planned routine starts now.",
         icon: "/evolv-mark.svg", badge: "/evolv-mark.svg",
-        tag: "evolv-" + kind, url: "/dashboard",
-        data: { reminder: kind, routineId: reminder.id },
+        tag: "evolv-" + mainKind, url: "/dashboard",
+        data: { reminder: mainKind, routineId: reminder.id, scheduledRoutine: true },
         actions: [{ action: "open", title: "Open EVOLV" }]
       }
       try {
-        const deliveredToDevices = await sendToAllDevices(row.user_id, payload, kind)
-        if (!deliveredToDevices) throw new Error("No active device accepted the routine reminder.")
-        routineSent += deliveredToDevices
+        const deliveredToDevices = await sendToAllDevices(row.user_id, mainPayload, mainKind)
+        if (!deliveredToDevices) throw new Error("No active device accepted the scheduled routine notification.")
+        routineMainSent += deliveredToDevices
         const { error: historyError } = await admin.from("notification_delivery_log")
-          .update({ title: payload.title, body: payload.body })
-          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
-        if (historyError) console.error("EVOLV routine notification history update failed", historyError.message)
-        lastSent[kind] = clock.date
+          .update({ title: mainPayload.title, body: mainPayload.body })
+          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", mainKind)
+        if (historyError) console.error("EVOLV scheduled routine history update failed", historyError.message)
+        lastSent[mainKind] = clock.date
       } catch (pushError) {
-        routineFailed += 1
-        console.error("EVOLV routine push failed for all devices", JSON.stringify({
-          userId: row.user_id, kind, error: String(pushError?.message || pushError)
+        routineMainFailed += 1
+        console.error("EVOLV scheduled routine push failed for all devices", JSON.stringify({
+          userId: row.user_id, kind: mainKind, error: String(pushError?.message || pushError)
         }))
         await admin.from("notification_delivery_log").delete()
-          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", kind)
+          .eq("user_id", row.user_id).eq("delivery_date", clock.date).eq("kind", mainKind)
       }
     }
 
@@ -576,6 +634,9 @@ Deno.serve(async (req) => {
     routineChecked,
     routineSent,
     routineFailed,
+    routineMainChecked,
+    routineMainSent,
+    routineMainFailed,
     alarmsChecked: alarms?.length || 0,
     alarmsSent,
     alarmsSkipped,
