@@ -134,6 +134,7 @@ export default function PWAInstallPrompt() {
           <button className="pwa-install-button" type="button" onClick={showInstructions ? dismiss : continueInstall} disabled={busy}>
             {busy ? 'Opening install…' : showInstructions ? 'Got it' : 'Continue'}
           </button>
+          {!showInstructions && <button className="pwa-install-later" type="button" onClick={dismiss}>Not now</button>}
         </div>
       </section>
     </div>,
