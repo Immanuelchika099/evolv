@@ -342,15 +342,22 @@ function useKeyboardViewport(pageRef) {
         // visible viewport bottom. This avoids the layout-viewport/safe-area
         // mismatch that can leave the composer floating above the keyboard.
         // Keep Android's existing calculation unchanged.
+        const viewportBottom = viewport.offsetTop + viewport.height
+        const layoutViewportInset = Math.max(0, window.innerHeight - viewportBottom)
+
+        // iOS can keep the app's layout container shorter than the visual
+        // viewport while the keyboard is open. Preserve the signed difference:
+        // a negative bottom value moves the composer down to the keyboard edge
+        // instead of clamping it above the empty gap.
         const keyboardInset = isIOS
-          ? Math.max(0, page.getBoundingClientRect().bottom - (viewport.offsetTop + viewport.height))
-          : Math.max(0, window.innerHeight - (viewport.offsetTop + viewport.height))
+          ? page.getBoundingClientRect().bottom - viewportBottom
+          : layoutViewportInset
         const nextInset = `${Math.round(keyboardInset)}px`
         if (page.style.getPropertyValue('--ai-keyboard-inset') !== nextInset) {
           page.style.setProperty('--ai-keyboard-inset', nextInset)
         }
 
-        const nextKeyboardState = keyboardInset > 120
+        const nextKeyboardState = layoutViewportInset > 120
         setKeyboardOpen(current => current === nextKeyboardState ? current : nextKeyboardState)
       })
     }
