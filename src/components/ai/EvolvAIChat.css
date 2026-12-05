@@ -18,7 +18,7 @@
   height: 100%;
   min-width: 0;
   min-height: 0;
-  max-height: 100%;
+  max-height: var(--ai-visible-height, 100dvh);
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -36,12 +36,13 @@
   --ai-composer-fade: 36px;
   --ai-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  position: relative;
+  position: fixed;
+  inset: var(--ai-visible-top, 0px) 0 auto;
   display: flex;
-  flex: 1 1 0;
+  flex: none;
   flex-direction: column;
   width: 100%;
-  height: 100%;
+  height: var(--ai-visible-height, 100dvh);
   min-width: 0;
   min-height: 0;
   max-height: 100%;
@@ -60,9 +61,10 @@
 }
 
 
-.evolv-ai-v2__topbar {
-  position: absolute;
-  inset: 0 0 auto;
+ .evolv-ai-v2__topbar {
+  position: relative;
+  inset: auto;
+  flex: 0 0 calc(env(safe-area-inset-top, 0px) + var(--ai-topbar-h) + var(--ai-fade-extra));
   z-index: 20;
   display: flex;
   align-items: flex-start;
@@ -135,12 +137,13 @@
   pointer-events: none;
 }
 
-.evolv-ai-v2__scroll {
-  position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + var(--ai-topbar-h));
-  right: 0;
-  bottom: calc(var(--ai-composer-height, 0px) + var(--ai-composer-bottom-offset, 10px));
-  left: 0;
+ .evolv-ai-v2__scroll {
+  position: relative;
+  flex: 1 1 auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
   display: block;
   min-width: 0;
   min-height: 0;
@@ -153,7 +156,7 @@
   padding: 16px var(--ai-gutter) 28px;
   box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
+  overscroll-behavior: contain;
   touch-action: pan-y;
   scrollbar-width: none;
 }
@@ -447,15 +450,16 @@
   box-shadow: 0 3px 12px rgba(0,0,0,.08);
 }
 
-.evolv-ai-v2__composer {
-  position: absolute;
-  right: 0;
-  bottom: var(--ai-composer-bottom-offset, calc(env(safe-area-inset-bottom, 0px) + 10px));
-  left: 0;
+ .evolv-ai-v2__composer {
+  position: relative;
+  flex: 0 0 auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
   z-index: 30;
   margin: 0;
   width: 100%;
-  padding: 6px var(--ai-gutter) 0;
+  padding: 6px var(--ai-gutter) var(--ai-composer-bottom-space, calc(env(safe-area-inset-bottom, 0px) + 10px));
   box-sizing: border-box;
   background: transparent;
   box-shadow: none;
