@@ -1013,7 +1013,7 @@ function App() {
 
   return (
     <main ref={root} className="app">
-      {view === 'dashboard' && <AmbientSound active={ambientSoundEnabled} />}
+      <AmbientSound active={ambientSoundEnabled} />
       {isBooting && <EvolvLoader />}
       <div className="noise" />
       {view !== 'welcome' && view !== 'onboarding' && view !== 'auth' && view !== 'dashboard' && view !== 'legal' && (
