@@ -45,6 +45,17 @@ document.addEventListener('gesturestart', preventZoomGesture, { passive: false }
 document.addEventListener('gesturechange', preventZoomGesture, { passive: false })
 document.addEventListener('gestureend', preventZoomGesture, { passive: false })
 
+// Capture Android's native PWA install event as soon as the app loads.
+// The account flow can take several screens, so the dashboard install card
+// needs access to an event that may have fired before it mounted.
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault()
+    window.__evolvDeferredInstallPrompt = event
+    window.dispatchEvent(new Event('evolv-install-available'))
+  })
+}
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
