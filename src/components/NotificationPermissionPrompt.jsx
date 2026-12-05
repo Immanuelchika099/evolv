@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 
-const ATTEMPT_KEY = 'evolv-notification-permission-attempted'
 const ENABLED_KEY = 'evolv-notifications-enabled'
 const PREFERENCES_KEY = 'evolv-notification-times'
 
@@ -120,9 +119,6 @@ export default function NotificationPermissionPrompt() {
       // the native permission dialog and its appearance.
       void Notification.requestPermission().then(permission => {
         if (permission === 'default') return
-        try {
-          localStorage.setItem(ATTEMPT_KEY, '1')
-        } catch {}
         if (permission === 'granted') void syncIfPossible()
       }).catch(error => {
         console.error('EVOLV notification permission request failed:', error)
@@ -137,11 +133,7 @@ export default function NotificationPermissionPrompt() {
       document.addEventListener('keydown', requestPermission, { once: true })
     }
 
-    try {
-      if (localStorage.getItem(ATTEMPT_KEY) !== '1') attachPermissionListener()
-    } catch {
-      attachPermissionListener()
-    }
+    attachPermissionListener()
 
     return () => {
       active = false
