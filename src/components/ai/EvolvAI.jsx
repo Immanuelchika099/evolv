@@ -364,8 +364,14 @@ function useKeyboardViewport(pageRef) {
         const topbar = page.querySelector('.evolv-ai-v2__topbar')
         const composer = page.querySelector('.evolv-ai-v2__composer')
         if (topbar) page.style.setProperty('--ai-top-controls-height', Math.ceil(topbar.getBoundingClientRect().height) + 'px')
-        if (composer) page.style.setProperty('--ai-composer-height', Math.ceil(composer.getBoundingClientRect().height) + 'px')
-        else page.style.setProperty('--ai-composer-height', '0px')
+        if (composer) {
+          const composerHeight = Math.ceil(composer.getBoundingClientRect().height)
+          page.style.setProperty('--ai-composer-height', composerHeight + 'px')
+          page.style.setProperty('--ai-composer-half-height', Math.ceil(composerHeight / 2) + 'px')
+        } else {
+          page.style.setProperty('--ai-composer-height', '0px')
+          page.style.setProperty('--ai-composer-half-height', '0px')
+        }
 
         if (height !== lastHeight) {
           page.style.setProperty('--ai-visible-height', height)
@@ -429,6 +435,7 @@ function useKeyboardViewport(pageRef) {
       page.style.removeProperty('--ai-composer-bottom-space')
       page.style.removeProperty('--ai-top-controls-height')
       page.style.removeProperty('--ai-composer-height')
+      page.style.removeProperty('--ai-composer-half-height')
       root.style.overflow = previous.rootOverflow
       root.style.overscrollBehavior = previous.rootOverscroll
       body.style.overflow = previous.bodyOverflow
@@ -1563,6 +1570,7 @@ function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentu
         </div>
         {showScrollToBottom && messages.length > 0 && <button type="button" className="evolv-ai-v2__scroll-latest" aria-label="Scroll to latest messages" title="Latest messages" onClick={() => {const node=messagesRef.current;if(!node)return;shouldAutoScrollRef.current=true;node.scrollTo({top:node.scrollHeight,behavior:'smooth'})}}><ArrowDown size={19} strokeWidth={2.2}/></button>}
       </main>
+      <div className="evolv-ai-v2__bottom-fade" aria-hidden="true" />
       {pendingCalendarEvent && (
         <EvolvCalendarBridge
           event={pendingCalendarEvent}

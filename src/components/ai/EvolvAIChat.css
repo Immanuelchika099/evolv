@@ -465,25 +465,37 @@
   box-shadow: none;
 }
 
-.evolv-ai-v2__composer::before {
+.evolv-ai-v2__bottom-fade {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 0;
-  height: calc(100% + 48px);
-  content: "";
+  z-index: 20;
+  height: calc(var(--ai-composer-half-height, 45px) + var(--ai-composer-bottom-space, calc(env(safe-area-inset-bottom, 0px) + 8px)));
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     transparent 0%,
     color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 3%, transparent) 14%,
     color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 9%, transparent) 30%,
-    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 24%, transparent) 48%,
-    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 58%, transparent) 68%,
-    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 84%, transparent) 86%,
+    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 24%, transparent) 42%,
+    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 46%, transparent) 52%,
+    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 72%, transparent) 72%,
+    color-mix(in srgb, var(--ai-page-bottom-color, #f2f2f7) 92%, transparent) 90%,
     var(--ai-page-bottom-color, #f2f2f7) 100%
   );
+}
+
+.evolv-ai-v2__bottom-fade::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 35%, transparent 100%);
 }
 
 .evolv-ai-v2__composer .prompt-bar {
