@@ -344,12 +344,18 @@ function useKeyboardViewport(pageRef) {
         // Never carry a keyboard-sized measurement into the closed state.
         const height = keyboardOpen ? viewportHeight + 'px' : '100dvh'
         const top = keyboardOpen ? (viewport?.offsetTop || 0) + 'px' : '0px'
-        const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 10px)'
+        const bottom = keyboardOpen ? '8px' : 'calc(env(safe-area-inset-bottom, 0px) + 8px)'
 
         const messages = page.querySelector('.evolv-ai-v2__scroll')
         const wasNearBottom = messages
           ? messages.scrollHeight - messages.scrollTop - messages.clientHeight < 56
           : false
+
+        const topbar = page.querySelector('.evolv-ai-v2__topbar')
+        const composer = page.querySelector('.evolv-ai-v2__composer')
+        if (topbar) page.style.setProperty('--ai-top-controls-height', Math.ceil(topbar.getBoundingClientRect().height) + 'px')
+        if (composer) page.style.setProperty('--ai-composer-height', Math.ceil(composer.getBoundingClientRect().height) + 'px')
+        else page.style.setProperty('--ai-composer-height', '0px')
 
         if (height !== lastHeight) {
           page.style.setProperty('--ai-visible-height', height)
@@ -384,9 +390,24 @@ function useKeyboardViewport(pageRef) {
     document.addEventListener('focusin', measure)
     document.addEventListener('focusout', onFocusOut)
 
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    const observeLayout = () => {
+      resizeObserver?.disconnect()
+      const topbar = page.querySelector('.evolv-ai-v2__topbar')
+      const composer = page.querySelector('.evolv-ai-v2__composer')
+      if (topbar) resizeObserver?.observe(topbar)
+      if (composer) resizeObserver?.observe(composer)
+      measure()
+    }
+    observeLayout()
+    const mutationObserver = typeof MutationObserver !== 'undefined' ? new MutationObserver(observeLayout) : null
+    mutationObserver?.observe(page, { childList: true, subtree: true })
+
     return () => {
       cancelAnimationFrame(frame)
       followupTimers.forEach(clearTimeout)
+      resizeObserver?.disconnect()
+      mutationObserver?.disconnect()
       viewport?.removeEventListener('resize', measure)
       viewport?.removeEventListener('scroll', measure)
       window.removeEventListener('resize', measure)
@@ -396,6 +417,8 @@ function useKeyboardViewport(pageRef) {
       page.style.removeProperty('--ai-visible-height')
       page.style.removeProperty('--ai-visible-top')
       page.style.removeProperty('--ai-composer-bottom-space')
+      page.style.removeProperty('--ai-top-controls-height')
+      page.style.removeProperty('--ai-composer-height')
       root.style.overflow = previous.rootOverflow
       root.style.overscrollBehavior = previous.rootOverscroll
       body.style.overflow = previous.bodyOverflow
