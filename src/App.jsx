@@ -836,6 +836,12 @@ function App() {
   async function finishAuth(user, authMode = 'login') {
     // Only notify on an actual successful signup, never on routine app openings or logins.
     if (authMode === 'signup') {
+      const androidDevice = /Android/i.test(navigator.userAgent || '')
+      const installedApp = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true
+      if (androidDevice && !installedApp) {
+        localStorage.setItem('evolv-install-after-signup', user.id)
+      }
+
       void supabase.functions.invoke('founder-user-notifications', {
         body: { action: 'auth_signup', user_id: user.id },
       }).then(({ error }) => {
