@@ -37,7 +37,7 @@
   --ai-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   position: fixed;
-  inset: 0 0 auto;
+  inset: var(--ai-visible-top, 0px) 0 auto;
   display: flex;
   flex: none;
   flex-direction: column;
