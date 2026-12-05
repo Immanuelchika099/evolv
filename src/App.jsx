@@ -1741,6 +1741,11 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
   const [profileName,setProfileName]=useState(data.name||'')
   const [profileMessage,setProfileMessage]=useState('')
   const [notificationsEnabled,setNotificationsEnabled]=useState(()=>localStorage.getItem('evolv-notifications-enabled')==='true')
+  useEffect(()=>{
+    const handleNotificationsEnabled=()=>setNotificationsEnabled(true)
+    window.addEventListener('evolv-notifications-enabled',handleNotificationsEnabled)
+    return()=>window.removeEventListener('evolv-notifications-enabled',handleNotificationsEnabled)
+  },[])
   const defaultNotificationTimes={morning:true,hydration:false,reflection:false,aiNotificationFrequency:1,morningTime:'08:00',aiAfternoonTime:'14:00',reflectionTime:'20:00',quietHours:true,quietStart:'23:00',quietEnd:'07:00'}
   const [notificationTimes,setNotificationTimes]=useState(()=>{try{return {...defaultNotificationTimes,...JSON.parse(localStorage.getItem('evolv-notification-times')||'{}')}}catch{return defaultNotificationTimes}})
   const [reflectionTime,setReflectionTime]=useState(()=>localStorage.getItem('evolv-reflection-time')||'22:30')
