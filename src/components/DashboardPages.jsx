@@ -9,7 +9,7 @@ import {
   Utensils, Sparkles, Send, Sunrise, X, LineChart, ChevronDown
 } from 'lucide-react'
 import './DashboardPages.css'
-import './styles/GoalsExperience.css'
+import Goals from './Goals'
 import './styles/Notifications.css'
 import { AvatarPortrait } from './AvatarStudio'
 import '../styles/tokens.css'
@@ -30,7 +30,7 @@ export function DashboardPages({ active, pageProps }) {
   if (active === 'logs') return <DailyRoutinePage pageProps={pageProps} />
   if (active === 'log-detail') return <DailyRoutinePage pageProps={pageProps} />
   if (active === 'progress') return <ProgressPage pageProps={pageProps} />
-  if (active === 'goals') return <GoalsPage pageProps={pageProps} />
+  if (active === 'goals') return <Goals pageProps={pageProps} />
   if (active === 'profile') return <ProfileSettingsPage pageProps={pageProps} />
   if (active === 'notifications') return <NotificationsPage pageProps={pageProps} />
   if (active === 'ai') return null
