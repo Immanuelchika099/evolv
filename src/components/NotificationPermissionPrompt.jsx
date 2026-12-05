@@ -11,15 +11,25 @@ function isInstalledApp() {
   )
 }
 
+function isIOSDevice() {
+  return /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+}
+
 /**
- * Browsers require a user gesture before showing the native notification
- * permission prompt. In an installed PWA, request it on the user's first
- * interaction rather than showing a custom imitation or prompting in a loop.
+ * Ask through the browser/OS permission UI, never a custom imitation.
+ * Most browsers require this call to happen directly inside a user gesture.
+ * iOS/iPadOS only supports web push for installed Home Screen web apps.
  */
 export default function NotificationPermissionPrompt() {
   useEffect(() => {
-    if (!isInstalledApp()) return
-    if (!('Notification' in window) || !('serviceWorker' in navigator)) return
+    if (!('Notification' in window) || typeof Notification.requestPermission !== 'function') return
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return
+
+    // iOS/iPadOS web push is only available to Home Screen web apps.
+    // Leave the attempt unconsumed in Safari/other browser tabs so the first
+    // launch from the installed EVOLV icon can still request permission.
+    if (isIOSDevice() && !isInstalledApp()) return
     if (Notification.permission !== 'default') return
 
     try {
@@ -31,7 +41,7 @@ export default function NotificationPermissionPrompt() {
     let handled = false
 
     const requestPermission = () => {
-      if (handled) return
+      if (handled || Notification.permission !== 'default') return
       handled = true
       document.removeEventListener('pointerdown', requestPermission)
       document.removeEventListener('keydown', requestPermission)
@@ -43,8 +53,8 @@ export default function NotificationPermissionPrompt() {
       }
 
       try {
-        // This call is made directly from a trusted user interaction so
-        // supported browsers can display their real system permission prompt.
+        // Keep this call directly inside the trusted interaction handler.
+        // The browser/OS owns the native permission dialog and its appearance.
         void Notification.requestPermission().catch(() => {})
       } catch {
         // Unsupported/blocked environments should not interrupt app startup.
