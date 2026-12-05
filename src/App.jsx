@@ -2193,16 +2193,22 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
     for(const title of plan.milestones){const exists=goalMilestones.some(item=>item.goal_id===goal.id&&item.title.toLowerCase()===title.toLowerCase());if(!exists){await addGoalMilestone(goal,title,order);order+=1}}
     setGoalPlans(current=>({...current,[goal.id]:null}))
   }
-  async function createGoal(e){
-    e.preventDefault()
-    if(!goalTitle.trim())return false
+  async function createGoal(input){
+    const values=input&&typeof input==='object'&&typeof input.preventDefault!=='function'?input:null
+    input?.preventDefault?.()
+    const title=String(values?.title??goalTitle).trim()
+    const description=String(values?.why??values?.description??goalDescription).trim()
+    const dueDate=values?.dueDate??values?.due_date??goalDueDate
+    const type=values?.kind??values?.goal_type??goalType
+    const nextAction=String(values?.nextAction??values?.next_action??goalNextAction).trim()
+    if(!title)return false
     setSaving(true)
     const {data:a}=await supabase.auth.getUser()
     const u=a?.user
     if(!u){setSaving(false);return false}
     const {data:g,error:x}=await supabase.from('goals').insert({
-      user_id:u.id,title:goalTitle.trim(),description:goalDescription.trim()||null,
-      due_date:goalDueDate||null,status:'active',progress:0,goal_type:goalType,next_action:goalNextAction.trim()||null
+      user_id:u.id,title,description:description||null,due_date:dueDate||null,
+      status:'active',progress:0,goal_type:type,next_action:nextAction||null
     }).select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').single()
     setSaving(false)
     if(x){setError(x.message);return false}
@@ -2217,16 +2223,23 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
     setGoalType(g.goal_type||'project')
     setGoalNextAction(g.next_action||'')
   }
-  async function saveGoalEdit(e){
-    e.preventDefault()
-    if(!editingGoal||!goalTitle.trim())return false
+  async function saveGoalEdit(input){
+    const values=input&&typeof input==='object'&&typeof input.preventDefault!=='function'?input:null
+    input?.preventDefault?.()
+    const title=String(values?.title??goalTitle).trim()
+    const description=String(values?.why??values?.description??goalDescription).trim()
+    const dueDate=values?.dueDate??values?.due_date??goalDueDate
+    const type=values?.kind??values?.goal_type??goalType
+    const nextAction=String(values?.nextAction??values?.next_action??goalNextAction).trim()
+    const target=editingGoal
+    if(!target||!title)return false
     setSaving(true)
     const {data:a}=await supabase.auth.getUser()
     const u=a?.user
     if(!u){setSaving(false);return false}
     const {data:g,error:x}=await supabase.from('goals').update({
-      title:goalTitle.trim(),description:goalDescription.trim()||null,due_date:goalDueDate||null,goal_type:goalType,next_action:goalNextAction.trim()||null,updated_at:new Date().toISOString()
-    }).eq('id',editingGoal.id).eq('user_id',u.id).select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').single()
+      title,description:description||null,due_date:dueDate||null,goal_type:type,next_action:nextAction||null,updated_at:new Date().toISOString()
+    }).eq('id',target.id).eq('user_id',u.id).select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').single()
     setSaving(false)
     if(x){setError(x.message);return false}
     setGoals(c=>c.map(item=>item.id===g.id?g:item))
