@@ -1892,7 +1892,7 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
       const {data:a}=await supabase.auth.getUser()
       const u=a?.user
       if(!u)return
-      const {data:n}=await supabase.from('notification_delivery_log').select('id,delivery_date,kind,created_at').eq('user_id',u.id).order('created_at',{ascending:false})
+      const {data:n}=await supabase.from('notification_delivery_log').select('id,delivery_date,kind,title,body,created_at').eq('user_id',u.id).order('created_at',{ascending:false})
       if(mounted && n) setNotifications(n)
     }
     refreshNotifications()
