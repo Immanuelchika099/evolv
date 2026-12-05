@@ -15,20 +15,6 @@ const PALETTE = [
   { key: 'teal', main: '#14b8c4', light: '#7be0e6', ink: '#0e7490' },
 ]
 
-function useScrolled(ref) {
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    let el = ref.current?.parentElement
-    while (el && !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) el = el.parentElement
-    const target = el || window
-    const read = () => setScrolled((el ? el.scrollTop : window.scrollY) > 8)
-    read()
-    target.addEventListener('scroll', read, { passive: true })
-    return () => target.removeEventListener('scroll', read)
-  }, [ref])
-  return scrolled
-}
-
 function Ring({ value, color, size = 54 }) {
   const radius = 23
   const circumference = 2 * Math.PI * radius
@@ -190,8 +176,6 @@ function GoalCard({ goal, index, open, onToggle, onToggleMilestone, onDeleteMile
 }
 
 export default function Goals({ pageProps }) {
-  const rootRef = useRef(null)
-  const scrolled = useScrolled(rootRef)
   const [openId, setOpenId] = useState(null)
   const [sheetOpen, setSheetOpen] = useState(false)
   const [editing, setEditing] = useState(null)
@@ -241,23 +225,22 @@ export default function Goals({ pageProps }) {
     return result
   }
 
-  return <main className="gl-page" ref={rootRef}>
-    <header className={'gl-top' + (scrolled ? ' is-scrolled' : '')}>
-      <button type="button" className="gl-back" aria-label="Back to home" onClick={() => goTo('overview')}><ChevronLeft size={21}/></button>
-      <span className="gl-top__title">Goals</span><span/>
-    </header>
+  return <main className="gl-page">
+    {createPortal(<header className="profile-v2-topbar profile-floating-header profile-floating-header-portal goals-floating-header">
+      <button type="button" className="profile-v2-icon-button" onClick={() => goTo('overview')} aria-label="Back to home"><ChevronLeft size={21}/></button>
+      <h1 className="profile-v2-title">Goals</h1>
+      <span aria-hidden="true"/>
+    </header>, document.body)}
 
     <section className="gl-hero">
-      <span className="gl-kicker">YOUR NEXT CHAPTER</span>
       <h1>Make it happen.</h1>
-      <p>Keep moving. Your progress is adding up.</p>
       <div className="gl-stats">
         {stats.map(item => <div className="gl-stat" key={item.label}><b style={{ color: item.color }}>{item.value}</b><span>{item.label}</span></div>)}
       </div>
     </section>
 
     <div className="gl-section">
-      <div><span className="gl-kicker">A LITTLE PROGRESS, OFTEN</span><h2>Your journey</h2><p>Small steps. Meaningful change.</p></div>
+      <div><h2>Your goals</h2></div>
       <button type="button" className="gl-new" onClick={() => { setEditing(null); setEditingGoal?.(null); setSheetOpen(true) }}><Plus size={18}/>New goal</button>
     </div>
 
