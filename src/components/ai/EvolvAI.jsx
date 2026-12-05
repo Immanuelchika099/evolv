@@ -306,84 +306,60 @@ function useKeyboardViewport(pageRef) {
 
   useEffect(() => {
     const page = pageRef.current
-    if (!page) return undefined
-
     const viewport = window.visualViewport
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    if (!page || !viewport) return undefined
 
-    // Read the existing dashboard canvas without painting a new page background.
-    const dashboard = document.querySelector('#root .dashboard.dashboard-ai-active')
-    const surfaceNode = dashboard?.querySelector('.dash-main') || dashboard
-    const surfaceStyle = surfaceNode ? window.getComputedStyle(surfaceNode) : null
-    const dashboardStyle = dashboard ? window.getComputedStyle(dashboard) : null
-    const bodyStyle = window.getComputedStyle(document.body)
-    const candidates = [
-      surfaceStyle?.getPropertyValue('--evolv-page-canvas').trim(),
-      surfaceStyle?.getPropertyValue('--app-bg').trim(),
-      dashboardStyle?.getPropertyValue('--evolv-page-canvas').trim(),
-      dashboardStyle?.getPropertyValue('--app-bg').trim(),
-      surfaceStyle?.backgroundColor,
-      dashboardStyle?.backgroundColor,
-      bodyStyle.backgroundColor
-    ]
-    const sampledSurface = candidates.find(value =>
-      value && value !== 'transparent' && value !== 'rgba(0, 0, 0, 0)'
-    )
-    if (sampledSurface) page.style.setProperty('--ai-page-bottom-color', sampledSurface)
+    // The composer is positioned with one measured bottom offset. The offset
+    // accounts for the page/visual-viewport difference and the final 8–10px gap.
+    page.style.setProperty('--ai-safe-area-bottom', 'env(safe-area-inset-bottom, 0px)')
 
     let frame = 0
+    let lastOffset = Number.NaN
+    let lastKeyboardState = false
 
-    const applyViewportHeight = () => {
-      if (!viewport) return
+    const updateComposerPosition = () => {
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
-        // On iOS, measure from the AI page's own bottom edge to the
-        // visible viewport bottom. This avoids the layout-viewport/safe-area
-        // mismatch that can leave the composer floating above the keyboard.
-        // Keep Android's existing calculation unchanged.
         const viewportBottom = viewport.offsetTop + viewport.height
-        const layoutViewportInset = Math.max(0, window.innerHeight - viewportBottom)
+        const pageBottom = page.getBoundingClientRect().bottom
+        const keyboardHeight = Math.max(0, window.innerHeight - viewportBottom, pageBottom - viewportBottom)
+        const nextKeyboardState = keyboardHeight > 120
 
-        // iOS can keep the app's layout container shorter than the visual
-        // viewport while the keyboard is open. Preserve the signed difference:
-        // a negative bottom value moves the composer down to the keyboard edge
-        // instead of clamping it above the empty gap.
-        const keyboardInset = isIOS
-          ? page.getBoundingClientRect().bottom - viewportBottom
-          : layoutViewportInset
-        const nextInset = `${Math.round(keyboardInset)}px`
-        if (page.style.getPropertyValue('--ai-keyboard-inset') !== nextInset) {
-          page.style.setProperty('--ai-keyboard-inset', nextInset)
+        const safeAreaBottom = Number.parseFloat(
+          window.getComputedStyle(page).getPropertyValue('--ai-safe-area-bottom')
+        ) || 0
+        const desiredGap = nextKeyboardState ? 8 : safeAreaBottom + 10
+        const nextOffset = pageBottom - viewportBottom + desiredGap
+
+        if (!Number.isFinite(lastOffset) || Math.abs(nextOffset - lastOffset) > 1) {
+          page.style.setProperty('--ai-composer-bottom-offset', `${nextOffset.toFixed(2)}px`)
+          lastOffset = nextOffset
         }
 
-        const nextKeyboardState = layoutViewportInset > 120
-        setKeyboardOpen(current => current === nextKeyboardState ? current : nextKeyboardState)
+        if (lastKeyboardState !== nextKeyboardState) {
+          lastKeyboardState = nextKeyboardState
+          setKeyboardOpen(nextKeyboardState)
+        }
       })
     }
 
-    if (viewport) {
-      applyViewportHeight()
-      viewport.addEventListener('resize', applyViewportHeight)
-      viewport.addEventListener('scroll', applyViewportHeight)
-    } else {
-      page.style.setProperty('--ai-keyboard-inset', '0px')
-    }
+    updateComposerPosition()
+    viewport.addEventListener('resize', updateComposerPosition)
+    viewport.addEventListener('scroll', updateComposerPosition)
+    window.addEventListener('resize', updateComposerPosition)
 
     return () => {
       window.cancelAnimationFrame(frame)
-      if (viewport) {
-        viewport.removeEventListener('resize', applyViewportHeight)
-        viewport.removeEventListener('scroll', applyViewportHeight)
-      }
-      page.style.removeProperty('--ai-keyboard-inset')
-      page.style.removeProperty('--ai-page-bottom-color')
+      viewport.removeEventListener('resize', updateComposerPosition)
+      viewport.removeEventListener('scroll', updateComposerPosition)
+      window.removeEventListener('resize', updateComposerPosition)
+      page.style.removeProperty('--ai-composer-bottom-offset')
+      page.style.removeProperty('--ai-safe-area-bottom')
     }
   }, [pageRef])
 
   return keyboardOpen
 }
-
 function EvolvAI({ profile, goals = [], checkins = [], reflections = [], momentum = 0, logs = [], meals = [], definitions = [] }) {
   const pageRef = useRef(null)
   const composerRef = useRef(null)
