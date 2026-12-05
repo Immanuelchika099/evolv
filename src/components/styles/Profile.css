@@ -2104,3 +2104,102 @@ html body #root .dashboard .evolv-bottom-nav button.bottom-active .bottom-profil
     border-radius: 26px !important;
   }
 }
+
+
+/* Profile photo picker — final surface rules live beside the legacy modal
+   foundation so stylesheet ordering cannot leave the old black sheet active. */
+.profile-modal-backdrop.profile-photo-menu-backdrop {
+  background: rgba(20,22,26,.28) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-modal.profile-photo-menu {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 40px),390px) !important;
+  max-height: min(82dvh,680px) !important;
+  padding: 24px !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 26px !important;
+  background: #fafafc !important;
+  color: #1c1c1e !important;
+  box-shadow: 0 24px 80px rgba(20,24,32,.2),inset 0 1px 0 rgba(255,255,255,.9) !important;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-modal-head {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  margin: 0 0 18px !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .section-label {
+  color: #8e8e93 !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: .11em !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-modal-head h3 {
+  margin: 7px 0 0 !important;
+  color: #1c1c1e !important;
+  font-size: 22px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.2 !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-modal-head > button {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #f0f0f3 !important;
+  color: #55555c !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-menu-option {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: 100% !important;
+  min-height: 68px !important;
+  padding: 13px 4px !important;
+  border: 0 !important;
+  border-top: 1px solid #e9e9ed !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #52525a !important;
+  text-align: left !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-menu-option > span {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: grid !important;
+  gap: 4px !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-menu-option strong {
+  color: #242429 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-menu-option small {
+  color: #85858d !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-menu-option > svg:last-child {
+  flex: 0 0 auto !important;
+  color: #a1a1a8 !important;
+}
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-remove-option,
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-remove-option strong,
+.profile-modal-backdrop.profile-photo-menu-backdrop .profile-photo-menu .profile-photo-remove-option > svg:first-child {
+  color: #d43b43 !important;
+}
+@media (max-width: 520px) {
+  .profile-modal-backdrop.profile-photo-menu-backdrop .profile-modal.profile-photo-menu {
+    padding: 22px !important;
+    border-radius: 24px !important;
+  }
+}
