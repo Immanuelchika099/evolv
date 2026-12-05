@@ -2184,18 +2184,19 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
   }
   async function createGoal(e){
     e.preventDefault()
-    if(!goalTitle.trim())return
+    if(!goalTitle.trim())return false
     setSaving(true)
     const {data:a}=await supabase.auth.getUser()
     const u=a?.user
-    if(!u){setSaving(false);return}
+    if(!u){setSaving(false);return false}
     const {data:g,error:x}=await supabase.from('goals').insert({
       user_id:u.id,title:goalTitle.trim(),description:goalDescription.trim()||null,
       due_date:goalDueDate||null,status:'active',progress:0,goal_type:goalType,next_action:goalNextAction.trim()||null
     }).select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').single()
     setSaving(false)
-    if(x){setError(x.message);return}
+    if(x){setError(x.message);return false}
     setGoals(c=>[g,...c]);setGoalTitle('');setGoalDescription('');setGoalDueDate('');setGoalType('project');setGoalNextAction('')
+    return g
   }
   function beginGoalEdit(g){
     setEditingGoal(g)
@@ -2207,18 +2208,19 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
   }
   async function saveGoalEdit(e){
     e.preventDefault()
-    if(!editingGoal||!goalTitle.trim())return
+    if(!editingGoal||!goalTitle.trim())return false
     setSaving(true)
     const {data:a}=await supabase.auth.getUser()
     const u=a?.user
-    if(!u){setSaving(false);return}
+    if(!u){setSaving(false);return false}
     const {data:g,error:x}=await supabase.from('goals').update({
       title:goalTitle.trim(),description:goalDescription.trim()||null,due_date:goalDueDate||null,goal_type:goalType,next_action:goalNextAction.trim()||null,updated_at:new Date().toISOString()
     }).eq('id',editingGoal.id).eq('user_id',u.id).select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').single()
     setSaving(false)
-    if(x){setError(x.message);return}
+    if(x){setError(x.message);return false}
     setGoals(c=>c.map(item=>item.id===g.id?g:item))
     setEditingGoal(null);setGoalTitle('');setGoalDescription('');setGoalDueDate('');setGoalType('project');setGoalNextAction('')
+    return g
   }
   async function updateGoal(g,changes){
     const {data:a}=await supabase.auth.getUser()
