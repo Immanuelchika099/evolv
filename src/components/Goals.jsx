@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  ArrowRight, CalendarDays, Check, ChevronDown, ChevronLeft, Plus, Sparkles,
+  Check, ChevronDown, ChevronLeft, Plus, Sparkles,
   Target, BriefcaseBusiness, Sprout, X, Pencil, Trash2, CheckCircle2
 } from 'lucide-react'
 import './Goals.css'
@@ -119,7 +119,7 @@ function NewGoalSheet({ initialGoal, defaultColor, onClose, onSubmit }) {
   )
 }
 
-function GoalCard({ goal, index, open, onToggle, onToggleMilestone, onAddMilestone, onEdit, onDelete, onStatusChange, onBuildPlan, plan, planLoading, onApplyPlan, checkins, onCheckin }) {
+function GoalCard({ goal, index, open, onToggle, onToggleMilestone, onDeleteMilestone, onAddMilestone, onEdit, onDelete, onStatusChange, onBuildPlan, plan, planLoading, onApplyPlan, checkins, onCheckin }) {
   const palette = PALETTE.find(item => item.key === goal.color) || PALETTE[index % PALETTE.length]
   const vars = { '--c': palette.main, '--c-light': palette.light, '--c-ink': palette.ink, '--c-wash': palette.main + '1b', '--c-track': palette.main + '30' }
   const completed = goal.status === 'completed' || goal.progress >= 100
@@ -164,7 +164,7 @@ function GoalCard({ goal, index, open, onToggle, onToggleMilestone, onAddMilesto
 
         <div className="gl-milestones">
           <div className="gl-detail-heading"><strong>{goal.kind === 'habit' ? 'Routine steps' : 'Milestones'}</strong><span>{doneCount}/{goal.milestones.length}</span></div>
-          {goal.milestones.length ? <ul className="gl-ms">{goal.milestones.map(item => <li key={item.id}><button type="button" className={'gl-ms__row' + (item.done ? ' is-done' : '')} onClick={() => onToggleMilestone(item.raw)}><span className="gl-tick"><Check size={13}/></span><span className="gl-ms__label">{item.title}</span></button></li>)}</ul> : <p className="gl-no-milestones">No steps yet. Add one small milestone to get started.</p>}
+          {goal.milestones.length ? <ul className="gl-ms">{goal.milestones.map(item => <li key={item.id} className="gl-ms__item"><button type="button" className={'gl-ms__row' + (item.done ? ' is-done' : '')} onClick={() => onToggleMilestone(item.raw)}><span className="gl-tick"><Check size={13}/></span><span className="gl-ms__label">{item.title}</span></button><button type="button" className="gl-ms__delete" onClick={() => onDeleteMilestone(item.raw)} aria-label={'Delete ' + item.title}><X size={14}/></button></li>)}</ul> : <p className="gl-no-milestones">No steps yet. Add one small milestone to get started.</p>}
           <form className="gl-add-milestone" onSubmit={event => { event.preventDefault(); if (milestoneDraft.trim()) { onAddMilestone(milestoneDraft); setMilestoneDraft('') } }}>
             <input value={milestoneDraft} onChange={event => setMilestoneDraft(event.target.value)} placeholder={goal.kind === 'habit' ? 'Add a routine step' : 'Add a milestone'} maxLength={180}/>
             <button type="submit" disabled={!milestoneDraft.trim()} aria-label="Add milestone"><Plus size={17}/></button>
@@ -198,7 +198,7 @@ export default function Goals({ pageProps }) {
   const {
     goTo, goals = [], goalMilestones = [], goalCheckins = [], goalPlans = {}, goalCoachLoading = {},
     createGoal, saveGoalEdit, setEditingGoal, updateGoal, beginGoalEdit, deleteGoal,
-    addGoalMilestone, toggleGoalMilestone, generateGoalPlan, applyGoalPlan, checkInGoal
+    addGoalMilestone, toggleGoalMilestone, deleteGoalMilestone, generateGoalPlan, applyGoalPlan, checkInGoal
   } = pageProps
 
   const list = useMemo(() => goals.map(goal => ({
@@ -269,6 +269,7 @@ export default function Goals({ pageProps }) {
         open={openId === goal.id}
         onToggle={() => setOpenId(current => current === goal.id ? null : goal.id)}
         onToggleMilestone={toggleGoalMilestone}
+        onDeleteMilestone={deleteGoalMilestone}
         onAddMilestone={title => addGoalMilestone(goal, title)}
         onEdit={() => { beginGoalEdit(goal); setEditing(goal); setSheetOpen(true) }}
         onDelete={() => deleteGoal(goal)}
