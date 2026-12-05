@@ -1876,7 +1876,7 @@ function Dashboard({ data, onLogout, onArticle, isBooting = false }) {
       supabase.from('metric_logs').select('id,metric_id,value,unit,note,metadata,logged_at,created_at').eq('user_id',u.id).order('logged_at',{ascending:false}).limit(500),
       supabase.from('meal_logs').select('id,meal_type,description,calories,protein_g,carbs_g,fat_g,water_ml,note,logged_at,created_at').eq('user_id',u.id).order('logged_at',{ascending:false}).limit(200),
       supabase.from('goals').select('id,title,description,status,progress,due_date,created_at,updated_at,goal_type,next_action').eq('user_id',u.id).order('created_at',{ascending:false}),
-      supabase.from('notification_delivery_log').select('id,delivery_date,kind,created_at').eq('user_id',u.id).order('created_at',{ascending:false}),
+      supabase.from('notification_delivery_log').select('id,delivery_date,kind,title,body,created_at').eq('user_id',u.id).order('created_at',{ascending:false}),
       supabase.from('goal_checkins').select('id,goal_id,user_id,checkin_date,note,created_at').eq('user_id',u.id).order('checkin_date',{ascending:false}).limit(2000),
       supabase.from('goal_milestones').select('id,goal_id,user_id,title,sort_order,is_completed,created_at,completed_at').eq('user_id',u.id).order('sort_order',{ascending:true}),
       supabase.from('daily_reflections').select('id,reflection_date,mood,day_feeling,note,created_at').eq('user_id',u.id).order('reflection_date',{ascending:false}).limit(30)
