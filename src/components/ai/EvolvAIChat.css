@@ -421,6 +421,10 @@
   margin-top: -8px;
 }
 
+.evolv-ai-v2__message--first-response {
+  margin-top: 32px;
+}
+
 .evolv-ai-v2__typing {
   display: block;
   width: 12px;
