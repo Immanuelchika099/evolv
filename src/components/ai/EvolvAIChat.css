@@ -478,8 +478,10 @@
   );
 }
 
+/* Keep only a small, intentional clearance above the iOS keyboard
+   accessory row while the visual viewport is reduced. */
 .evolv-ai-v2.is-keyboard .evolv-ai-v2__composer {
-  padding-bottom: 8px;
+  padding-bottom: 6px;
 }
 
 .evolv-ai-v2__composer .prompt-bar {
