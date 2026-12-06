@@ -122,7 +122,7 @@
 .gl-empty-art span { position:absolute; top:2px; right:2px; color:#e6ae56; font-size:21px; }
 .gl-empty h3 { margin:0; font-size:17px; font-weight:800; }
 .gl-empty p { max-width:30ch; margin:0 0 6px; color:var(--gl-muted); font-size:12px; line-height:1.5; }
-.gl-sheet-root { position:fixed; inset:0; z-index:3000; display:flex; align-items:flex-end; }
+.gl-sheet-root { position:fixed; inset:0; z-index:40000; display:flex; align-items:flex-end; }
 .gl-scrim { position:absolute; inset:0; width:100%; border:0; background:rgba(0,0,0,.38); animation:gl-fade .22s ease both; }
 .gl-sheet {
   position:relative; width:100%; max-height:calc(100dvh - 12px); overflow-y:auto; overscroll-behavior:contain;
