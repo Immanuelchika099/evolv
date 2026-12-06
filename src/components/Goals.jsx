@@ -221,7 +221,14 @@ export default function Goals({ pageProps }) {
     const result = await createGoal(values)
     if (!result?.id) return false
     setOpenId(result.id)
-    if (generateGoalPlan) await generateGoalPlan(result)
+    // Goal creation is complete once the database insert succeeds.
+    // Generate the optional AI roadmap in the background so it cannot
+    // keep the create sheet stuck in its saving state.
+    if (generateGoalPlan) {
+      Promise.resolve()
+        .then(() => generateGoalPlan(result))
+        .catch(error => console.error('Goal roadmap generation failed:', error))
+    }
     return result
   }
 
