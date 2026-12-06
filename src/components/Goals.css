@@ -74,6 +74,14 @@
 .gl-next { display:grid; gap:5px; margin-top:13px; padding:12px 13px; border-radius:15px; background:var(--c-wash); }
 .gl-next span,.gl-detail-heading span { color:var(--c-ink); font-size:9px; font-weight:850; letter-spacing:.1em; }
 .gl-next strong { color:#33333b; font-size:12px; line-height:1.4; }
+.gl-habit-coach { display:grid; gap:11px; margin-top:15px; padding:13px; border-radius:17px; background:#f1efff; }
+.gl-habit-coach__copy { display:flex; align-items:center; gap:10px; }
+.gl-habit-coach__icon { display:grid; place-items:center; flex:none; width:34px; height:34px; border-radius:12px; color:#6c67b4; background:#e4e2ff; }
+.gl-habit-coach__copy div { display:grid; gap:3px; }
+.gl-habit-coach__copy strong { color:#39365e; font-size:12px; font-weight:850; }
+.gl-habit-coach__copy span:not(.gl-habit-coach__icon) { color:#74718f; font-size:11px; line-height:1.4; }
+.gl-habit-coach > button { justify-self:start; min-height:34px; padding:0 13px; border:0; border-radius:999px; color:#fff; background:#7771bd; font-size:11px; font-weight:800; }
+.gl-habit-coach > button:disabled { opacity:.55; }
 .gl-habit,.gl-milestones { margin-top:23px; }
 .gl-detail-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
 .gl-detail-heading strong { display:inline-flex; align-items:center; gap:6px; color:#28282e; font-size:13px; font-weight:800; }
