@@ -157,15 +157,23 @@ function GoalCard({ goal, index, open, onToggle, onToggleMilestone, onDeleteMile
           </form>
         </div>
 
+        {goal.kind === 'habit' && !plan && <div className="gl-habit-coach">
+          <div className="gl-habit-coach__copy">
+            <span className="gl-habit-coach__icon"><Sparkles size={17}/></span>
+            <div><strong>AI habit planner</strong><span>{planLoading ? 'Building a routine around your goal…' : 'Get a realistic routine and simple ways to stay consistent.'}</span></div>
+          </div>
+          <button type="button" onClick={onBuildPlan} disabled={planLoading}>{planLoading ? 'Planning…' : 'Build my plan'}</button>
+        </div>}
+
         {plan && <div className="gl-ai-plan">
-          <div className="gl-detail-heading"><strong><Sparkles size={15}/>Your roadmap</strong><span>{plan.milestones?.length || 0} steps</span></div>
+          <div className="gl-detail-heading"><strong><Sparkles size={15}/>{goal.kind === 'habit' ? 'Your habit plan' : 'Your roadmap'}</strong><span>{plan.milestones?.length || 0} steps</span></div>
           {plan.next_action && <p>{plan.next_action}</p>}
           {plan.milestones?.length > 0 && <ol>{plan.milestones.map((step, index) => <li key={index}>{step}</li>)}</ol>}
           <button type="button" onClick={onApplyPlan}><Check size={15}/>Add steps to my goal</button>
         </div>}
 
         <div className="gl-card-actions">
-          <button type="button" onClick={onBuildPlan} disabled={planLoading}><Sparkles size={15}/>{planLoading ? 'Preparing…' : 'Build roadmap'}</button>
+          {goal.kind !== 'habit' && <button type="button" onClick={onBuildPlan} disabled={planLoading}><Sparkles size={15}/>{planLoading ? 'Preparing…' : 'Build roadmap'}</button>}
           <button type="button" onClick={onEdit}><Pencil size={15}/>Edit</button>
           <select value={goal.status || 'active'} onChange={event => onStatusChange(event.target.value)} aria-label="Goal status"><option value="active">In progress</option><option value="completed">Completed</option><option value="archived">Archived</option></select>
           <button type="button" className="is-danger" onClick={onDelete} aria-label={'Delete ' + goal.title}><Trash2 size={15}/></button>
