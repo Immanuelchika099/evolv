@@ -145,7 +145,11 @@
 .gl-field > span i { color:#a0a0a8; font-size:10px; font-style:normal; font-weight:500; }
 .gl-input { display:block; width:100%; min-width:0; box-sizing:border-box; padding:13px 14px; border:1.5px solid transparent; border-radius:15px; outline:0; background:#f2f2f7; color:#17171b; font-family:inherit; font-size:15px; -webkit-appearance:none; appearance:none; }
 .gl-input::placeholder { color:#96969e; }
-.gl-input:focus { border-color:var(--c); background:#fff; }
+.gl-input:focus,
+.gl-input:focus-visible,
+.gl-input:active { border-color:transparent !important; outline:none !important; box-shadow:none !important; background:#f2f2f7; }
+.gl-sheet input:-webkit-autofill,
+.gl-sheet textarea:-webkit-autofill { -webkit-box-shadow:0 0 0 1000px #f2f2f7 inset !important; box-shadow:0 0 0 1000px #f2f2f7 inset !important; -webkit-text-fill-color:#17171b; }
 .gl-input--title { font-size:16px; font-weight:700; }
 textarea.gl-input { min-height:76px; resize:none; line-height:1.4; }
 .gl-date-field .gl-input { color:#55555f; }
