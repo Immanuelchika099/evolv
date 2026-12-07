@@ -267,7 +267,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-top-act
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip {
   position: fixed;
   inset: 0 0 auto;
-  height: calc(env(safe-area-inset-top, 0px) + 44px);
+  height: calc(env(safe-area-inset-top, 0px) + 52px);
   z-index: 20;
   pointer-events: none;
 }
@@ -305,7 +305,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-
 }
 body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip .hs-home-top-actions {
   position: absolute;
-  top: env(safe-area-inset-top, 0px);
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
   right: 16px;
   left: 16px;
   z-index: 2;
