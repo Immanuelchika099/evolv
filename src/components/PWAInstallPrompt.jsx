@@ -24,21 +24,21 @@ function getManualInstallSteps() {
     }
   }
 
-  if (/EdgA\\//i.test(ua)) {
+  if (/EdgA\//i.test(ua)) {
     return {
       first: 'Open the Microsoft Edge menu (⋯).',
       second: <>Choose <strong>Apps</strong>, then <strong>Install this site as an app</strong> if available.</>,
     }
   }
 
-  if (/Firefox\\//i.test(ua)) {
+  if (/Firefox\//i.test(ua)) {
     return {
       first: 'Open the Firefox menu (⋮).',
       second: <>Choose <strong>Install</strong> or <strong>Add to Home screen</strong> if shown.</>,
     }
   }
 
-  if (/OPR\\//i.test(ua)) {
+  if (/OPR\//i.test(ua)) {
     return {
       first: 'Open the Opera menu.',
       second: <>Choose <strong>Add to Home screen</strong> if available.</>,
