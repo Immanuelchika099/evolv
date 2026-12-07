@@ -337,3 +337,10 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-streak-backd
     will-change: opacity;
   }
 }
+
+/* When the in-Home streak modal is open, lift its scroll surface above the dock. */
+body:has(#root .dashboard:not(.dashboard-ai-active) .hs-streak-backdrop) #root
+  .dashboard:not(.dashboard-ai-active) > .dash-main {
+  position: relative;
+  z-index: 10001;
+}
