@@ -43,7 +43,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradien
   opacity: 0;
   animation: evolv-aurora-crossfade 10s ease-in-out infinite;
 }
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > *:not(.hs-home-gradient-layer) {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > *:not(.hs-home-gradient-layer):not(.hs-home-scroll-strip) {
   position: relative;
   z-index: 1;
 }
