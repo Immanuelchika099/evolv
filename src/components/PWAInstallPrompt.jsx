@@ -14,6 +14,43 @@ function isAndroid() {
   return /Android/i.test(navigator.userAgent)
 }
 
+function getManualInstallSteps() {
+  const ua = navigator.userAgent
+
+  if (/SamsungBrowser/i.test(ua)) {
+    return {
+      first: 'Open the Samsung Internet menu (☰).',
+      second: <>Choose <strong>Add page to</strong>, then <strong>Home screen</strong>.</>,
+    }
+  }
+
+  if (/EdgA\//i.test(ua)) {
+    return {
+      first: 'Open the Microsoft Edge menu (⋯).',
+      second: <>Choose <strong>Apps</strong>, then <strong>Install this site as an app</strong> if available.</>,
+    }
+  }
+
+  if (/Firefox\//i.test(ua)) {
+    return {
+      first: 'Open the Firefox menu (⋮).',
+      second: <>Choose <strong>Install</strong> or <strong>Add to Home screen</strong> if shown.</>,
+    }
+  }
+
+  if (/OPR\//i.test(ua)) {
+    return {
+      first: 'Open the Opera menu.',
+      second: <>Choose <strong>Add to Home screen</strong> if available.</>,
+    }
+  }
+
+  return {
+    first: 'Open your browser menu (⋮).',
+    second: <>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</>,
+  }
+}
+
 export default function PWAInstallPrompt() {
   const [installEvent, setInstallEvent] = useState(() => window.__evolvDeferredInstallPrompt || null)
   const [visible, setVisible] = useState(false)
@@ -45,6 +82,9 @@ export default function PWAInstallPrompt() {
     const handleInstallAvailable = () => {
       if (window.__evolvDeferredInstallPrompt) {
         setInstallEvent(window.__evolvDeferredInstallPrompt)
+        // If the browser makes its native prompt available after this card
+        // appears, switch back from the manual fallback to the one-tap action.
+        setShowInstructions(false)
       }
     }
     const handleInstalled = () => {
@@ -79,8 +119,8 @@ export default function PWAInstallPrompt() {
   }
 
   async function continueInstall() {
-    // Calling prompt() directly from this button click preserves the browser's
-    // required user gesture. Supported Android browsers open their native flow.
+    // prompt() must run directly from the user's click. Browsers that expose
+    // beforeinstallprompt can open their native install confirmation here.
     if (installEvent) {
       const deferredPrompt = installEvent
       setBusy(true)
@@ -94,7 +134,8 @@ export default function PWAInstallPrompt() {
           return
         }
       } catch {
-        // If the browser rejects the native prompt, show its manual install path.
+        // Fall through to the browser's own install menu when native prompting
+        // is unavailable or rejected.
       } finally {
         setBusy(false)
       }
@@ -102,6 +143,8 @@ export default function PWAInstallPrompt() {
 
     setShowInstructions(true)
   }
+
+  const manualSteps = getManualInstallSteps()
 
   return createPortal(
     <div className="pwa-install-wrap" role="dialog" aria-modal="true" aria-labelledby="pwa-install-title">
@@ -116,23 +159,23 @@ export default function PWAInstallPrompt() {
             <div className="pwa-install-steps">
               <div className="pwa-install-step">
                 <span className="pwa-install-step-number">1</span>
-                <span className="pwa-install-step-content">Open your browser menu.</span>
+                <span className="pwa-install-step-content">{manualSteps.first}</span>
               </div>
               <div className="pwa-install-step">
                 <span className="pwa-install-step-number">2</span>
-                <span className="pwa-install-step-content">Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</span>
+                <span className="pwa-install-step-content">{manualSteps.second}</span>
               </div>
-              <p className="pwa-install-hint">This browser does not provide a one-tap install prompt, so use its menu to finish adding EVOLV.</p>
+              <p className="pwa-install-hint">Your browser does not expose its native install prompt to websites. If an install option is not listed, this browser may only support adding a home-screen shortcut.</p>
             </div>
           ) : (
             <div className="pwa-install-benefit">
               <span className="pwa-install-benefit-mark"><Share size={17} strokeWidth={2} /></span>
-              <span>{installEvent ? 'Continue to confirm installation in your browser.' : 'Tap Continue to check for your browser’s install option.'}</span>
+              <span>{installEvent ? 'Continue to open your phone’s install confirmation.' : 'We’ll open your browser’s install option when it is supported.'}</span>
             </div>
           )}
 
           <button className="pwa-install-button" type="button" onClick={showInstructions ? dismiss : continueInstall} disabled={busy}>
-            {busy ? 'Opening install…' : showInstructions ? 'Got it' : 'Continue'}
+            {busy ? 'Opening install…' : showInstructions ? 'Got it' : 'Continue Installation'}
           </button>
           {!showInstructions && <button className="pwa-install-later" type="button" onClick={dismiss}>Not now</button>}
         </div>
