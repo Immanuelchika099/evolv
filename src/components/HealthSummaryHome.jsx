@@ -122,11 +122,20 @@ export default function HealthSummaryHome({ pageProps }) {
   useEffect(() => {
     const root = document.querySelector('.hs-home')
     if (!root) return
+    // Home can scroll on the document or inside the dashboard's .dash-main
+    // scroll surface, depending on the device/layout. Track both sources.
+    const scrollContainer = root.closest('.dash-main')
     const tuning = { barStart: 40, barRange: 40, titleStart: 64, titleRange: 24, gradientRange: 320, drift: 0.5 }
     let frame = 0
+    const readScrollY = () => Math.max(
+      0,
+      window.scrollY || window.pageYOffset || 0,
+      document.scrollingElement?.scrollTop || 0,
+      scrollContainer?.scrollTop || 0
+    )
     const update = () => {
       frame = 0
-      const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0)
+      const scrollY = readScrollY()
       const bar = Math.min(1, Math.max(0, (scrollY - tuning.barStart) / tuning.barRange))
       const title = Math.min(1, Math.max(0, (scrollY - tuning.titleStart) / tuning.titleRange))
       const gradient = 1 - Math.min(1, scrollY / tuning.gradientRange)
@@ -140,8 +149,10 @@ export default function HealthSummaryHome({ pageProps }) {
     }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
+    scrollContainer?.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
+      scrollContainer?.removeEventListener('scroll', onScroll)
       if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
