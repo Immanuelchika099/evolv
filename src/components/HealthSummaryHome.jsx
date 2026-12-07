@@ -120,13 +120,30 @@ export default function HealthSummaryHome({ pageProps }) {
   }), [logs, meals])
   const maxWeek = Math.max(1, ...week.map(day => day.count))
   useEffect(() => {
-    const updateGlow = () => {
-      const progress = Math.min(1, Math.max(0, window.scrollY / 300))
-      document.documentElement.style.setProperty('--hs-scroll-progress', String(progress))
+    const root = document.querySelector('.hs-home')
+    if (!root) return
+    const tuning = { barStart: 40, barRange: 40, titleStart: 64, titleRange: 24, gradientRange: 320, drift: 0.5 }
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0)
+      const bar = Math.min(1, Math.max(0, (scrollY - tuning.barStart) / tuning.barRange))
+      const title = Math.min(1, Math.max(0, (scrollY - tuning.titleStart) / tuning.titleRange))
+      const gradient = 1 - Math.min(1, scrollY / tuning.gradientRange)
+      root.style.setProperty('--hs-bar', String(bar))
+      root.style.setProperty('--hs-title', String(title))
+      root.style.setProperty('--hs-grad', String(gradient))
+      root.style.setProperty('--hs-shift', `${scrollY * tuning.drift}px`)
     }
-    updateGlow()
-    window.addEventListener('scroll', updateGlow, { passive: true })
-    return () => window.removeEventListener('scroll', updateGlow)
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
   const now = new Date()
@@ -145,11 +162,17 @@ export default function HealthSummaryHome({ pageProps }) {
   }
 
   return <main className="hs-home">
-    <div className="hs-home-top-actions" aria-label="Home shortcuts">
-      <button type="button" className="hs-home-profile-action" onClick={() => goTo('profile')} aria-label="Open profile" title="Profile">{avatarUrl ? <img src={avatarUrl} alt="" /> : <UserRound size={19} strokeWidth={2}/>}</button>
-      <div className="hs-home-top-actions-right">
-        <div className="hs-home-streak">{StreakControl ? <StreakControl /> : null}</div>
-        <button type="button" className="hs-home-notification" onClick={() => goTo('notifications')} aria-label="Open notifications" title="Notifications"><Bell size={19} strokeWidth={2}/></button>
+    <div className="hs-home-gradient-layer" aria-hidden="true" />
+    <div className="hs-home-top-actions-spacer" aria-hidden="true" />
+    <div className="hs-home-scroll-strip">
+      <div className="hs-home-scroll-strip-fade" aria-hidden="true" />
+      <span className="hs-home-scroll-title" aria-hidden="true">Home</span>
+      <div className="hs-home-top-actions" aria-label="Home shortcuts">
+        <button type="button" className="hs-home-profile-action" onClick={() => goTo('profile')} aria-label="Open profile" title="Profile">{avatarUrl ? <img src={avatarUrl} alt="" /> : <UserRound size={19} strokeWidth={2}/>}</button>
+        <div className="hs-home-top-actions-right">
+          <div className="hs-home-streak">{StreakControl ? <StreakControl /> : null}</div>
+          <button type="button" className="hs-home-notification" onClick={() => goTo('notifications')} aria-label="Open notifications" title="Notifications"><Bell size={19} strokeWidth={2}/></button>
+        </div>
       </div>
     </div>
     <header className="hs-home-heading">

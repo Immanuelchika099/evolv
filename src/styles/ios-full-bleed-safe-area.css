@@ -13,8 +13,8 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home {
   position: relative;
   isolation: isolate;
 }
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before,
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::before,
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -26,7 +26,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after 
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
 }
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::before {
   background:
     radial-gradient(ellipse at 8% 12%, rgba(255,157,105,.48), transparent 49%),
     radial-gradient(ellipse at 91% 8%, rgba(255,190,145,.42), transparent 49%),
@@ -34,7 +34,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before
     #f2f2f7;
   animation: evolv-viewport-aurora 24s ease-in-out infinite alternate;
 }
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::after {
   background:
     radial-gradient(ellipse at 8% 12%, rgba(185,174,235,.43), transparent 49%),
     radial-gradient(ellipse at 91% 8%, rgba(255,185,165,.36), transparent 49%),
@@ -43,7 +43,7 @@ body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after 
   opacity: 0;
   animation: evolv-aurora-crossfade 10s ease-in-out infinite;
 }
-body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > * {
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home > *:not(.hs-home-gradient-layer):not(.hs-home-scroll-strip) {
   position: relative;
   z-index: 1;
 }
@@ -139,11 +139,11 @@ body:has(#root .dashboard.dashboard-ai-active) .dashboard .ai-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::before {
+  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::before {
     animation: none;
     will-change: auto;
   }
-  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home::after {
+  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::after {
     animation: none;
     opacity: 0;
   }
@@ -238,4 +238,109 @@ body .streak-sheet .streak-week .cell.today::before {
 }
 body .streak-sheet .streak-week .name {
   color: #55555e !important;
+}
+
+
+/* Scroll-linked iOS Health-style Home header. Values are driven by one
+   passive window scroll listener in HealthSummaryHome. */
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 420px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--hs-grad, 1);
+  transform: translate3d(0, calc(0px - var(--hs-shift, 0px)), 0);
+  will-change: transform, opacity;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::before,
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer::after {
+  inset: 0;
+  height: 420px;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-top-actions-spacer {
+  height: calc(env(safe-area-inset-top, 0px) + 86px);
+  pointer-events: none;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(env(safe-area-inset-top, 0px) + 44px);
+  z-index: 20;
+  pointer-events: none;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip-fade {
+  position: absolute;
+  inset: 0 0 -20px;
+  opacity: var(--hs-bar, 0);
+  background: linear-gradient(to bottom,
+    rgba(242,242,247,.88) 0%,
+    rgba(242,242,247,.55) 60%,
+    rgba(242,242,247,0) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 60%, transparent 100%);
+  pointer-events: none;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-title {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 50%;
+  width: max-content;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  color: #17171b;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: var(--hs-title, 0);
+  pointer-events: none;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip .hs-home-top-actions {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  right: 16px;
+  left: 16px;
+  z-index: 2;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip .hs-home-top-actions > * {
+  pointer-events: auto;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-scroll-strip .hs-home-top-actions-right {
+  pointer-events: auto;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-heading {
+  position: relative;
+  z-index: 1;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-streak-backdrop {
+  z-index: 10000;
+}
+body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-streak-backdrop ~ .hs-bottom-space {
+  position: relative;
+  z-index: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#root .dashboard) .dashboard:not(.dashboard-ai-active) .hs-home-gradient-layer {
+    transform: none;
+    will-change: opacity;
+  }
+}
+
+/* When the in-Home streak modal is open, lift its scroll surface above the dock. */
+body:has(#root .dashboard:not(.dashboard-ai-active) .hs-streak-backdrop) #root
+  .dashboard:not(.dashboard-ai-active) > .dash-main {
+  position: relative;
+  z-index: 10001;
 }
