@@ -24,21 +24,21 @@ function getManualInstallSteps() {
     }
   }
 
-  if (/EdgA\//i.test(ua)) {
+  if (/EdgA\\//i.test(ua)) {
     return {
       first: 'Open the Microsoft Edge menu (⋯).',
       second: <>Choose <strong>Apps</strong>, then <strong>Install this site as an app</strong> if available.</>,
     }
   }
 
-  if (/Firefox\//i.test(ua)) {
+  if (/Firefox\\//i.test(ua)) {
     return {
       first: 'Open the Firefox menu (⋮).',
       second: <>Choose <strong>Install</strong> or <strong>Add to Home screen</strong> if shown.</>,
     }
   }
 
-  if (/OPR\//i.test(ua)) {
+  if (/OPR\\//i.test(ua)) {
     return {
       first: 'Open the Opera menu.',
       second: <>Choose <strong>Add to Home screen</strong> if available.</>,
@@ -58,21 +58,10 @@ export default function PWAInstallPrompt() {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    // This card is a first-signup moment for Android only, not a recurring
-    // install advertisement for people who already use EVOLV.
+    // Keep inviting Android web users to install on every fresh visit.
+    // Dismissing only closes this visit's screen; it never creates a cooldown.
+    // An installed/standalone app must never see the prompt.
     if (!isAndroid() || isStandalone()) return
-
-    const newUserId = localStorage.getItem('evolv-install-after-signup')
-    if (!newUserId) return
-
-    const seenKey = `evolv-install-prompted:${newUserId}`
-    if (localStorage.getItem(seenKey)) {
-      localStorage.removeItem('evolv-install-after-signup')
-      return
-    }
-
-    localStorage.setItem(seenKey, 'true')
-    localStorage.removeItem('evolv-install-after-signup')
 
     if (window.__evolvDeferredInstallPrompt) {
       setInstallEvent(window.__evolvDeferredInstallPrompt)
@@ -82,11 +71,10 @@ export default function PWAInstallPrompt() {
     const handleInstallAvailable = () => {
       if (window.__evolvDeferredInstallPrompt) {
         setInstallEvent(window.__evolvDeferredInstallPrompt)
-        // If the browser makes its native prompt available after this card
-        // appears, switch back from the manual fallback to the one-tap action.
         setShowInstructions(false)
       }
     }
+
     const handleInstalled = () => {
       window.__evolvDeferredInstallPrompt = null
       setInstallEvent(null)
@@ -119,23 +107,25 @@ export default function PWAInstallPrompt() {
   }
 
   async function continueInstall() {
-    // prompt() must run directly from the user's click. Browsers that expose
-    // beforeinstallprompt can open their native install confirmation here.
+    // The native install prompt must be invoked directly from this user click.
+    // Browsers that do not expose beforeinstallprompt cannot be force-installed;
+    // show their own browser-specific install steps instead.
     if (installEvent) {
       const deferredPrompt = installEvent
       setBusy(true)
       try {
         await deferredPrompt.prompt()
         const result = await deferredPrompt.userChoice
+        window.__evolvDeferredInstallPrompt = null
+        setInstallEvent(null)
+
         if (result?.outcome === 'accepted') {
-          window.__evolvDeferredInstallPrompt = null
-          setInstallEvent(null)
           setVisible(false)
           return
         }
       } catch {
-        // Fall through to the browser's own install menu when native prompting
-        // is unavailable or rejected.
+        window.__evolvDeferredInstallPrompt = null
+        setInstallEvent(null)
       } finally {
         setBusy(false)
       }
